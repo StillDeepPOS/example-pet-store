@@ -1,0 +1,66 @@
+<dialogs:PosDialog xmlns="https://github.com/avaloniaui"
+                   xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                   xmlns:dialogs="using:StillDeep.Examples.PetStore.Shell.Dialogs"
+                   xmlns:ui="using:StillDeep.Examples.PetStore.Shell.Ui"
+                   x:Class="StillDeep.Examples.PetStore.Shell.Dialogs.BookingDialog"
+                   Width="720" MaxHeight="860">
+    <!--
+      Booking an appointment: service, day, customer (searched by typing their name or phone), animal, note, then a free slot
+      computed by the server. Returns the booked day.
+    -->
+    <dialogs:PosDialog.Styles>
+        <Style Selector="Button.slot">
+            <Setter Property="HorizontalAlignment" Value="Stretch" />
+            <Setter Property="Padding" Value="10,4" />
+        </Style>
+    </dialogs:PosDialog.Styles>
+    <DockPanel>
+        <ui:DialogFooter x:Name="Footer" DockPanel.Dock="Bottom" />
+        <ScrollViewer>
+            <StackPanel Classes="dialog-body">
+                <Grid ColumnDefinitions="*,200" ColumnSpacing="14">
+                    <StackPanel>
+                        <TextBlock x:Name="ServiceLabel" Classes="label" />
+                        <ComboBox x:Name="Service" HorizontalAlignment="Stretch" SelectionChanged="OnServiceChanged" />
+                    </StackPanel>
+                    <StackPanel Grid.Column="1">
+                        <TextBlock x:Name="DayLabel" Classes="label" />
+                        <CalendarDatePicker x:Name="Day" HorizontalAlignment="Stretch" SelectedDateChanged="OnDayChanged" />
+                    </StackPanel>
+                </Grid>
+
+                <Grid ColumnDefinitions="*,200" ColumnSpacing="14">
+                    <StackPanel>
+                        <TextBlock x:Name="CustomerLabel" Classes="label" />
+                        <TextBox x:Name="CustomerName" TextChanged="OnCustomerTyped" KeyDown="OnCustomerKey" />
+                    </StackPanel>
+                    <StackPanel Grid.Column="1">
+                        <TextBlock x:Name="PhoneLabel" Classes="label" />
+                        <TextBox x:Name="CustomerPhone" />
+                    </StackPanel>
+                </Grid>
+                <ListBox x:Name="Matches" MaxHeight="220" IsVisible="False" Tapped="OnMatchTapped" />
+                <Button x:Name="PickCustomerButton" Click="OnPickCustomer" HorizontalAlignment="Left">
+                    <StackPanel Classes="btn"><ui:Icon Kind="clients" Size="16" /><TextBlock x:Name="PickCustomerText" /></StackPanel>
+                </Button>
+
+                <TextBlock x:Name="PetLabel" Classes="label" />
+                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="10">
+                    <ComboBox x:Name="Pet" HorizontalAlignment="Stretch" SelectionChanged="OnPetChanged" />
+                    <Button Grid.Column="1" x:Name="NewPetButton" Click="OnNewPet">
+                        <StackPanel Classes="btn"><ui:Icon Kind="patte" Size="16" /><TextBlock x:Name="NewPetText" /></StackPanel>
+                    </Button>
+                </Grid>
+                <TextBlock x:Name="Alerts" Classes="danger" TextWrapping="Wrap" IsVisible="False" />
+
+                <TextBlock x:Name="NotesLabel" Classes="label" />
+                <TextBox x:Name="Notes" />
+
+                <TextBlock x:Name="SlotsLabel" Classes="label" />
+                <!-- Slots in a fitted grid: same width, whatever the employee's name. -->
+                <ui:FillWrapPanel x:Name="Slots" MinItemWidth="150" ItemSpacing="8" LineSpacing="8" />
+                <TextBlock x:Name="SlotsHint" Classes="muted" TextWrapping="Wrap" IsVisible="False" />
+            </StackPanel>
+        </ScrollViewer>
+    </DockPanel>
+</dialogs:PosDialog>

@@ -1,0 +1,132 @@
+<shell:PosView xmlns="https://github.com/avaloniaui"
+               xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+               xmlns:shell="using:StillDeep.Examples.PetStore.Shell"
+               xmlns:views="using:StillDeep.Examples.PetStore.Shell.Views"
+               xmlns:ui="using:StillDeep.Examples.PetStore.Shell.Ui"
+               x:Class="StillDeep.Examples.PetStore.Shell.Views.RentalsPanel">
+    <!--
+      Rentals tab's shop window, in place of the register's catalogue: two gestures at the same level. Rent: the catalogue's
+      rental items. Return: the rentals searched or scanned, and the return of a rental that is out.
+    -->
+    <shell:PosView.Styles>
+        <Style Selector="ToggleButton.mode">
+            <Setter Property="Padding" Value="18,8" />
+            <Setter Property="HorizontalContentAlignment" Value="Left" />
+            <Setter Property="Background" Value="{DynamicResource SurfaceBrush}" />
+        </Style>
+        <Style Selector="ToggleButton.mode:checked">
+            <Setter Property="Background" Value="{DynamicResource PrimaryBrush}" />
+            <Setter Property="Foreground" Value="{DynamicResource OnPrimaryBrush}" />
+        </Style>
+        <Style Selector="Border.offer">
+            <Setter Property="Background" Value="{DynamicResource SurfaceBrush}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource LineBrush}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="CornerRadius" Value="16" />
+            <Setter Property="Padding" Value="12" />
+            <Setter Property="Width" Value="340" />
+            <Setter Property="BoxShadow" Value="{DynamicResource ShadowSm}" />
+        </Style>
+        <Style Selector="Border.mark">
+            <Setter Property="Width" Value="42" />
+            <Setter Property="Height" Value="42" />
+            <Setter Property="CornerRadius" Value="12" />
+            <Setter Property="Background" Value="{DynamicResource LaitonSoftBrush}" />
+            <Setter Property="TextElement.Foreground" Value="{DynamicResource LaitonInkBrush}" />
+        </Style>
+    </shell:PosView.Styles>
+
+    <DockPanel>
+        <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Spacing="10" Margin="0,0,0,10">
+            <ToggleButton x:Name="RentMode" Classes="mode" IsChecked="True" Click="OnRentMode">
+                <StackPanel>
+                    <TextBlock x:Name="RentModeText" FontWeight="Bold" FontSize="15" />
+                    <TextBlock x:Name="RentModeHint" FontSize="12" Opacity="0.8" />
+                </StackPanel>
+            </ToggleButton>
+            <ToggleButton x:Name="ReturnMode" Classes="mode" Click="OnReturnMode">
+                <StackPanel>
+                    <TextBlock x:Name="ReturnModeText" FontWeight="Bold" FontSize="15" />
+                    <TextBlock x:Name="ReturnModeHint" FontSize="12" Opacity="0.8" />
+                </StackPanel>
+            </ToggleButton>
+        </StackPanel>
+
+        <Border x:Name="Banner" DockPanel.Dock="Top" Classes="banner" Margin="0,0,0,8" IsVisible="False">
+            <TextBlock x:Name="BannerText" TextWrapping="Wrap" />
+        </Border>
+
+        <Panel>
+            <!-- Rent: each rental item, its duration and price read from the engine. -->
+            <ScrollViewer x:Name="RentPane">
+                <StackPanel Spacing="10">
+                    <TextBlock x:Name="NoOffer" Classes="muted" IsVisible="False" />
+                    <ItemsControl x:Name="Offers">
+                        <ItemsControl.ItemsPanel>
+                            <ItemsPanelTemplate><WrapPanel ItemSpacing="12" LineSpacing="12" /></ItemsPanelTemplate>
+                        </ItemsControl.ItemsPanel>
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate x:DataType="views:RentalOffer">
+                                <Border Classes="offer">
+                                    <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="12">
+                                        <Border Classes="mark"><ui:Icon Kind="location" Size="20" HorizontalAlignment="Center" VerticalAlignment="Center" /></Border>
+                                        <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                                            <TextBlock Text="{Binding Name}" FontWeight="Bold" TextWrapping="Wrap" />
+                                            <TextBlock Text="{Binding Length}" Classes="muted" FontSize="12" TextWrapping="Wrap" />
+                                            <TextBlock Text="{Binding Price}" FontWeight="ExtraBold" Margin="0,2,0,0" />
+                                        </StackPanel>
+                                        <Button Grid.Column="2" Classes="primary" Content="{Binding RentText}" Click="OnRent" VerticalAlignment="Center" />
+                                    </Grid>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+            </ScrollViewer>
+
+            <!-- Return: returns done (deposit to give back, fees), search, scopes, then the list. -->
+            <DockPanel x:Name="ReturnPane" IsVisible="False">
+                <ItemsControl x:Name="Returns" DockPanel.Dock="Top">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate x:DataType="views:ReturnCard">
+                            <Border Classes="banner ok" Margin="0,0,0,8">
+                                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+                                    <TextBlock Text="{Binding Text}" TextWrapping="Wrap" VerticalAlignment="Center" />
+                                    <Button Grid.Column="1" Classes="primary" Content="{Binding FeesText}" IsVisible="{Binding FeesPending}" Click="OnChargeFees" />
+                                </Grid>
+                            </Border>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+                <Border DockPanel.Dock="Top" Classes="card" Margin="0,0,0,10">
+                    <StackPanel Spacing="8">
+                        <TextBox x:Name="SearchBox" TextChanged="OnSearchChanged" />
+                        <WrapPanel x:Name="Scopes" ItemSpacing="6" LineSpacing="6" />
+                    </StackPanel>
+                </Border>
+                <Border Classes="card" Padding="6">
+                    <DockPanel>
+                        <ui:TableHead x:Name="RentalsHead" DockPanel.Dock="Top" Columns="1.5*,1.2*,120,150,150,90,100,96" />
+                        <TextBlock x:Name="EmptyText" DockPanel.Dock="Top" Classes="muted" Margin="12" IsVisible="False" />
+                        <ListBox x:Name="Rentals" Classes="table">
+                            <ListBox.ItemTemplate>
+                                <DataTemplate x:DataType="views:RentalLine">
+                                    <Grid Classes="row" ColumnDefinitions="1.5*,1.2*,120,150,150,90,100,96">
+                                        <TextBlock Text="{Binding Item}" FontWeight="SemiBold" />
+                                        <TextBlock Grid.Column="1" Text="{Binding Customer}" />
+                                        <TextBlock Grid.Column="2" Text="{Binding Phone}" />
+                                        <TextBlock Grid.Column="3" Text="{Binding Out}" />
+                                        <TextBlock Grid.Column="4" Text="{Binding Due}" />
+                                        <TextBlock Grid.Column="5" Text="{Binding Deposit}" />
+                                        <TextBlock Grid.Column="6" Text="{Binding Status}" />
+                                        <Button Grid.Column="7" Content="{Binding ReturnText}" IsVisible="{Binding CanReturn}" Click="OnReturn" />
+                                    </Grid>
+                                </DataTemplate>
+                            </ListBox.ItemTemplate>
+                        </ListBox>
+                    </DockPanel>
+                </Border>
+            </DockPanel>
+        </Panel>
+    </DockPanel>
+</shell:PosView>

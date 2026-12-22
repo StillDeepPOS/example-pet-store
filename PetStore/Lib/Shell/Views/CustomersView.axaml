@@ -1,0 +1,278 @@
+<shell:PosView xmlns="https://github.com/avaloniaui"
+               xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+               xmlns:shell="using:StillDeep.Examples.PetStore.Shell"
+               xmlns:views="using:StillDeep.Examples.PetStore.Shell.Views"
+               xmlns:ui="using:StillDeep.Examples.PetStore.Shell.Ui"
+               x:Class="StillDeep.Examples.PetStore.Shell.Views.CustomersView">
+    <!--
+      Customer files: the list filtered while typing fills the screen; the file opens on demand (double-click, Open file, scan)
+      and replaces it until going back, with its Animals, Files and History tabs. In choice mode (CustomerPickerDialog), one
+      more button returns the customer to the caller.
+    -->
+    <shell:PosView.Styles>
+        <Style Selector="StackPanel.field">
+            <Setter Property="Spacing" Value="2" />
+        </Style>
+        <!-- Contact details as stone tiles, all the same width. -->
+        <Style Selector="Border.field-tile">
+            <Setter Property="Background" Value="{DynamicResource SurfaceAltBrush}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource LineBrush}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="CornerRadius" Value="12" />
+            <Setter Property="Padding" Value="12,8" />
+        </Style>
+        <Style Selector="Border.stats">
+            <Setter Property="Background" Value="{DynamicResource SurfaceAltBrush}" />
+            <Setter Property="CornerRadius" Value="12" />
+            <Setter Property="Padding" Value="14,8" />
+        </Style>
+        <Style Selector="StackPanel.field > TextBlock.label">
+            <Setter Property="Margin" Value="0" />
+            <Setter Property="FontSize" Value="12" />
+        </Style>
+    </shell:PosView.Styles>
+
+    <DockPanel>
+        <Border x:Name="Banner" DockPanel.Dock="Top" Classes="banner" Margin="0,0,0,8" IsVisible="False">
+            <TextBlock x:Name="BannerText" TextWrapping="Wrap" />
+        </Border>
+
+        <Panel>
+            <!-- List: search, gestures, then all the matching customers. -->
+            <DockPanel x:Name="ListPane">
+                <Border DockPanel.Dock="Top" Classes="card" Margin="0,0,0,10">
+                    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="10">
+                        <TextBox x:Name="SearchBox" TextChanged="OnSearchChanged" KeyDown="OnSearchKey" />
+                        <WrapPanel Grid.Column="1" ItemSpacing="8" LineSpacing="8" VerticalAlignment="Center">
+                            <Button x:Name="SearchButton" Classes="primary" Click="OnSearch" />
+                            <Button x:Name="PickButton" Classes="primary" Click="OnPick" IsVisible="False" />
+                            <Button x:Name="OpenButton" Click="OnOpenSelected" />
+                            <Button x:Name="NewButton" Click="OnNew">
+                                <StackPanel Classes="btn"><ui:Icon Kind="client-plus" Size="16" /><TextBlock x:Name="NewText" /></StackPanel>
+                            </Button>
+                        </WrapPanel>
+                    </Grid>
+                </Border>
+
+                <Border Classes="card" Padding="6">
+                    <DockPanel>
+                        <ui:TableHead x:Name="MembersHead" DockPanel.Dock="Top" Columns="2*,150,2*,1.2*,130" />
+                        <StackPanel x:Name="NoResult" DockPanel.Dock="Top" Spacing="8" Margin="12" IsVisible="False">
+                            <TextBlock x:Name="NoResultText" Classes="muted" TextWrapping="Wrap" />
+                            <Button x:Name="CreateSearchedButton" Classes="primary" Click="OnCreateSearched" />
+                        </StackPanel>
+                        <ListBox x:Name="Members" Classes="table" SelectionChanged="OnMemberSelected" DoubleTapped="OnMemberActivated">
+                            <ListBox.ItemTemplate>
+                                <DataTemplate x:DataType="views:MemberRow">
+                                    <Grid Classes="row" ColumnDefinitions="2*,150,2*,1.2*,130">
+                                        <TextBlock Text="{Binding Name}" FontWeight="SemiBold" />
+                                        <TextBlock Grid.Column="1" Text="{Binding Phone}" />
+                                        <TextBlock Grid.Column="2" Text="{Binding Email}" />
+                                        <TextBlock Grid.Column="3" Text="{Binding City}" />
+                                        <TextBlock Grid.Column="4" Text="{Binding FoundBy}" />
+                                    </Grid>
+                                </DataTemplate>
+                            </ListBox.ItemTemplate>
+                        </ListBox>
+                    </DockPanel>
+                </Border>
+            </DockPanel>
+
+            <!-- Customer file: header and contact details, then the tabs. -->
+            <Border x:Name="DetailPane" Classes="card" Padding="18,14" IsVisible="False">
+            <DockPanel>
+                <Border DockPanel.Dock="Top" Margin="0,0,0,12">
+                    <StackPanel Spacing="12">
+                        <Grid ColumnDefinitions="Auto,Auto,*,Auto" ColumnSpacing="12">
+                            <Button x:Name="BackButton" Classes="ghost" Click="OnBack">
+                                <StackPanel Classes="btn"><ui:Icon Kind="gauche" Size="16" /><TextBlock x:Name="BackText" /></StackPanel>
+                            </Button>
+                            <Border Grid.Column="1" Classes="avatar" Width="40" Height="40">
+                                <TextBlock x:Name="Initials" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                            </Border>
+                            <TextBlock Grid.Column="2" x:Name="MemberName" Classes="title" FontSize="24" VerticalAlignment="Center" TextWrapping="Wrap" />
+                            <WrapPanel Grid.Column="3" ItemSpacing="8" LineSpacing="8" VerticalAlignment="Center" HorizontalAlignment="Right">
+                                <Button x:Name="PickDetailButton" Classes="primary" Click="OnPick" IsVisible="False" />
+                                <Button x:Name="EditButton" Click="OnEdit" />
+                                <Button x:Name="WalkButton" Click="OnBookWalk">
+                                    <StackPanel Classes="btn"><ui:Icon Kind="promenade" Size="16" /><TextBlock x:Name="WalkText" /></StackPanel>
+                                </Button>
+                                <Button x:Name="CardButton" Click="OnAssignCard">
+                                    <StackPanel Classes="btn"><ui:Icon Kind="carte" Size="16" /><TextBlock x:Name="CardText" /></StackPanel>
+                                </Button>
+                            </WrapPanel>
+                        </Grid>
+                        <UniformGrid x:Name="Fields" Rows="1" ColumnSpacing="10" />
+                        <Grid ColumnDefinitions="*,*,*" ColumnSpacing="20">
+                            <StackPanel Classes="field">
+                                <TextBlock x:Name="AddressesLabel" Classes="label" />
+                                <TextBlock x:Name="AddressesText" Classes="strong" TextWrapping="Wrap" />
+                            </StackPanel>
+                            <StackPanel Grid.Column="1" Classes="field">
+                                <TextBlock x:Name="CardsLabel" Classes="label" />
+                                <TextBlock x:Name="CardsText" Classes="strong" TextWrapping="Wrap" />
+                            </StackPanel>
+                            <StackPanel Grid.Column="2" Classes="field">
+                                <TextBlock x:Name="NoteLabel" Classes="label" />
+                                <TextBlock x:Name="NoteText" Classes="strong" TextWrapping="Wrap" />
+                            </StackPanel>
+                        </Grid>
+                        <Border Classes="stats"><TextBlock x:Name="StatsText" TextWrapping="Wrap" /></Border>
+                    </StackPanel>
+                </Border>
+
+                <Border DockPanel.Dock="Top" Classes="segments" Margin="0,0,0,8">
+                    <StackPanel Orientation="Horizontal" Spacing="2">
+                        <ToggleButton x:Name="PetsTab" Classes="segment" IsChecked="True" Click="OnPetsTab" />
+                        <ToggleButton x:Name="FilesTab" Classes="segment" Click="OnFilesTab" />
+                        <ToggleButton x:Name="HistoryTab" Classes="segment" Click="OnHistoryTab" />
+                    </StackPanel>
+                </Border>
+
+                <Panel>
+                    <!-- The customer's animals: owned or shared with them. -->
+                    <DockPanel x:Name="PetsPane">
+                        <WrapPanel DockPanel.Dock="Top" ItemSpacing="8" LineSpacing="8" Margin="0,0,0,8">
+                            <Button x:Name="AddPetButton" Classes="primary" Click="OnAddPet" />
+                            <Button x:Name="EditPetButton" Click="OnEditPet" />
+                            <Button x:Name="PetStatusButton" Click="OnPetStatus" />
+                            <Button x:Name="TransferButton" Click="OnTransfer" />
+                            <Button x:Name="ShareButton" Click="OnShare" />
+                            <Button x:Name="DeletePetButton" Classes="danger" Click="OnDeletePet" />
+                            <CheckBox x:Name="InactivePets" IsCheckedChanged="OnInactivePets" VerticalAlignment="Center" />
+                        </WrapPanel>
+                        <Border>
+                            <DockPanel>
+                                <ui:TableHead x:Name="PetsHead" DockPanel.Dock="Top" Columns="1.3*,2*,1.5*,110,100" />
+                                <TextBlock x:Name="PetsEmpty" DockPanel.Dock="Top" Classes="muted" Margin="12" IsVisible="False" />
+                                <ListBox x:Name="Pets" Classes="table" SelectionChanged="OnPetSelected" DoubleTapped="OnPetActivated">
+                                    <ListBox.ItemTemplate>
+                                        <DataTemplate x:DataType="views:PetRow">
+                                            <Grid Classes="row" ColumnDefinitions="1.3*,2*,1.5*,110,100">
+                                                <StackPanel Orientation="Horizontal" Spacing="8">
+                                                    <ui:PetAvatar PetName="{Binding Name}" PhotoUrl="{Binding PhotoUrl}" Width="30" Height="30" CornerRadius="15" />
+                                                    <TextBlock Text="{Binding Name}" FontWeight="SemiBold" />
+                                                </StackPanel>
+                                                <TextBlock Grid.Column="1" Text="{Binding Details}" />
+                                                <TextBlock Grid.Column="2" Text="{Binding Traits}" />
+                                                <TextBlock Grid.Column="3" Text="{Binding Role}" />
+                                                <TextBlock Grid.Column="4" Text="{Binding Status}" />
+                                            </Grid>
+                                        </DataTemplate>
+                                    </ListBox.ItemTemplate>
+                                </ListBox>
+                            </DockPanel>
+                        </Border>
+                    </DockPanel>
+
+                    <!-- Files: always there, hidden outside its tab (waiting for the AI's description goes on). -->
+                    <ContentControl x:Name="FilesHost" IsVisible="False" />
+
+                    <!-- History: purchases, reservations, rentals, appointments. -->
+                    <DockPanel x:Name="HistoryPane" IsVisible="False">
+                        <Border DockPanel.Dock="Top" Classes="segments" Margin="0,0,0,8">
+                            <StackPanel Orientation="Horizontal" Spacing="2">
+                                <ToggleButton x:Name="PurchasesTab" Classes="segment" IsChecked="True" Click="OnPurchasesTab" />
+                                <ToggleButton x:Name="ReservationsTab" Classes="segment" Click="OnReservationsTab" />
+                                <ToggleButton x:Name="RentalsTab" Classes="segment" Click="OnRentalsTab" />
+                                <ToggleButton x:Name="AppointmentsTab" Classes="segment" Click="OnAppointmentsTab" />
+                            </StackPanel>
+                        </Border>
+                        <Panel>
+                            <DockPanel x:Name="PurchasesPane">
+                                <WrapPanel DockPanel.Dock="Top" ItemSpacing="8" Margin="0,0,0,8">
+                                    <Button x:Name="InvoiceButton" Click="OnOpenInvoice">
+                                        <StackPanel Classes="btn"><ui:Icon Kind="facture" Size="16" /><TextBlock x:Name="InvoiceText" /></StackPanel>
+                                    </Button>
+                                </WrapPanel>
+                                <Border>
+                                    <DockPanel>
+                                        <ui:TableHead x:Name="PurchasesHead" DockPanel.Dock="Top" RightColumns="3" Columns="120,170,120,110,*" />
+                                        <ListBox x:Name="Purchases" Classes="table" DoubleTapped="OnPurchaseActivated">
+                                            <ListBox.ItemTemplate>
+                                                <DataTemplate x:DataType="views:PurchaseRow">
+                                                    <Grid Classes="row" ColumnDefinitions="120,170,120,110,*">
+                                                        <TextBlock Text="{Binding Invoice}" FontWeight="SemiBold" />
+                                                        <TextBlock Grid.Column="1" Text="{Binding Date}" />
+                                                        <TextBlock Grid.Column="2" Text="{Binding Type}" />
+                                                        <TextBlock Grid.Column="3" Text="{Binding Total}" FontWeight="SemiBold" Classes="num" />
+                                                        <TextBlock Grid.Column="4" Text="{Binding Post}" />
+                                                    </Grid>
+                                                </DataTemplate>
+                                            </ListBox.ItemTemplate>
+                                        </ListBox>
+                                    </DockPanel>
+                                </Border>
+                            </DockPanel>
+
+                            <DockPanel x:Name="ReservationsPane" IsVisible="False">
+                                <WrapPanel DockPanel.Dock="Top" ItemSpacing="8" LineSpacing="8" Margin="0,0,0,8">
+                                    <Button x:Name="ResumeButton" Classes="primary" Click="OnResumeReservation" />
+                                    <Button x:Name="CancelReservationButton" Classes="danger" Click="OnCancelReservation" />
+                                    <Button x:Name="ReservationInvoiceButton" Click="OnOpenReservation" />
+                                </WrapPanel>
+                                <Border>
+                                    <DockPanel>
+                                        <ui:TableHead x:Name="ReservationsHead" DockPanel.Dock="Top" Columns="120,170,1.3*,1.2*,100,100,100" />
+                                        <ListBox x:Name="Reservations" Classes="table" SelectionChanged="OnReservationSelected" DoubleTapped="OnReservationActivated">
+                                            <ListBox.ItemTemplate>
+                                                <DataTemplate x:DataType="views:ReservationRow">
+                                                    <Grid Classes="row" ColumnDefinitions="120,170,1.3*,1.2*,100,100,100">
+                                                        <TextBlock Text="{Binding Number}" FontWeight="SemiBold" />
+                                                        <TextBlock Grid.Column="1" Text="{Binding Date}" />
+                                                        <TextBlock Grid.Column="2" Text="{Binding State}" />
+                                                        <TextBlock Grid.Column="3" Text="{Binding Location}" />
+                                                        <TextBlock Grid.Column="4" Text="{Binding Total}" />
+                                                        <TextBlock Grid.Column="5" Text="{Binding Paid}" />
+                                                        <TextBlock Grid.Column="6" Text="{Binding Balance}" FontWeight="SemiBold" />
+                                                    </Grid>
+                                                </DataTemplate>
+                                            </ListBox.ItemTemplate>
+                                        </ListBox>
+                                    </DockPanel>
+                                </Border>
+                            </DockPanel>
+
+                            <Border x:Name="RentalsPane" IsVisible="False">
+                                <DockPanel>
+                                    <ui:TableHead x:Name="RentalsHead" DockPanel.Dock="Top" Columns="*,170,170,120" />
+                                    <ListBox x:Name="Rentals" Classes="table">
+                                        <ListBox.ItemTemplate>
+                                            <DataTemplate x:DataType="views:RentalRow">
+                                                <Grid Classes="row" ColumnDefinitions="*,170,170,120">
+                                                    <TextBlock Text="{Binding Item}" FontWeight="SemiBold" />
+                                                    <TextBlock Grid.Column="1" Text="{Binding Out}" />
+                                                    <TextBlock Grid.Column="2" Text="{Binding Due}" />
+                                                    <TextBlock Grid.Column="3" Text="{Binding Status}" />
+                                                </Grid>
+                                            </DataTemplate>
+                                        </ListBox.ItemTemplate>
+                                    </ListBox>
+                                </DockPanel>
+                            </Border>
+
+                            <Border x:Name="AppointmentsPane" IsVisible="False">
+                                <DockPanel>
+                                    <ui:TableHead x:Name="AppointmentsHead" DockPanel.Dock="Top" Columns="170,*,150,120" />
+                                    <ListBox x:Name="Appointments" Classes="table">
+                                        <ListBox.ItemTemplate>
+                                            <DataTemplate x:DataType="views:AppointmentRow">
+                                                <Grid Classes="row" ColumnDefinitions="170,*,150,120">
+                                                    <TextBlock Text="{Binding Date}" />
+                                                    <TextBlock Grid.Column="1" Text="{Binding Service}" FontWeight="SemiBold" />
+                                                    <TextBlock Grid.Column="2" Text="{Binding Employee}" />
+                                                    <TextBlock Grid.Column="3" Text="{Binding Status}" />
+                                                </Grid>
+                                            </DataTemplate>
+                                        </ListBox.ItemTemplate>
+                                    </ListBox>
+                                </DockPanel>
+                            </Border>
+                        </Panel>
+                    </DockPanel>
+                </Panel>
+            </DockPanel>
+            </Border>
+        </Panel>
+    </DockPanel>
+</shell:PosView>

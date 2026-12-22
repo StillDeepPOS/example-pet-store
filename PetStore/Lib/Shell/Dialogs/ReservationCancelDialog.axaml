@@ -1,0 +1,26 @@
+<dialogs:PosDialog xmlns="https://github.com/avaloniaui"
+                   xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                   xmlns:dialogs="using:StillDeep.Examples.PetStore.Shell.Dialogs"
+                   xmlns:ui="using:StillDeep.Examples.PetStore.Shell.Ui"
+                   x:Class="StillDeep.Examples.PetStore.Shell.Dialogs.ReservationCancelDialog"
+                   Width="560">
+    <!--
+      Cancelling a reservation: what the store keeps and what goes back to the customer, as the post computed them (contract
+      preview); the refund method and the reason are chosen here.
+    -->
+    <DockPanel>
+        <ui:DialogFooter x:Name="Footer" DockPanel.Dock="Bottom" />
+        <StackPanel Classes="dialog-body">
+            <TextBlock x:Name="PaidText" Classes="strong" TextWrapping="Wrap" />
+            <TextBlock x:Name="KeptText" TextWrapping="Wrap" />
+            <TextBlock x:Name="RefundText" Classes="strong" FontSize="16" TextWrapping="Wrap" />
+            <StackPanel x:Name="MethodPanel">
+                <TextBlock x:Name="MethodLabel" Classes="label" />
+                <ComboBox x:Name="Method" HorizontalAlignment="Stretch" />
+            </StackPanel>
+            <TextBlock x:Name="ReasonLabel" Classes="label" />
+            <WrapPanel x:Name="Reasons" ItemSpacing="8" LineSpacing="8" />
+            <TextBox x:Name="OtherReason" IsVisible="False" />
+        </StackPanel>
+    </DockPanel>
+</dialogs:PosDialog>

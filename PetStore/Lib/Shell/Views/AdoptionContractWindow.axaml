@@ -1,0 +1,62 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="StillDeep.Examples.PetStore.Shell.Views.AdoptionContractWindow"
+        Width="760" Height="920" WindowStartupLocation="CenterOwner">
+    <!--
+      Simulated adoption contract: a letter page as it would come out of the demo printer, next to the receipt. The paper is
+      signed by hand; the demo collects no signature and adds no screen to the sale.
+    -->
+    <Window.Styles>
+        <Style Selector="TextBlock">
+            <Setter Property="Foreground" Value="#FF221C16" />
+            <Setter Property="FontFamily" Value="{DynamicResource BrandFont}" />
+            <Setter Property="TextWrapping" Value="Wrap" />
+        </Style>
+        <Style Selector="TextBlock.soft">
+            <Setter Property="Foreground" Value="#FF6B6055" />
+        </Style>
+        <Style Selector="TextBlock.heading">
+            <Setter Property="FontSize" Value="17" />
+            <Setter Property="FontWeight" Value="Bold" />
+            <Setter Property="Margin" Value="0,18,0,6" />
+        </Style>
+        <Style Selector="Border.rule">
+            <Setter Property="Height" Value="1" />
+            <Setter Property="Background" Value="#FFC9BDAE" />
+        </Style>
+    </Window.Styles>
+
+    <Panel Background="{DynamicResource PageBrush}">
+        <ScrollViewer>
+            <!-- The page: white paper, letter margins, whatever the post's theme. -->
+            <Border Background="White" Width="680" Margin="24" Padding="56,48" BoxShadow="{DynamicResource ShadowRaised}">
+                <StackPanel Spacing="4">
+                    <TextBlock x:Name="PageTitle" FontSize="32" FontWeight="ExtraBold" />
+                    <Grid ColumnDefinitions="*,Auto" Margin="0,6,0,6">
+                        <TextBlock Text="StillDeep Pet Store" Classes="soft" FontWeight="Bold" />
+                        <TextBlock x:Name="Stamp" Grid.Column="1" Classes="soft" />
+                    </Grid>
+                    <Border Classes="rule" />
+                    <Grid x:Name="Facts" ColumnDefinitions="140,*" RowSpacing="6" Margin="0,14,0,0" />
+                    <TextBlock x:Name="AnimalsHeading" Classes="heading" />
+                    <Border Classes="rule" />
+                    <Grid x:Name="Animals" ColumnDefinitions="*,*,Auto" RowSpacing="8" ColumnSpacing="12" Margin="0,8" />
+                    <Border Classes="rule" />
+                    <TextBlock x:Name="CommitmentsHeading" Classes="heading" />
+                    <StackPanel x:Name="Clauses" Spacing="8" />
+                    <Grid ColumnDefinitions="*,*" ColumnSpacing="36" Margin="0,64,0,0">
+                        <StackPanel Spacing="6">
+                            <Border Classes="rule" />
+                            <TextBlock x:Name="AdopterSignature" Classes="soft" />
+                        </StackPanel>
+                        <StackPanel Grid.Column="1" Spacing="6">
+                            <Border Classes="rule" />
+                            <TextBlock x:Name="StoreSignature" Classes="soft" />
+                        </StackPanel>
+                    </Grid>
+                    <TextBlock x:Name="Notice" Classes="soft" FontSize="11" HorizontalAlignment="Center" TextAlignment="Center" Margin="0,40,0,0" />
+                </StackPanel>
+            </Border>
+        </ScrollViewer>
+    </Panel>
+</Window>

@@ -1,0 +1,42 @@
+<dialogs:PosDialog xmlns="https://github.com/avaloniaui"
+                   xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                   xmlns:dialogs="using:StillDeep.Examples.PetStore.Shell.Dialogs"
+                   xmlns:ui="using:StillDeep.Examples.PetStore.Shell.Ui"
+                   x:Class="StillDeep.Examples.PetStore.Shell.Dialogs.ShiftCloseDialog"
+                   Width="620">
+    <!--
+      Closing a shift: blind count of the requested methods (neither expected amount nor prefilled field), live counted total
+      returned by the post, then the summary (expected, declared, variance per method).
+    -->
+    <DockPanel>
+        <ui:DialogFooter x:Name="Footer" DockPanel.Dock="Bottom" />
+        <StackPanel Classes="dialog-body">
+            <!-- A sale in progress, or the shift cannot be read: the text and Close. -->
+            <StackPanel x:Name="MessagePanel" Spacing="16" IsVisible="False">
+                <TextBlock x:Name="MessageText" FontSize="15" />
+                <Button x:Name="MessageClose" HorizontalAlignment="Right" Click="OnClose" />
+            </StackPanel>
+
+            <StackPanel x:Name="CountPanel" IsVisible="False">
+                <TextBlock x:Name="ShiftText" Classes="strong" />
+                <Grid x:Name="CountGrid" ColumnDefinitions="*,200" RowSpacing="8" Margin="0,14,0,0" />
+                <TextBlock x:Name="CountedText" Classes="strong" FontSize="16" Margin="0,14,0,0" />
+                <TextBlock x:Name="NotesLabel" Classes="label" />
+                <TextBox x:Name="Notes" AcceptsReturn="True" TextWrapping="Wrap" Height="70" VerticalContentAlignment="Top" />
+            </StackPanel>
+
+            <StackPanel x:Name="SummaryPanel" IsVisible="False">
+                <TextBlock x:Name="ClosedTitle" Classes="title" />
+                <TextBlock x:Name="TotalsText" Classes="muted" FontSize="14" Margin="0,4,0,0" />
+                <Grid x:Name="SummaryGrid" ColumnDefinitions="*,Auto,Auto,Auto" ColumnSpacing="20" RowSpacing="6" Margin="0,14,0,0" />
+                <Border x:Name="VarianceBanner" Classes="banner"><TextBlock x:Name="VarianceText" /></Border>
+                <Border x:Name="ReportBanner" Classes="banner warn" IsVisible="False"><TextBlock x:Name="ReportText" /></Border>
+                <Border x:Name="SignOutBanner" Classes="banner" IsVisible="False"><TextBlock x:Name="SignOutText" /></Border>
+                <StackPanel Orientation="Horizontal" Spacing="8" HorizontalAlignment="Right" Margin="0,16,0,6">
+                    <Button x:Name="SummaryClose" Click="OnClose" />
+                    <Button x:Name="SignOutButton" Classes="primary" Click="OnSignOut" />
+                </StackPanel>
+            </StackPanel>
+        </StackPanel>
+    </DockPanel>
+</dialogs:PosDialog>

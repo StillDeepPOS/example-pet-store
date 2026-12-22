@@ -1,0 +1,8 @@
+<dialogs:PosDialog xmlns="https://github.com/avaloniaui"
+                   xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                   xmlns:dialogs="using:StillDeep.Examples.PetStore.Shell.Dialogs"
+                   x:Class="StillDeep.Examples.PetStore.Shell.Dialogs.CustomerPickerDialog"
+                   Width="980" Height="680" SizeToContent="Manual" CanResize="True">
+    <!-- Choosing a customer: the Customers screen in choice mode, without margin; a double-click or the button returns the customer. -->
+    <ContentControl x:Name="Host" Margin="16" />
+</dialogs:PosDialog>

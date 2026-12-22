@@ -1,0 +1,41 @@
+StillDeep Pet Store — licensing
+================================
+
+Two different things live in this repository, under two different terms.
+
+1. The example source code (everything except the files in `Core/`)
+   is released under the MIT License, printed below. Copy it, adapt it,
+   fork it, ship your own register on it.
+
+2. The StillDeep engine packages in `Core/` (`StillDeep.*.nupkg`) are
+   proprietary. They are NOT covered by the MIT License below and are NOT
+   open source. They are included only so a clone builds and runs the
+   demo. You may use them to build and run these examples and your own
+   screens on the public `stilldeep.v1` contract; you may not reproduce,
+   port, decompile, clone or redistribute the StillDeep engine, server or
+   libraries, or build a compatible engine or server from them. See the
+   "Usage terms" section of `AGENTS.md`. Running StillDeep in production
+   needs a StillDeep license.
+
+------------------------------------------------------------------------
+MIT License (example source code only)
+
+Copyright (c) 2026 Waxime Studio (NEQ 2282730649)
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

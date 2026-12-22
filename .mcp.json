@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "stilldeep": {
+      "type": "http",
+      "url": "https://stilldeeppos.com/mcp"
+    }
+  }
+}

@@ -1,0 +1,18 @@
+<dialogs:PosDialog xmlns="https://github.com/avaloniaui"
+                   xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                   xmlns:dialogs="using:StillDeep.Examples.PetStore.Shell.Dialogs"
+                   xmlns:ui="using:StillDeep.Examples.PetStore.Shell.Ui"
+                   x:Class="StillDeep.Examples.PetStore.Shell.Dialogs.PetReservationDialog"
+                   Width="520">
+    <!-- Reserving an animal up for adoption for a customer, until a due date (three days, or the day it is ready). -->
+    <DockPanel>
+        <ui:DialogFooter x:Name="Footer" DockPanel.Dock="Bottom" />
+        <StackPanel Classes="dialog-body">
+            <TextBlock x:Name="PetText" Classes="strong" />
+            <TextBlock x:Name="MemberText" />
+            <TextBlock x:Name="UntilLabel" Classes="label" />
+            <CalendarDatePicker x:Name="Until" Width="220" HorizontalAlignment="Left" />
+            <TextBlock x:Name="Help" Classes="muted" TextWrapping="Wrap" />
+        </StackPanel>
+    </DockPanel>
+</dialogs:PosDialog>

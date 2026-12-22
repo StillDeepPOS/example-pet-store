@@ -1,0 +1,52 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!--
+    Screens and startup of the pet store's desktop register, in Avalonia: Windows and Linux. Every button calls the
+    public contract (PostScreen, StillDeep.Intelligence.Client); no price, tax or total is computed here. Only PetStoreApp (the host) starts StillDeep.Pos.Lib.
+    On Windows, the counter hardware (printer, drawer, serial scanner) goes through StillDeep.Pos.Devices.Windows; on Linux
+    and macOS, printers go through CUPS (CupsPosDevices from StillDeep.Pos.Lib). DeskWindows (Directory.Build.props) picks
+    the target.
+  -->
+  <PropertyGroup>
+    <TargetFramework>net11.0</TargetFramework>
+    <TargetFramework Condition=" '$(DeskWindows)' == 'true' ">net11.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>StillDeep.Examples.PetStore.Shell</RootNamespace>
+    <AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>
+    <TreatWarningsAsErrors>false</TreatWarningsAsErrors>
+    <!--
+      AVLN3001: every screen gets its PosContext in its constructor, so it has no empty constructor for the runtime XAML
+      loader. Screens only go through InitializeComponent (compiled XAML): the warning does not apply.
+    -->
+    <NoWarn>$(NoWarn);AVLN3001</NoWarn>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Avalonia" />
+    <PackageReference Include="Avalonia.Desktop" />
+    <PackageReference Include="Avalonia.Themes.Fluent" />
+    <!-- Host only: post startup (PetStoreApp) and keyboard scanner (ScanCapture); the screens go through the contract. -->
+    <PackageReference Include="StillDeep.Pos.Lib" />
+    <!-- DLL of the Pets extension, for typed reading of its records (Contracts); the post loads the installed package's. -->
+    <PackageReference Include="StillDeep.Plugins.Pets" />
+    <!-- Public contract on the post's direct link. -->
+    <PackageReference Include="StillDeep.Intelligence.Client" />
+  </ItemGroup>
+  <ItemGroup Condition=" '$(DeskWindows)' == 'true' ">
+    <PackageReference Include="StillDeep.Pos.Devices.Windows" />
+  </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="StillDeep.Examples.PetStore.Tests" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Screen\StillDeep.Examples.PetStore.Screen.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <AvaloniaResource Include="Fonts\*.ttf" />
+    <!-- Manrope's licence under its own name: StillDeep.Receipts.Lib already publishes an OFL.txt (NETSDK1152 on publish). -->
+    <None Include="Fonts\OFL.txt" Link="Fonts\Manrope-OFL.txt" CopyToOutputDirectory="PreserveNewest" />
+    <AvaloniaResource Include="..\..\..\assets\stilldeep.ico" Link="Assets\stilldeep.ico" />
+    <!-- Background of the post's entry screens: the pet store's interior, day in light, evening in dark. -->
+    <AvaloniaResource Include="Assets\fond-animalerie-jour.webp" />
+    <AvaloniaResource Include="Assets\fond-animalerie-soir.webp" />
+  </ItemGroup>
+</Project>

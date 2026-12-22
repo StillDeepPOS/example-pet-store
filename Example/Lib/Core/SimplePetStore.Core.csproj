@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!--
+    Everything that talks to StillDeep lives here, and nothing else does: no window, no control, no WinForms reference.
+    Each class is one topic of the point of sale (employees, shift, catalog, sale, customers, adoption, grooming) and
+    each method is one call of the public contract (StillDeep.Intelligence.Client). Read this project first.
+  -->
+  <PropertyGroup>
+    <TargetFramework>net11.0-windows</TargetFramework>
+    <!-- Lets the Windows-only projects build on Linux and macOS too (compile check only, they run on Windows). -->
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>SimplePetStore.Core</RootNamespace>
+    <TreatWarningsAsErrors>false</TreatWarningsAsErrors>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- Starts the register inside this process (StillDeepPost.StartAsync only). -->
+    <PackageReference Include="StillDeep.Pos.Lib" />
+    <!-- Receipt printer, cash drawer and serial scanner through the Windows drivers. -->
+    <PackageReference Include="StillDeep.Pos.Devices.Windows" />
+    <!-- The public contract: one client per service (Sales, Shift, Catalog...). -->
+    <PackageReference Include="StillDeep.Intelligence.Client" />
+    <!-- Typed read of the Pets extension records (PetView); the register loads the installed extension itself. -->
+    <PackageReference Include="StillDeep.Plugins.Pets" />
+  </ItemGroup>
+</Project>

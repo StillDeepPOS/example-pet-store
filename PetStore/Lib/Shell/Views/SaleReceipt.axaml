@@ -1,0 +1,73 @@
+<shell:PosView xmlns="https://github.com/avaloniaui"
+               xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+               xmlns:shell="using:StillDeep.Examples.PetStore.Shell"
+               xmlns:ui="using:StillDeep.Examples.PetStore.Shell.Ui"
+               x:Class="StillDeep.Examples.PetStore.Shell.Views.SaleReceipt"
+               IsVisible="False">
+    <!--
+      Receipt of the sale that just ended, set above the next sale: checked chip, invoice and print state, change to give as a
+      brass medal, then reprint, gift receipt, duplicate and the close cross.
+    -->
+    <shell:PosView.Styles>
+        <Style Selector="Border#Card">
+            <Setter Property="Background" Value="{DynamicResource SurfaceBrush}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource LineBrush}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="CornerRadius" Value="16" />
+            <Setter Property="Padding" Value="12,10" />
+            <Setter Property="Margin" Value="0,0,0,14" />
+            <Setter Property="BoxShadow" Value="{DynamicResource ShadowMd}" />
+        </Style>
+        <Style Selector="Border#Card.error">
+            <Setter Property="Background" Value="{DynamicResource WarningSoftBrush}" />
+        </Style>
+        <Style Selector="Border#Mark">
+            <Setter Property="Width" Value="44" />
+            <Setter Property="Height" Value="44" />
+            <Setter Property="CornerRadius" Value="22" />
+            <Setter Property="Background" Value="{DynamicResource SuccessSoftBrush}" />
+            <Setter Property="TextElement.Foreground" Value="{DynamicResource SuccessBrush}" />
+        </Style>
+        <Style Selector="Border#Card.error Border#Mark">
+            <Setter Property="Background" Value="{DynamicResource SurfaceBrush}" />
+            <Setter Property="TextElement.Foreground" Value="{DynamicResource WarningBrush}" />
+        </Style>
+        <Style Selector="Border#Card.error TextBlock#Heading, Border#Card.error TextBlock#State">
+            <Setter Property="Foreground" Value="{DynamicResource WarningBrush}" />
+        </Style>
+        <Style Selector="Border#Change">
+            <Setter Property="Background" Value="{DynamicResource LaitonBrush}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource LaitonEdgeBrush}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="CornerRadius" Value="12" />
+            <Setter Property="Padding" Value="14,4" />
+            <Setter Property="TextElement.Foreground" Value="{DynamicResource OnLaitonBrush}" />
+        </Style>
+    </shell:PosView.Styles>
+
+    <Border x:Name="Card">
+        <Grid ColumnDefinitions="Auto,*,Auto,Auto" ColumnSpacing="14">
+            <Border x:Name="Mark" VerticalAlignment="Center">
+                <ui:Icon x:Name="MarkIcon" Kind="check" Size="22" HorizontalAlignment="Center" VerticalAlignment="Center" />
+            </Border>
+            <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="2">
+                <TextBlock x:Name="Heading" FontSize="17" FontWeight="ExtraBold" TextWrapping="Wrap" />
+                <TextBlock x:Name="State" Classes="muted" FontSize="13" TextWrapping="Wrap" />
+            </StackPanel>
+            <Border x:Name="Change" Grid.Column="2" VerticalAlignment="Center">
+                <StackPanel HorizontalAlignment="Right">
+                    <TextBlock x:Name="ChangeCaption" FontSize="12" FontWeight="Bold" HorizontalAlignment="Right" />
+                    <TextBlock x:Name="ChangeAmount" FontSize="24" FontWeight="ExtraBold" HorizontalAlignment="Right" />
+                </StackPanel>
+            </Border>
+            <WrapPanel Grid.Column="3" VerticalAlignment="Center" ItemSpacing="6" LineSpacing="6">
+                <Button x:Name="ReprintButton" Click="OnReprint" />
+                <Button x:Name="GiftButton" Click="OnGift" />
+                <Button x:Name="DuplicateButton" Click="OnDuplicate" />
+                <Button x:Name="CloseButton" Classes="ghost" Click="OnClose">
+                    <ui:Icon Kind="fermer" Size="16" />
+                </Button>
+            </WrapPanel>
+        </Grid>
+    </Border>
+</shell:PosView>

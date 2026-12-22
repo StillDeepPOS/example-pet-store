@@ -1,0 +1,14 @@
+<dialogs:PosDialog xmlns="https://github.com/avaloniaui"
+                   xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                   xmlns:dialogs="using:StillDeep.Examples.PetStore.Shell.Dialogs"
+                   xmlns:ui="using:StillDeep.Examples.PetStore.Shell.Ui"
+                   x:Class="StillDeep.Examples.PetStore.Shell.Dialogs.TextPromptDialog"
+                   Width="440">
+    <!-- A line of free text: the sale's note, the label of a parked cart. -->
+    <DockPanel>
+        <ui:DialogFooter x:Name="Footer" DockPanel.Dock="Bottom" />
+        <StackPanel Classes="dialog-body">
+            <TextBox x:Name="Value" />
+        </StackPanel>
+    </DockPanel>
+</dialogs:PosDialog>

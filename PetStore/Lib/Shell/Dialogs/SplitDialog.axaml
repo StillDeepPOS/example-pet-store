@@ -1,0 +1,23 @@
+<dialogs:PosDialog xmlns="https://github.com/avaloniaui"
+                   xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                   xmlns:dialogs="using:StillDeep.Examples.PetStore.Shell.Dialogs"
+                   xmlns:ui="using:StillDeep.Examples.PetStore.Shell.Ui"
+                   x:Class="StillDeep.Examples.PetStore.Shell.Dialogs.SplitDialog"
+                   Width="440">
+    <!--
+      Split payment: the balance in equal shares (one touch on the number, or another number) or an open amount to take now.
+      Each share is then paid with one touch on its method.
+    -->
+    <DockPanel>
+        <ui:DialogFooter x:Name="Footer" DockPanel.Dock="Bottom" />
+        <StackPanel Classes="dialog-body">
+            <TextBlock x:Name="Due" Classes="strong" />
+            <TextBlock x:Name="SharesLabel" Classes="label" />
+            <UniformGrid x:Name="PresetButtons" Columns="4" ColumnSpacing="8" />
+            <TextBlock x:Name="PartsLabel" Classes="label" TextWrapping="Wrap" />
+            <TextBox x:Name="Parts" />
+            <TextBlock x:Name="AmountLabel" Classes="label" />
+            <TextBox x:Name="Amount" />
+        </StackPanel>
+    </DockPanel>
+</dialogs:PosDialog>

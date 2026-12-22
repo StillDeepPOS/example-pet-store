@@ -1,0 +1,79 @@
+<dialogs:PosDialog xmlns="https://github.com/avaloniaui"
+                   xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                   xmlns:dialogs="using:StillDeep.Examples.PetStore.Shell.Dialogs"
+                   xmlns:ui="using:StillDeep.Examples.PetStore.Shell.Ui"
+                   x:Class="StillDeep.Examples.PetStore.Shell.Dialogs.PetEditDialog"
+                   Width="720" MaxHeight="880">
+    <!--
+      An animal's record: creation (owner given) or edit, saved through the contract (DocumentService.SaveDocument). The
+      server validates; a typed breed that does not exist is created on save.
+    -->
+    <DockPanel>
+        <ui:DialogFooter x:Name="Footer" DockPanel.Dock="Bottom" />
+        <ScrollViewer>
+            <StackPanel Classes="dialog-body">
+                <StackPanel Orientation="Horizontal" Spacing="12">
+                    <ui:PetAvatar x:Name="Avatar" Width="52" Height="52" CornerRadius="26" />
+                    <TextBlock x:Name="HeadName" Classes="title" FontSize="20" VerticalAlignment="Center" />
+                </StackPanel>
+
+                <Grid ColumnDefinitions="*,*" ColumnSpacing="20">
+                    <StackPanel Spacing="6">
+                        <TextBlock x:Name="NameLabel" Classes="label" />
+                        <TextBox x:Name="PetName" />
+                        <TextBlock x:Name="SpeciesLabel" Classes="label" />
+                        <ComboBox x:Name="Species" HorizontalAlignment="Stretch" SelectionChanged="OnSpeciesChanged" />
+                        <TextBlock x:Name="BreedLabel" Classes="label" TextWrapping="Wrap" />
+                        <AutoCompleteBox x:Name="Breed" FilterMode="ContainsOrdinal" MinimumPrefixLength="0" />
+                        <TextBlock x:Name="SexLabel" Classes="label" />
+                        <ComboBox x:Name="Sex" HorizontalAlignment="Stretch" />
+                        <CheckBox x:Name="Sterilized" />
+                        <TextBlock x:Name="ColorLabel" Classes="label" />
+                        <TextBox x:Name="Coat" />
+                    </StackPanel>
+                    <StackPanel Grid.Column="1" Spacing="6">
+                        <TextBlock x:Name="BirthLabel" Classes="label" />
+                        <CalendarDatePicker x:Name="Birth" HorizontalAlignment="Stretch" />
+                        <CheckBox x:Name="Approx" />
+                        <TextBlock x:Name="WeightLabel" Classes="label" />
+                        <TextBox x:Name="Weight" />
+                        <TextBlock x:Name="ChipLabel" Classes="label" />
+                        <TextBox x:Name="Microchip" />
+                        <TextBlock x:Name="AllergiesLabel" Classes="label" />
+                        <TextBox x:Name="Allergies" />
+                        <TextBlock x:Name="VetLabel" Classes="label" />
+                        <TextBox x:Name="Vet" />
+                    </StackPanel>
+                </Grid>
+
+                <TextBlock x:Name="TraitsLabel" Classes="label" />
+                <WrapPanel x:Name="Traits" ItemSpacing="14" LineSpacing="4" />
+                <TextBlock x:Name="HealthLabel" Classes="label" />
+                <TextBox x:Name="Health" AcceptsReturn="True" TextWrapping="Wrap" MinHeight="60" />
+                <TextBlock x:Name="NotesLabel" Classes="label" />
+                <TextBox x:Name="Notes" AcceptsReturn="True" TextWrapping="Wrap" MinHeight="60" />
+
+                <!-- Sale and origin: up for adoption, fee, ready on, original breeder. -->
+                <Border Classes="banner muted" Margin="0,8,0,0">
+                    <StackPanel Spacing="6">
+                        <TextBlock x:Name="SaleTitle" Classes="strong" />
+                        <TextBlock x:Name="StateLabel" Classes="label" />
+                        <ComboBox x:Name="SaleState" HorizontalAlignment="Stretch" SelectionChanged="OnSaleStateChanged" />
+                        <TextBlock x:Name="ReadyLabel" Classes="label" />
+                        <CalendarDatePicker x:Name="ReadyOn" HorizontalAlignment="Left" Width="220" />
+                        <StackPanel Orientation="Horizontal" Spacing="10">
+                            <TextBlock x:Name="BreederText" VerticalAlignment="Center" TextWrapping="Wrap" />
+                            <Button x:Name="BreederButton" Click="OnChooseBreeder" />
+                        </StackPanel>
+                        <StackPanel x:Name="SalePanel" Spacing="6">
+                            <TextBlock x:Name="PriceLabel" Classes="label" />
+                            <TextBox x:Name="SalePrice" Width="200" HorizontalAlignment="Left" />
+                            <TextBlock x:Name="SkuLabel" Classes="label" />
+                            <TextBox x:Name="SaleSku" />
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </ScrollViewer>
+    </DockPanel>
+</dialogs:PosDialog>

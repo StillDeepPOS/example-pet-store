@@ -1,0 +1,271 @@
+<shell:PosView xmlns="https://github.com/avaloniaui"
+               xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+               xmlns:shell="using:StillDeep.Examples.PetStore.Shell"
+               xmlns:views="using:StillDeep.Examples.PetStore.Shell.Views"
+               xmlns:ui="using:StillDeep.Examples.PetStore.Shell.Ui"
+               x:Class="StillDeep.Examples.PetStore.Shell.Views.AdoptionGallery">
+    <!--
+      Adoption tab's shop window: the gallery of animals looking for a family (horizontal cards, square photo on the left),
+      then an animal's record. It replaces the sale screen's catalogue: same cart, same payment.
+    -->
+    <shell:PosView.Styles>
+        <Style Selector="Border.pet-card">
+            <Setter Property="Background" Value="{DynamicResource SurfaceBrush}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource LineBrush}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="CornerRadius" Value="16" />
+            <Setter Property="BoxShadow" Value="{DynamicResource ShadowMd}" />
+        </Style>
+        <!-- The photo is clipped at the corners by this inner frame: clipped by the card itself, the shadow would disappear. -->
+        <Style Selector="Border.pet-clip">
+            <Setter Property="CornerRadius" Value="15" />
+            <Setter Property="ClipToBounds" Value="True" />
+        </Style>
+        <Style Selector="Border.badge">
+            <Setter Property="CornerRadius" Value="999" />
+            <Setter Property="Padding" Value="7,2" />
+            <Setter Property="TextElement.FontSize" Value="11" />
+            <Setter Property="TextElement.FontWeight" Value="Bold" />
+        </Style>
+        <Style Selector="Border.badge.free">
+            <Setter Property="Background" Value="{DynamicResource SelectedBrush}" />
+            <Setter Property="TextElement.Foreground" Value="{DynamicResource OnSelectedBrush}" />
+        </Style>
+        <Style Selector="Border.badge.held">
+            <Setter Property="Background" Value="{DynamicResource LaitonSoftBrush}" />
+            <Setter Property="TextElement.Foreground" Value="{DynamicResource LaitonInkBrush}" />
+        </Style>
+        <Style Selector="Border.badge.wait">
+            <Setter Property="Background" Value="{DynamicResource SurfaceRaisedBrush}" />
+            <Setter Property="TextElement.Foreground" Value="{DynamicResource TextBrush}" />
+        </Style>
+        <Style Selector="Border.badge.done">
+            <Setter Property="Background" Value="{DynamicResource DoneSoftBrush}" />
+            <Setter Property="TextElement.Foreground" Value="{DynamicResource DoneInkBrush}" />
+        </Style>
+        <Style Selector="Border.medal">
+            <Setter Property="Background" Value="{DynamicResource LaitonBrush}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource LaitonEdgeBrush}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="CornerRadius" Value="999" />
+            <Setter Property="Padding" Value="10,2" />
+            <Setter Property="TextElement.Foreground" Value="{DynamicResource OnLaitonBrush}" />
+            <Setter Property="TextElement.FontWeight" Value="ExtraBold" />
+            <Setter Property="BoxShadow" Value="{DynamicResource ShadowSm}" />
+        </Style>
+        <Style Selector="Border.trait">
+            <Setter Property="CornerRadius" Value="999" />
+            <Setter Property="Padding" Value="8,2" />
+            <Setter Property="Background" Value="{DynamicResource SurfaceAltBrush}" />
+            <Setter Property="TextElement.FontSize" Value="12" />
+            <Setter Property="TextElement.FontWeight" Value="SemiBold" />
+        </Style>
+        <Style Selector="Border.trait.alert">
+            <Setter Property="Background" Value="{DynamicResource WarningSoftBrush}" />
+            <Setter Property="TextElement.Foreground" Value="{DynamicResource WarningBrush}" />
+        </Style>
+        <Style Selector="Border.box">
+            <Setter Property="Background" Value="{DynamicResource SurfaceBrush}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource LineBrush}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="CornerRadius" Value="16" />
+            <Setter Property="Padding" Value="16,14" />
+        </Style>
+        <Style Selector="Button.pet-row">
+            <Setter Property="HorizontalAlignment" Value="Stretch" />
+            <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+            <Setter Property="Padding" Value="6" />
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="BorderBrush" Value="Transparent" />
+        </Style>
+        <Style Selector="Button.pet-row /template/ Border#Root">
+            <Setter Property="BoxShadow" Value="none" />
+        </Style>
+    </shell:PosView.Styles>
+
+    <DockPanel>
+        <Border x:Name="ErrorBanner" DockPanel.Dock="Top" Classes="banner" Margin="0,0,0,8" IsVisible="False">
+            <TextBlock x:Name="ErrorText" />
+        </Border>
+
+        <Panel>
+            <!-- Gallery: title and summary, search, species, cards, then recent reservations and adoptions. -->
+            <DockPanel x:Name="Gallery">
+                <StackPanel DockPanel.Dock="Top" Spacing="8" Margin="0,0,0,10">
+                    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+                        <StackPanel>
+                            <TextBlock x:Name="GalleryTitle" Classes="title" FontSize="21" />
+                            <TextBlock x:Name="Summary" Classes="muted" FontWeight="SemiBold" TextWrapping="Wrap" />
+                        </StackPanel>
+                        <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+                            <TextBox x:Name="Search" Width="240" TextChanged="OnSearch" />
+                            <Button x:Name="NewButton" Click="OnNew">
+                                <StackPanel Classes="btn"><ui:Icon Kind="plus" Size="16" /><TextBlock x:Name="NewText" /></StackPanel>
+                            </Button>
+                        </StackPanel>
+                    </Grid>
+                    <WrapPanel x:Name="SpeciesChips" ItemSpacing="6" LineSpacing="6" />
+                </StackPanel>
+
+                <ScrollViewer>
+                    <StackPanel Spacing="14" Margin="0,0,0,16">
+                        <TextBlock x:Name="EmptyText" Classes="muted" IsVisible="False" />
+                        <ItemsControl x:Name="Cards">
+                            <ItemsControl.ItemsPanel>
+                                <ItemsPanelTemplate>
+                                    <ui:FillWrapPanel MinItemWidth="340" ItemSpacing="12" LineSpacing="12" Margin="0,0,14,0" />
+                                </ItemsPanelTemplate>
+                            </ItemsControl.ItemsPanel>
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate x:DataType="views:AdoptionCard">
+                                    <Border Classes="pet-card">
+                                        <Border Classes="pet-clip">
+                                            <Grid ColumnDefinitions="130,*">
+                                                <!-- Square photo, states on top, fee as a medal at the bottom. -->
+                                                <Panel Height="168" VerticalAlignment="Top">
+                                                    <ui:PetAvatar PetName="{Binding Name}" PhotoUrl="{Binding PhotoUrl}" Classes="square" CornerRadius="0" />
+                                                    <ItemsControl ItemsSource="{Binding Badges}" Margin="6" VerticalAlignment="Top" HorizontalAlignment="Left">
+                                                        <ItemsControl.ItemTemplate>
+                                                            <DataTemplate x:DataType="views:AdoptionBadge">
+                                                                <Border Classes="badge" Classes.free="{Binding Free}" Classes.held="{Binding Held}" Classes.wait="{Binding Wait}" Classes.done="{Binding Done}" Margin="0,0,0,4" HorizontalAlignment="Left">
+                                                                    <TextBlock Text="{Binding Label}" />
+                                                                </Border>
+                                                            </DataTemplate>
+                                                        </ItemsControl.ItemTemplate>
+                                                    </ItemsControl>
+                                                    <Border Classes="medal" Margin="6" HorizontalAlignment="Left" VerticalAlignment="Bottom"
+                                                            IsVisible="{Binding Price, Converter={x:Static StringConverters.IsNotNullOrEmpty}}">
+                                                        <TextBlock Text="{Binding Price}" FontSize="13" />
+                                                    </Border>
+                                                </Panel>
+                                                <StackPanel Grid.Column="1" Margin="12,10,12,10" Spacing="2">
+                                                    <TextBlock Text="{Binding Name}" FontSize="17" FontWeight="ExtraBold" />
+                                                    <TextBlock Text="{Binding Kind}" Classes="muted" FontWeight="SemiBold" TextWrapping="Wrap" />
+                                                    <TextBlock Text="{Binding Looks}" FontSize="12" TextWrapping="Wrap"
+                                                               IsVisible="{Binding Looks, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+                                                    <TextBlock Text="{Binding Age}" FontSize="12" TextWrapping="Wrap"
+                                                               IsVisible="{Binding Age, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+                                                    <ItemsControl ItemsSource="{Binding Traits}" Margin="0,4,0,0">
+                                                        <ItemsControl.ItemsPanel>
+                                                            <ItemsPanelTemplate><WrapPanel ItemSpacing="4" LineSpacing="4" /></ItemsPanelTemplate>
+                                                        </ItemsControl.ItemsPanel>
+                                                        <ItemsControl.ItemTemplate>
+                                                            <DataTemplate x:DataType="views:AdoptionTrait">
+                                                                <Border Classes="trait" Classes.alert="{Binding Alert}"><TextBlock Text="{Binding Label}" /></Border>
+                                                            </DataTemplate>
+                                                        </ItemsControl.ItemTemplate>
+                                                    </ItemsControl>
+                                                    <TextBlock Text="{Binding Held}" FontSize="12" FontWeight="Bold" Foreground="{DynamicResource LaitonInkBrush}"
+                                                               IsVisible="{Binding Held, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+                                                    <!-- Adopt alone on its row, full width: « Dans le panier », longer, does not push the other gestures. -->
+                                                    <Button Classes="primary" Margin="0,8,0,0" HorizontalAlignment="Stretch" Content="{Binding AdoptText}" IsEnabled="{Binding CanAdopt}"
+                                                            ToolTip.Tip="{Binding AdoptTip}" Click="OnAdopt" />
+                                                    <WrapPanel ItemSpacing="6" LineSpacing="6" Margin="0,4,0,0">
+                                                        <Button Content="{Binding ReserveText}" IsVisible="{Binding CanReserve}" Click="OnReserve" />
+                                                        <Button Classes="ghost" Click="OnOpenSheet">
+                                                            <StackPanel Classes="btn"><ui:Icon Kind="fiche" Size="15" /><TextBlock Text="{Binding SheetText}" /></StackPanel>
+                                                        </Button>
+                                                    </WrapPanel>
+                                                </StackPanel>
+                                            </Grid>
+                                        </Border>
+                                    </Border>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+
+                        <WrapPanel ItemSpacing="12" LineSpacing="12">
+                            <Border x:Name="ReservedBox" Classes="box" Width="372" IsVisible="False">
+                                <StackPanel Spacing="4">
+                                    <StackPanel Classes="btn"><ui:Icon Kind="cote" Size="16" /><TextBlock x:Name="ReservedTitle" Classes="strong" /></StackPanel>
+                                    <StackPanel x:Name="ReservedRows" />
+                                </StackPanel>
+                            </Border>
+                            <Border x:Name="RecentBox" Classes="box" Width="372" IsVisible="False">
+                                <StackPanel Spacing="4">
+                                    <StackPanel Classes="btn"><ui:Icon Kind="adoption" Size="16" /><TextBlock x:Name="RecentTitle" Classes="strong" /></StackPanel>
+                                    <StackPanel x:Name="RecentRows" />
+                                </StackPanel>
+                            </Border>
+                        </WrapPanel>
+                        <Button x:Name="MoreButton" HorizontalAlignment="Center" Click="OnMore" IsVisible="False" />
+                    </StackPanel>
+                </ScrollViewer>
+            </DockPanel>
+
+            <!-- An animal's record: large photo, name, fee and gestures, then identity, health, character, origin. -->
+            <DockPanel x:Name="Sheet" IsVisible="False">
+                <Button x:Name="BackButton" DockPanel.Dock="Top" Classes="ghost" HorizontalAlignment="Left" Click="OnBack" Margin="0,0,0,8">
+                    <StackPanel Classes="btn"><ui:Icon Kind="gauche" Size="15" /><TextBlock x:Name="BackText" /></StackPanel>
+                </Button>
+                <ScrollViewer>
+                    <Grid ColumnDefinitions="260,*" ColumnSpacing="22" Margin="0,0,0,16">
+                        <!-- The photo rounds itself: a frame that clipped at its edges would also clip its shadow. -->
+                        <Border Width="260" Height="260" CornerRadius="16" VerticalAlignment="Top" BoxShadow="{DynamicResource ShadowMd}">
+                            <ui:PetAvatar x:Name="SheetPhoto" Classes="square" CornerRadius="16" FontSize="96" />
+                        </Border>
+                        <StackPanel Grid.Column="1" Spacing="14">
+                            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="16">
+                                <StackPanel Spacing="4">
+                                    <WrapPanel x:Name="SheetBadges" ItemSpacing="6" />
+                                    <TextBlock x:Name="SheetName" FontSize="32" FontWeight="ExtraBold" />
+                                    <TextBlock x:Name="SheetKind" Classes="muted" FontWeight="SemiBold" />
+                                    <TextBlock x:Name="SheetHeld" FontWeight="Bold" Foreground="{DynamicResource LaitonInkBrush}" />
+                                </StackPanel>
+                                <StackPanel Grid.Column="1" Spacing="6" VerticalAlignment="Bottom">
+                                    <TextBlock x:Name="FeeLabel" Classes="label" />
+                                    <WrapPanel ItemSpacing="8" LineSpacing="8">
+                                        <Border x:Name="SheetPrice" Classes="medal" VerticalAlignment="Center"><TextBlock x:Name="SheetPriceText" FontSize="16" /></Border>
+                                        <TextBlock x:Name="SheetNoPrice" Classes="muted" VerticalAlignment="Center" />
+                                        <Button x:Name="SheetReserve" Click="OnSheetReserve">
+                                            <StackPanel Classes="btn"><ui:Icon Kind="cote" Size="15" /><TextBlock x:Name="SheetReserveText" /></StackPanel>
+                                        </Button>
+                                        <Button x:Name="SheetRelease" Click="OnSheetRelease" />
+                                        <Button x:Name="SheetAdopt" Classes="primary" Click="OnSheetAdopt">
+                                            <StackPanel Classes="btn"><ui:Icon Kind="adoption" Size="15" /><TextBlock x:Name="SheetAdoptText" /></StackPanel>
+                                        </Button>
+                                    </WrapPanel>
+                                </StackPanel>
+                            </Grid>
+
+                            <WrapPanel ItemSpacing="12" LineSpacing="12">
+                                <Border Classes="box" Width="330">
+                                    <StackPanel Spacing="6">
+                                        <TextBlock x:Name="IdentityTitle" Classes="strong" />
+                                        <Grid x:Name="IdentityFacts" ColumnDefinitions="Auto,*" ColumnSpacing="14" RowSpacing="4" />
+                                    </StackPanel>
+                                </Border>
+                                <Border Classes="box" Width="330">
+                                    <StackPanel Spacing="6">
+                                        <StackPanel Classes="btn"><ui:Icon Kind="sante" Size="16" /><TextBlock x:Name="HealthTitle" Classes="strong" /></StackPanel>
+                                        <Grid x:Name="HealthFacts" ColumnDefinitions="Auto,*" ColumnSpacing="14" RowSpacing="4" />
+                                        <TextBlock x:Name="HealthNotes" TextWrapping="Wrap" />
+                                    </StackPanel>
+                                </Border>
+                                <Border Classes="box" Width="330">
+                                    <StackPanel Spacing="6">
+                                        <TextBlock x:Name="TemperamentTitle" Classes="strong" />
+                                        <WrapPanel x:Name="SheetTraits" ItemSpacing="4" LineSpacing="4" />
+                                        <TextBlock x:Name="NoTraits" Classes="muted" />
+                                        <TextBlock x:Name="SheetNotes" TextWrapping="Wrap" />
+                                    </StackPanel>
+                                </Border>
+                                <Border Classes="box" Width="330">
+                                    <StackPanel Spacing="8">
+                                        <StackPanel Classes="btn"><ui:Icon Kind="adoption" Size="16" /><TextBlock x:Name="OriginTitle" Classes="strong" /></StackPanel>
+                                        <TextBlock x:Name="BreederText" TextWrapping="Wrap" />
+                                        <TextBlock x:Name="AdopterText" TextWrapping="Wrap" />
+                                        <!-- Grid and not a horizontal StackPanel: the * column bounds the width, the text wraps. -->
+                                        <Grid ColumnDefinitions="Auto,*" ColumnSpacing="8"><ui:Icon Kind="document" Size="16" VerticalAlignment="Top" Margin="0,2,0,0" /><TextBlock Grid.Column="1" x:Name="ContractDoc" TextWrapping="Wrap" /></Grid>
+                                        <Grid ColumnDefinitions="Auto,*" ColumnSpacing="8"><ui:Icon Kind="fiche" Size="16" VerticalAlignment="Top" Margin="0,2,0,0" /><TextBlock Grid.Column="1" x:Name="RecordDoc" TextWrapping="Wrap" /></Grid>
+                                        <Button x:Name="EditButton" Classes="ghost" HorizontalAlignment="Left" Click="OnEdit" />
+                                    </StackPanel>
+                                </Border>
+                            </WrapPanel>
+                        </StackPanel>
+                    </Grid>
+                </ScrollViewer>
+            </DockPanel>
+        </Panel>
+    </DockPanel>
+</shell:PosView>

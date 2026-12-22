@@ -1,0 +1,36 @@
+<dialogs:PosDialog xmlns="https://github.com/avaloniaui"
+                   xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                   xmlns:dialogs="using:StillDeep.Examples.PetStore.Shell.Dialogs"
+                   xmlns:v1="using:StillDeep.Intelligence.Contracts.V1"
+                   x:Class="StillDeep.Examples.PetStore.Shell.Dialogs.InteractionChoiceDialog"
+                   Width="560">
+    <!--
+      An extension's question (or the screen's: the sale's animal): choose among the proposals, search further, create a
+      record, or skip when the question allows it.
+    -->
+    <StackPanel Margin="22,18" Spacing="6">
+        <TextBlock x:Name="QuestionTitle" Classes="title" FontSize="18" />
+        <TextBlock x:Name="QuestionMessage" Classes="muted" FontSize="14" />
+        <StackPanel x:Name="SearchPanel" IsVisible="False">
+            <TextBlock x:Name="SearchLabel" Classes="label" />
+            <TextBox x:Name="Search" TextChanged="OnSearchChanged" />
+        </StackPanel>
+        <ListBox x:Name="Choices" MaxHeight="360" Margin="0,8,0,0" DoubleTapped="OnDoubleTapped">
+            <ListBox.ItemTemplate>
+                <DataTemplate x:DataType="v1:InteractionChoice">
+                    <StackPanel>
+                        <TextBlock Text="{Binding Label}" FontWeight="SemiBold" />
+                        <TextBlock Text="{Binding Detail}" Classes="muted" IsVisible="{Binding Detail, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+                    </StackPanel>
+                </DataTemplate>
+            </ListBox.ItemTemplate>
+        </ListBox>
+        <TextBlock x:Name="ErrorText" Classes="danger" IsVisible="False" />
+        <WrapPanel HorizontalAlignment="Right" ItemSpacing="8" LineSpacing="8" Margin="0,10,0,0">
+            <Button x:Name="CreateButton" Click="OnCreate" />
+            <Button x:Name="SkipButton" Click="OnSkip" />
+            <Button x:Name="CancelButton" IsCancel="True" Click="OnCancel" />
+            <Button x:Name="ChooseButton" Classes="primary" IsDefault="True" Click="OnChoose" />
+        </WrapPanel>
+    </StackPanel>
+</dialogs:PosDialog>

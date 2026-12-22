@@ -1,0 +1,399 @@
+<shell:PosView xmlns="https://github.com/avaloniaui"
+               xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+               xmlns:shell="using:StillDeep.Examples.PetStore.Shell"
+               xmlns:views="using:StillDeep.Examples.PetStore.Shell.Views"
+               xmlns:ui="using:StillDeep.Examples.PetStore.Shell.Ui"
+               x:Class="StillDeep.Examples.PetStore.Shell.Views.AgendaView">
+    <!--
+      Agenda of the salon or the walks: week (default, seven columns), day per employee, month and list. A touched
+      appointment shows its actions in the bottom bar; a free cell of the Day view opens booking at that time, with that
+      employee.
+    -->
+    <shell:PosView.Styles>
+        <!-- Column of a day of the week; today ringed in fir green. -->
+        <Style Selector="Border.day">
+            <Setter Property="Background" Value="{DynamicResource DayColumnBrush}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource LineBrush}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="CornerRadius" Value="18" />
+            <Setter Property="Padding" Value="8" />
+        </Style>
+        <Style Selector="Border.day.today">
+            <Setter Property="BorderBrush" Value="{DynamicResource PrimaryBrush}" />
+            <Setter Property="BorderThickness" Value="2" />
+        </Style>
+        <Style Selector="Border.date">
+            <Setter Property="Width" Value="38" />
+            <Setter Property="Height" Value="38" />
+            <Setter Property="CornerRadius" Value="19" />
+            <Setter Property="Background" Value="{DynamicResource SurfaceAltBrush}" />
+            <Setter Property="TextElement.FontSize" Value="17" />
+            <Setter Property="TextElement.FontWeight" Value="ExtraBold" />
+        </Style>
+        <Style Selector="Border.day.today Border.date">
+            <Setter Property="Background" Value="{DynamicResource PrimaryBrush}" />
+            <Setter Property="TextElement.Foreground" Value="{DynamicResource OnPrimaryBrush}" />
+        </Style>
+        <Style Selector="Button.add-day">
+            <Setter Property="HorizontalAlignment" Value="Stretch" />
+            <Setter Property="HorizontalContentAlignment" Value="Center" />
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="BorderBrush" Value="{DynamicResource LineStrongBrush}" />
+            <Setter Property="Foreground" Value="{DynamicResource MutedBrush}" />
+        </Style>
+
+        <!-- An appointment's card: white, the selected one ringed in brass, cancelled or no-show faded. -->
+        <Style Selector="Button.rdv">
+            <Setter Property="HorizontalAlignment" Value="Stretch" />
+            <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+            <Setter Property="Padding" Value="10,8" />
+            <Setter Property="Background" Value="{DynamicResource SurfaceBrush}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource LineBrush}" />
+            <Setter Property="CornerRadius" Value="14" />
+        </Style>
+        <Style Selector="Button.rdv.here">
+            <Setter Property="BorderBrush" Value="{DynamicResource PrimaryBrush}" />
+            <Setter Property="BorderThickness" Value="2" />
+        </Style>
+        <Style Selector="Button.rdv.chosen">
+            <Setter Property="BorderBrush" Value="{DynamicResource LaitonBrush}" />
+            <Setter Property="BorderThickness" Value="3" />
+        </Style>
+        <Style Selector="Button.rdv.dim">
+            <Setter Property="Opacity" Value="0.6" />
+        </Style>
+        <!-- Small screen (days under 160 px): the cards keep their words whole, without the avatar or the clock icon. -->
+        <Style Selector="ItemsControl.narrow Border.day">
+            <Setter Property="Padding" Value="6" />
+        </Style>
+        <Style Selector="ItemsControl.narrow Border.date">
+            <Setter Property="Width" Value="30" />
+            <Setter Property="Height" Value="30" />
+            <Setter Property="TextElement.FontSize" Value="14" />
+        </Style>
+        <Style Selector="ItemsControl.narrow TextBlock.day-name">
+            <Setter Property="FontSize" Value="13" />
+        </Style>
+        <Style Selector="ItemsControl.narrow Button.rdv">
+            <Setter Property="Padding" Value="8" />
+        </Style>
+        <Style Selector="ItemsControl.narrow Panel.photo, ItemsControl.narrow ui|Icon.clock">
+            <Setter Property="IsVisible" Value="False" />
+        </Style>
+
+        <Style Selector="Border.state">
+            <Setter Property="CornerRadius" Value="999" />
+            <Setter Property="Padding" Value="8,2" />
+            <Setter Property="HorizontalAlignment" Value="Left" />
+            <Setter Property="Background" Value="{DynamicResource LaitonSoftBrush}" />
+            <Setter Property="TextElement.Foreground" Value="{DynamicResource LaitonInkBrush}" />
+            <Setter Property="TextElement.FontSize" Value="11" />
+            <Setter Property="TextElement.FontWeight" Value="Bold" />
+        </Style>
+        <Style Selector="Border.state.here">
+            <Setter Property="Background" Value="{DynamicResource SelectedBrush}" />
+            <Setter Property="TextElement.Foreground" Value="{DynamicResource OnSelectedBrush}" />
+        </Style>
+        <Style Selector="Border.state.done">
+            <Setter Property="Background" Value="{DynamicResource DoneSoftBrush}" />
+            <Setter Property="TextElement.Foreground" Value="{DynamicResource DoneInkBrush}" />
+        </Style>
+        <Style Selector="Border.state.off">
+            <Setter Property="Background" Value="{DynamicResource DangerSoftBrush}" />
+            <Setter Property="TextElement.Foreground" Value="{DynamicResource DangerBrush}" />
+        </Style>
+        <!-- The employee's initials set as a chip in the avatar's corner, as on the web; they widen as needed. -->
+        <Style Selector="Border.by">
+            <Setter Property="MinWidth" Value="20" />
+            <Setter Property="Height" Value="20" />
+            <Setter Property="Padding" Value="3,0" />
+            <Setter Property="CornerRadius" Value="10" />
+            <Setter Property="Background" Value="{DynamicResource SurfaceRaisedBrush}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource SurfaceBrush}" />
+            <Setter Property="BorderThickness" Value="1.5" />
+            <Setter Property="TextElement.FontSize" Value="9" />
+            <Setter Property="TextElement.FontWeight" Value="Bold" />
+        </Style>
+        <Style Selector="Border.now">
+            <Setter Property="BorderBrush" Value="{DynamicResource DangerBrush}" />
+            <Setter Property="BorderThickness" Value="0,2,0,0" />
+            <Setter Property="Padding" Value="0,2,0,0" />
+            <Setter Property="TextElement.Foreground" Value="{DynamicResource DangerBrush}" />
+            <Setter Property="TextElement.FontSize" Value="11" />
+            <Setter Property="TextElement.FontWeight" Value="Bold" />
+        </Style>
+        <Style Selector="Border.member">
+            <Setter Property="Background" Value="{DynamicResource SurfaceBrush}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource LineBrush}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="CornerRadius" Value="999" />
+            <Setter Property="Padding" Value="4,4,12,4" />
+        </Style>
+
+        <!-- Month: one cell per day, its first appointments as short lines. -->
+        <Style Selector="Border.month-cell">
+            <Setter Property="BorderBrush" Value="{DynamicResource LineBrush}" />
+            <Setter Property="BorderThickness" Value="0,1,1,0" />
+            <Setter Property="Padding" Value="4" />
+            <Setter Property="MinHeight" Value="96" />
+        </Style>
+        <Style Selector="Border.month-cell.out">
+            <Setter Property="Opacity" Value="0.5" />
+        </Style>
+        <Style Selector="Button.mini">
+            <Setter Property="HorizontalAlignment" Value="Stretch" />
+            <Setter Property="HorizontalContentAlignment" Value="Left" />
+            <Setter Property="Padding" Value="6,2" />
+            <Setter Property="MinHeight" Value="22" />
+            <Setter Property="FontSize" Value="12" />
+            <Setter Property="CornerRadius" Value="8" />
+            <Setter Property="Background" Value="{DynamicResource LaitonSoftBrush}" />
+            <Setter Property="BorderBrush" Value="Transparent" />
+        </Style>
+        <Style Selector="Button.mini.here">
+            <Setter Property="Background" Value="{DynamicResource SelectedBrush}" />
+        </Style>
+        <Style Selector="Button.mini.dim">
+            <Setter Property="Opacity" Value="0.55" />
+        </Style>
+
+        <!-- Day: one row per employee, time on the horizontal axis. -->
+        <Style Selector="Border.lane">
+            <Setter Property="Background" Value="{DynamicResource SurfaceAltBrush}" />
+            <Setter Property="CornerRadius" Value="10" />
+            <Setter Property="MinHeight" Value="64" />
+            <Setter Property="Cursor" Value="Hand" />
+        </Style>
+        <Style Selector="Border.selection">
+            <Setter Property="Background" Value="{DynamicResource SurfaceBrush}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource LineBrush}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="CornerRadius" Value="16" />
+            <Setter Property="Padding" Value="14,8" />
+            <Setter Property="BoxShadow" Value="{DynamicResource ShadowLift}" />
+        </Style>
+    </shell:PosView.Styles>
+
+    <DockPanel>
+        <!--
+          Header: title and period, navigation, views, new appointment. The title takes its place first and the tools wrap in
+          what is left: in an Auto column they would never wrap and would crush the title on a small screen.
+        -->
+        <DockPanel DockPanel.Dock="Top" HorizontalSpacing="16" Margin="0,0,0,10">
+            <StackPanel DockPanel.Dock="Left" VerticalAlignment="Center">
+                <TextBlock x:Name="Title" Classes="h1" />
+                <TextBlock x:Name="RangeText" Classes="muted" FontSize="16" FontWeight="SemiBold" TextWrapping="Wrap" />
+            </StackPanel>
+            <WrapPanel ItemSpacing="10" LineSpacing="8" VerticalAlignment="Center" HorizontalAlignment="Right" ItemsAlignment="End">
+                <Border Classes="segments">
+                    <StackPanel Orientation="Horizontal" Spacing="2">
+                        <Button x:Name="PreviousButton" Classes="ghost" Click="OnPrevious"><ui:Icon Kind="gauche" Size="16" /></Button>
+                        <Button x:Name="TodayButton" Classes="ghost" Click="OnToday" />
+                        <Button x:Name="NextButton" Classes="ghost" Click="OnNext"><ui:Icon Kind="droite" Size="16" /></Button>
+                    </StackPanel>
+                </Border>
+                <CalendarDatePicker x:Name="DayPicker" Width="160" SelectedDateChanged="OnDayPicked" />
+                <Border Classes="segments">
+                    <StackPanel Orientation="Horizontal" Spacing="2">
+                        <ToggleButton x:Name="DayMode" Classes="segment" Click="OnDayMode" />
+                        <ToggleButton x:Name="WeekMode" Classes="segment" Click="OnWeekMode" />
+                        <ToggleButton x:Name="MonthMode" Classes="segment" Click="OnMonthMode" />
+                        <ToggleButton x:Name="ListMode" Classes="segment" Click="OnListMode" />
+                    </StackPanel>
+                </Border>
+                <Button x:Name="NewButton" Classes="primary" Click="OnNew">
+                    <StackPanel Classes="btn"><ui:Icon Kind="plus" Size="16" /><TextBlock x:Name="NewText" /></StackPanel>
+                </Button>
+            </WrapPanel>
+        </DockPanel>
+
+        <!-- The week's team: avatar, name, number of appointments. -->
+        <StackPanel x:Name="TeamBar" DockPanel.Dock="Top" Orientation="Horizontal" Spacing="10" Margin="0,0,0,10">
+            <TextBlock x:Name="TeamLabel" Classes="muted" VerticalAlignment="Center" />
+            <ItemsControl x:Name="Team">
+                <ItemsControl.ItemsPanel>
+                    <ItemsPanelTemplate><WrapPanel ItemSpacing="8" LineSpacing="6" /></ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate x:DataType="views:TeamMember">
+                        <Border Classes="member">
+                            <StackPanel Orientation="Horizontal" Spacing="8">
+                                <Border Classes="avatar" Width="26" Height="26">
+                                    <TextBlock Text="{Binding Initials}" FontSize="10" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                </Border>
+                                <TextBlock Text="{Binding Name}" FontWeight="SemiBold" VerticalAlignment="Center" />
+                                <TextBlock Text="{Binding Count}" Classes="muted" VerticalAlignment="Center" />
+                            </StackPanel>
+                        </Border>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </StackPanel>
+
+        <Border x:Name="Banner" DockPanel.Dock="Top" Classes="banner" Margin="0,0,0,8" IsVisible="False">
+            <TextBlock x:Name="BannerText" TextWrapping="Wrap" />
+        </Border>
+
+        <!-- Touched appointment: its gestures; No-show and Cancel, rare and destructive, behind « Autres ». -->
+        <Border x:Name="SelectionBar" DockPanel.Dock="Bottom" Classes="selection" Margin="0,10,0,0" IsVisible="False">
+            <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="12">
+                <TextBlock x:Name="SelectionText" FontWeight="SemiBold" TextWrapping="Wrap" VerticalAlignment="Center" />
+                <WrapPanel Grid.Column="1" x:Name="SelectionActions" ItemSpacing="8" LineSpacing="6" VerticalAlignment="Center" />
+                <Button Grid.Column="2" x:Name="CloseSelectionButton" Classes="ghost" Click="OnCloseSelection" VerticalAlignment="Center">
+                    <ui:Icon Kind="fermer" Size="16" />
+                </Button>
+            </Grid>
+        </Border>
+
+        <Panel>
+            <TextBlock x:Name="EmptyText" Classes="muted" Margin="4,12" IsVisible="False" />
+
+            <!-- Week: seven columns, each day's cards in time order, « Maintenant » in its place. -->
+            <ItemsControl x:Name="Week">
+                <ItemsControl.ItemsPanel>
+                    <ItemsPanelTemplate><UniformGrid Rows="1" ColumnSpacing="10" /></ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate x:DataType="views:AgendaDay">
+                        <Border Classes="day" Classes.today="{Binding IsToday}">
+                            <DockPanel>
+                                <!-- The load has its own line, at the full width of the day: beside the date it ran over the next day. -->
+                                <Grid DockPanel.Dock="Top" ColumnDefinitions="Auto,*" RowDefinitions="Auto,Auto" ColumnSpacing="6" RowSpacing="4" Margin="0,0,0,8">
+                                    <Border Classes="date"><TextBlock Text="{Binding Number}" HorizontalAlignment="Center" VerticalAlignment="Center" /></Border>
+                                    <TextBlock Grid.Column="1" Classes="day-name" Text="{Binding Name}" FontWeight="Bold" VerticalAlignment="Center" />
+                                    <TextBlock Grid.Row="1" Grid.ColumnSpan="2" Text="{Binding Load}" Classes="muted" FontSize="12" TextWrapping="Wrap" />
+                                </Grid>
+                                <Button DockPanel.Dock="Bottom" Classes="add-day" Margin="0,8,0,0" Click="OnAddOnDay">
+                                    <StackPanel Classes="btn"><ui:Icon Kind="plus" Size="14" /><TextBlock Text="{Binding AddText}" /></StackPanel>
+                                </Button>
+                                <ScrollViewer>
+                                    <ItemsControl ItemsSource="{Binding Items}">
+                                        <ItemsControl.ItemsPanel>
+                                            <ItemsPanelTemplate><StackPanel Spacing="8" /></ItemsPanelTemplate>
+                                        </ItemsControl.ItemsPanel>
+                                        <ItemsControl.DataTemplates>
+                                            <DataTemplate x:DataType="views:NowMarker">
+                                                <Border Classes="now"><TextBlock Text="{Binding Text}" /></Border>
+                                            </DataTemplate>
+                                            <DataTemplate x:DataType="views:AgendaCard">
+                                                <Button Classes="rdv" Classes.here="{Binding Here}" Classes.chosen="{Binding Chosen}" Classes.dim="{Binding Dim}"
+                                                        ToolTip.Tip="{Binding Tooltip}" Click="OnCard">
+                                                    <StackPanel Spacing="4">
+                                                        <DockPanel HorizontalSpacing="8">
+                                                            <Panel DockPanel.Dock="Left" Classes="photo" Width="38" Height="38">
+                                                                <ui:PetAvatar PetName="{Binding Name}" PhotoUrl="{Binding PhotoUrl}" Width="38" Height="38" CornerRadius="19" />
+                                                                <Border Classes="by" HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0,0,-4,-4"
+                                                                        IsVisible="{Binding By, Converter={x:Static StringConverters.IsNotNullOrEmpty}}">
+                                                                    <TextBlock Text="{Binding By}" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                                                </Border>
+                                                            </Panel>
+                                                            <StackPanel VerticalAlignment="Center">
+                                                                <TextBlock Text="{Binding Name}" FontWeight="ExtraBold" FontSize="15" TextWrapping="Wrap" />
+                                                                <TextBlock Text="{Binding Customer}" Classes="muted" FontSize="12" TextWrapping="Wrap"
+                                                                           IsVisible="{Binding Customer, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+                                                            </StackPanel>
+                                                        </DockPanel>
+                                                        <TextBlock Text="{Binding ServiceWith}" FontWeight="SemiBold" FontSize="13" TextWrapping="Wrap" />
+                                                        <TextBlock Text="{Binding Held}" Classes="muted" FontSize="12" TextWrapping="Wrap"
+                                                                   IsVisible="{Binding Held, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+                                                        <DockPanel HorizontalSpacing="6">
+                                                            <ui:Icon DockPanel.Dock="Left" Classes="clock" Kind="horloge" Size="13" VerticalAlignment="Center" />
+                                                            <TextBlock Text="{Binding Time}" FontSize="13" />
+                                                        </DockPanel>
+                                                        <Border Classes="state" Classes.here="{Binding Here}" Classes.done="{Binding Done}" Classes.off="{Binding Dim}">
+                                                            <StackPanel Classes="btn" Spacing="4">
+                                                                <ui:Icon Kind="{Binding StateIcon}" Size="11" />
+                                                                <TextBlock Text="{Binding State}" />
+                                                            </StackPanel>
+                                                        </Border>
+                                                    </StackPanel>
+                                                </Button>
+                                            </DataTemplate>
+                                        </ItemsControl.DataTemplates>
+                                    </ItemsControl>
+                                </ScrollViewer>
+                            </DockPanel>
+                        </Border>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+
+            <!-- Month: seven columns of days, six weeks. -->
+            <Border x:Name="MonthPane" Classes="card" Padding="0" IsVisible="False">
+                <DockPanel>
+                    <ItemsControl x:Name="MonthHead" DockPanel.Dock="Top" Margin="8,8,8,4">
+                        <ItemsControl.ItemsPanel>
+                            <ItemsPanelTemplate><UniformGrid Rows="1" /></ItemsPanelTemplate>
+                        </ItemsControl.ItemsPanel>
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate x:DataType="x:String">
+                                <TextBlock Text="{Binding}" Classes="muted" FontWeight="Bold" Margin="4,0" />
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                    <ItemsControl x:Name="Month">
+                        <ItemsControl.ItemsPanel>
+                            <ItemsPanelTemplate><UniformGrid Columns="7" /></ItemsPanelTemplate>
+                        </ItemsControl.ItemsPanel>
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate x:DataType="views:AgendaDay">
+                                <Border Classes="month-cell" Classes.out="{Binding OutOfMonth}">
+                                    <StackPanel Spacing="3">
+                                        <Button Classes="ghost" Classes.selected="{Binding IsToday}" HorizontalAlignment="Left" Padding="8,0" MinHeight="26"
+                                                Content="{Binding Number}" ToolTip.Tip="{Binding DayTip}" Click="OnMonthDay" />
+                                        <ItemsControl ItemsSource="{Binding Items}">
+                                            <ItemsControl.ItemsPanel>
+                                                <ItemsPanelTemplate><StackPanel Spacing="3" /></ItemsPanelTemplate>
+                                            </ItemsControl.ItemsPanel>
+                                            <ItemsControl.DataTemplates>
+                                                <DataTemplate x:DataType="views:AgendaCard">
+                                                    <Button Classes="mini" Classes.here="{Binding Here}" Classes.dim="{Binding Dim}"
+                                                            ToolTip.Tip="{Binding Tooltip}" Click="OnCard">
+                                                        <TextBlock Text="{Binding Short}" TextWrapping="Wrap" />
+                                                    </Button>
+                                                </DataTemplate>
+                                            </ItemsControl.DataTemplates>
+                                        </ItemsControl>
+                                        <TextBlock Text="{Binding More}" Classes="muted" FontSize="12"
+                                                   IsVisible="{Binding More, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+                                    </StackPanel>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </DockPanel>
+            </Border>
+
+            <!-- Day: built on read (one row per employee, the cards at their time). -->
+            <Border x:Name="DayPane" Classes="card" IsVisible="False">
+                <ScrollViewer x:Name="DayHost" HorizontalScrollBarVisibility="Disabled" />
+            </Border>
+
+            <!-- Day list: one row per appointment, in time order. -->
+            <Border x:Name="ListPane" Classes="card" Padding="6" IsVisible="False">
+                <DockPanel>
+                    <ui:TableHead x:Name="ListHead" DockPanel.Dock="Top" Columns="150,1.6*,1.4*,1*,130" />
+                    <ListBox x:Name="Rows" Classes="table" SelectionChanged="OnRowSelected">
+                        <ListBox.ItemTemplate>
+                            <DataTemplate x:DataType="views:AgendaCard">
+                                <Grid Classes="row" ColumnDefinitions="150,1.6*,1.4*,1*,130">
+                                    <TextBlock Text="{Binding Time}" FontWeight="Bold" />
+                                    <StackPanel Grid.Column="1">
+                                        <TextBlock Text="{Binding Service}" FontWeight="SemiBold" />
+                                        <TextBlock Text="{Binding Held}" Classes="muted" FontSize="12"
+                                                   IsVisible="{Binding Held, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+                                    </StackPanel>
+                                    <TextBlock Grid.Column="2" Text="{Binding CustomerLine}" />
+                                    <TextBlock Grid.Column="3" Text="{Binding Employee}" />
+                                    <Border Grid.Column="4" Classes="state" Classes.here="{Binding Here}" Classes.done="{Binding Done}" Classes.off="{Binding Dim}">
+                                        <TextBlock Text="{Binding State}" />
+                                    </Border>
+                                </Grid>
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+                    </ListBox>
+                </DockPanel>
+            </Border>
+        </Panel>
+    </DockPanel>
+</shell:PosView>

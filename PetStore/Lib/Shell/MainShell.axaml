@@ -1,0 +1,213 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:ui="using:StillDeep.Examples.PetStore.Shell.Ui"
+        x:Class="StillDeep.Examples.PetStore.Shell.MainShell"
+        Width="1440" Height="900" MinWidth="1000" MinHeight="680"
+        WindowStartupLocation="CenterScreen" WindowState="Maximized"
+        Icon="avares://StillDeep.Examples.PetStore.Shell/Assets/stilldeep.ico">
+    <!--
+      Post window: header (medal, store and post, tabs as a segmented bar, link state, messages, pause, employee and their
+      menu), offline and clock banners, then the current screen. Sign-in, shift opening and pause replace the tabs while the
+      register is not the employee's. Notices as a toast at the bottom, conversations on the right.
+    -->
+    <Window.Styles>
+        <Style Selector="Border#Header">
+            <Setter Property="Background" Value="{DynamicResource HeaderGlassBrush}" />
+            <Setter Property="TextElement.Foreground" Value="{DynamicResource TextBrush}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource LineBrush}" />
+            <Setter Property="BorderThickness" Value="0,0,0,1" />
+            <Setter Property="Padding" Value="24,6" />
+        </Style>
+        <!-- Segmented bar: a stone hollow, the current tab as a white pill set inside. -->
+        <Style Selector="Border#Nav">
+            <Setter Property="Background" Value="{DynamicResource SurfaceAltBrush}" />
+            <Setter Property="CornerRadius" Value="999" />
+            <Setter Property="Padding" Value="3" />
+            <Setter Property="BoxShadow" Value="{DynamicResource ShadowInset}" />
+            <Setter Property="HorizontalAlignment" Value="Center" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+        </Style>
+        <Style Selector="Border.tab-pill">
+            <Setter Property="HorizontalAlignment" Value="Left" />
+            <Setter Property="VerticalAlignment" Value="Top" />
+            <Setter Property="CornerRadius" Value="999" />
+            <Setter Property="Background" Value="{DynamicResource TabPillBrush}" />
+            <Setter Property="BoxShadow" Value="{DynamicResource ShadowSm}" />
+            <!-- The slide itself (Offset) is animated by the compositor: see MainShell.SlideTabPill. -->
+            <Setter Property="Transitions">
+                <Transitions>
+                    <DoubleTransition Property="Width" Duration="0:0:0.22" Easing="CubicEaseOut" />
+                </Transitions>
+            </Setter>
+        </Style>
+        <!-- The current tab lets the sliding pill show instead of painting its own background. -->
+        <Style Selector="Border#Nav Button.nav.current">
+            <Setter Property="Background" Value="Transparent" />
+        </Style>
+        <Style Selector="Border#Nav Button.nav.current /template/ Border#Root">
+            <Setter Property="BoxShadow" Value="none" />
+        </Style>
+        <Style Selector="Border#Nav Button.nav">
+            <Setter Property="Transitions">
+                <Transitions>
+                    <BrushTransition Property="Foreground" Duration="0:0:0.22" />
+                    <BrushTransition Property="Background" Duration="0:0:0.12" />
+                </Transitions>
+            </Setter>
+            <Setter Property="MinHeight" Value="30" />
+            <Setter Property="Padding" Value="14,0" />
+            <Setter Property="FontWeight" Value="Bold" />
+        </Style>
+        <!-- Link state: fir-green « En ligne » chip; brass when the post works alone. -->
+        <Style Selector="Border#Connection">
+            <Setter Property="Background" Value="{DynamicResource SelectedBrush}" />
+            <Setter Property="CornerRadius" Value="999" />
+            <Setter Property="Padding" Value="12,0" />
+            <Setter Property="MinHeight" Value="30" />
+            <Setter Property="TextElement.Foreground" Value="{DynamicResource OnSelectedBrush}" />
+            <Setter Property="TextElement.FontWeight" Value="Bold" />
+            <Setter Property="TextElement.FontSize" Value="13" />
+        </Style>
+        <Style Selector="Border#Connection Ellipse">
+            <Setter Property="Fill" Value="{DynamicResource OnSelectedBrush}" />
+        </Style>
+        <Style Selector="Border#Connection.off Ellipse">
+            <Setter Property="Fill" Value="{DynamicResource LaitonInkBrush}" />
+        </Style>
+        <Style Selector="Border#Connection.off">
+            <Setter Property="Background" Value="{DynamicResource LaitonSoftBrush}" />
+            <Setter Property="TextElement.Foreground" Value="{DynamicResource LaitonInkBrush}" />
+        </Style>
+        <!-- Small screen (under 1180 px): the tabs, already on their own row, lose their icon; the names stay. -->
+        <Style Selector="Grid.compact ui|Icon.tab-icon">
+            <Setter Property="IsVisible" Value="False" />
+        </Style>
+        <Style Selector="Grid.compact Border#Nav Button.nav">
+            <Setter Property="Padding" Value="9,0" />
+            <Setter Property="FontSize" Value="13" />
+        </Style>
+        <!-- Medium computer (under 1520 px): the tabs move to their own row, under the post and the employee. -->
+        <Style Selector="Grid.narrow Border#Nav">
+            <Setter Property="Grid.Row" Value="1" />
+            <Setter Property="Grid.Column" Value="0" />
+            <Setter Property="Grid.ColumnSpan" Value="3" />
+            <Setter Property="Margin" Value="0,6,0,0" />
+        </Style>
+        <Style Selector="Button.menu-item">
+            <Setter Property="HorizontalAlignment" Value="Stretch" />
+            <Setter Property="HorizontalContentAlignment" Value="Left" />
+            <Setter Property="CornerRadius" Value="10" />
+        </Style>
+    </Window.Styles>
+
+    <Panel>
+        <Grid RowDefinitions="Auto,Auto,*">
+            <Border x:Name="Header" IsVisible="False">
+                <Grid x:Name="HeaderGrid" ColumnDefinitions="Auto,*,Auto" RowDefinitions="Auto,Auto" MinHeight="48">
+                    <StackPanel Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
+                        <ui:MedalMark Size="{DynamicResource HeaderLogoSize}" />
+                        <StackPanel VerticalAlignment="Center">
+                            <TextBlock x:Name="StoreName" Classes="muted" FontWeight="SemiBold" TextWrapping="NoWrap" />
+                            <TextBlock x:Name="PostName" FontSize="16" FontWeight="ExtraBold" LetterSpacing="-0.3" TextWrapping="NoWrap" />
+                        </StackPanel>
+                    </StackPanel>
+
+                    <!-- The tabs stay on one row: never split over two; too narrow, the bar scrolls. -->
+                    <Border x:Name="Nav" Grid.Column="1" Margin="20,0">
+                        <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Disabled">
+                            <!-- The current tab's pill is drawn under the buttons and slides from one tab to the other. -->
+                            <Panel>
+                                <Border x:Name="TabPill" Classes="tab-pill" IsVisible="False" />
+                                <StackPanel x:Name="TabBar" Orientation="Horizontal" Spacing="4" />
+                            </Panel>
+                        </ScrollViewer>
+                    </Border>
+
+                    <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="10" VerticalAlignment="Center">
+                        <Border x:Name="Connection" VerticalAlignment="Center">
+                            <StackPanel Orientation="Horizontal" Spacing="8">
+                                <Ellipse Width="8" Height="8" VerticalAlignment="Center" />
+                                <TextBlock x:Name="ConnectionText" VerticalAlignment="Center" TextWrapping="NoWrap" />
+                            </StackPanel>
+                        </Border>
+                        <Button x:Name="MessagesButton" Click="OnMessages">
+                            <StackPanel Classes="btn">
+                                <ui:Icon Kind="message" Size="16" />
+                                <TextBlock x:Name="MessagesText" />
+                                <Border x:Name="UnreadBadge" Classes="pill laiton" IsVisible="False" Padding="6,0">
+                                    <TextBlock x:Name="UnreadText" FontSize="11" />
+                                </Border>
+                            </StackPanel>
+                        </Button>
+                        <Button x:Name="PauseButton" Click="OnPause">
+                            <StackPanel Classes="btn">
+                                <ui:Icon Kind="pause" Size="16" />
+                                <TextBlock x:Name="PauseText" />
+                            </StackPanel>
+                        </Button>
+                        <Button x:Name="EmployeeButton" Padding="3,3,12,3">
+                            <StackPanel Classes="btn" Spacing="10">
+                                <Border Classes="avatar" Width="30" Height="30">
+                                    <TextBlock x:Name="EmployeeInitials" FontSize="13" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                </Border>
+                                <TextBlock x:Name="EmployeeName" />
+                                <ui:Icon Kind="bas" Size="16" TextElement.Foreground="{DynamicResource MutedBrush}" />
+                            </StackPanel>
+                            <Button.Flyout>
+                                <Flyout Placement="BottomEdgeAlignedRight">
+                                    <StackPanel MinWidth="230" Spacing="2">
+                                        <TextBlock x:Name="MenuStore" Classes="muted" Margin="12,6,12,0" />
+                                        <TextBlock x:Name="MenuWho" FontWeight="ExtraBold" Margin="12,0,12,6" />
+                                        <Button x:Name="CloseShiftItem" Classes="ghost menu-item" Click="OnCloseShift">
+                                            <StackPanel Classes="btn" Spacing="12">
+                                                <ui:Icon Kind="facture" />
+                                                <TextBlock x:Name="CloseShiftText" />
+                                            </StackPanel>
+                                        </Button>
+                                        <Button x:Name="SignOutItem" Classes="ghost menu-item" Click="OnSignOut">
+                                            <StackPanel Classes="btn" Spacing="12">
+                                                <ui:Icon Kind="retour" />
+                                                <TextBlock x:Name="SignOutText" />
+                                            </StackPanel>
+                                        </Button>
+                                    </StackPanel>
+                                </Flyout>
+                            </Button.Flyout>
+                        </Button>
+                    </StackPanel>
+                </Grid>
+            </Border>
+
+            <StackPanel Grid.Row="1" Margin="24,0">
+                <Border x:Name="OfflineBanner" Classes="banner warn" IsVisible="False">
+                    <TextBlock x:Name="OfflineText" />
+                </Border>
+                <Border x:Name="ClockBanner" Classes="banner warn" IsVisible="False">
+                    <TextBlock x:Name="ClockText" />
+                </Border>
+            </StackPanel>
+
+            <!-- Current screen: sign-in, shift opening, pause, or the chosen tab (the others stay hidden, alive). -->
+            <Panel Grid.Row="2" Margin="24,12,24,18">
+                <ContentControl x:Name="Gate" />
+                <Panel x:Name="TabViews" />
+            </Panel>
+        </Grid>
+
+        <!--
+          Conversations and assistant: panel on the right, only over the tabs. ClipToBounds false here and on the panel
+          (UserControl): a templated control clips its rendering to its rectangle and would cut the card's shadow.
+        -->
+        <ContentControl x:Name="ChatHost" HorizontalAlignment="Right" VerticalAlignment="Stretch" Margin="0,64,24,24" IsVisible="False" ClipToBounds="False" />
+
+        <!-- Notice as a toast, at the bottom of the window; it takes no click. -->
+        <Border x:Name="Toast" Classes="banner" IsVisible="False" IsHitTestVisible="False"
+                HorizontalAlignment="Center" VerticalAlignment="Bottom" Margin="32,0,32,24" MaxWidth="720"
+                BoxShadow="{DynamicResource ShadowLift}">
+            <TextBlock x:Name="ToastText" FontSize="16" />
+        </Border>
+
+        <!-- Veil under an open dialog: the register stays visible, but set back. -->
+        <Border x:Name="Veil" Background="{DynamicResource DialogVeilBrush}" IsVisible="False" />
+    </Panel>
+</Window>

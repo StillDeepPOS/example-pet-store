@@ -1,0 +1,163 @@
+<shell:PosView xmlns="https://github.com/avaloniaui"
+               xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+               xmlns:shell="using:StillDeep.Examples.PetStore.Shell"
+               xmlns:chat="using:StillDeep.Examples.PetStore.Shell.Chat"
+               xmlns:ui="using:StillDeep.Examples.PetStore.Shell.Ui"
+               x:Class="StillDeep.Examples.PetStore.Shell.Chat.ChatPanel"
+               ClipToBounds="False"
+               Width="400">
+    <!--
+      The post's conversations, in a panel to the right of the tabs: the list of colleagues and of the assistant, then one
+      conversation at a time. Every gesture goes through the contract (ChatService); state and events through the shift's
+      chat tracking (PostScreen.Chat).
+    -->
+    <shell:PosView.Styles>
+        <Style Selector="Border.bubble">
+            <Setter Property="Background" Value="{DynamicResource SurfaceAltBrush}" />
+            <Setter Property="CornerRadius" Value="14,14,14,4" />
+            <Setter Property="Padding" Value="10,7" />
+            <Setter Property="Margin" Value="0,0,40,6" />
+            <Setter Property="HorizontalAlignment" Value="Left" />
+        </Style>
+        <Style Selector="Border.bubble.mine">
+            <Setter Property="Background" Value="{DynamicResource SelectedBrush}" />
+            <Setter Property="TextElement.Foreground" Value="{DynamicResource OnSelectedBrush}" />
+            <Setter Property="CornerRadius" Value="14,14,4,14" />
+            <Setter Property="Margin" Value="40,0,0,6" />
+            <Setter Property="HorizontalAlignment" Value="Right" />
+        </Style>
+        <Style Selector="Border.bubble.failure">
+            <Setter Property="Background" Value="{DynamicResource DangerSoftBrush}" />
+            <Setter Property="TextElement.Foreground" Value="{DynamicResource DangerBrush}" />
+        </Style>
+        <Style Selector="Border.bubble.pending chat|ChatText">
+            <Setter Property="FontStyle" Value="Italic" />
+            <Setter Property="Opacity" Value="0.7" />
+        </Style>
+        <Style Selector="Border.product">
+            <Setter Property="Background" Value="{DynamicResource SurfaceBrush}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource LineBrush}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="CornerRadius" Value="10" />
+            <Setter Property="Padding" Value="6" />
+            <Setter Property="Margin" Value="0,6,0,0" />
+            <Setter Property="TextElement.Foreground" Value="{DynamicResource TextBrush}" />
+        </Style>
+    </shell:PosView.Styles>
+
+    <Border Classes="card" Padding="0">
+        <!-- The corners are clipped by this inner frame: clipped by the card itself, its shadow would disappear. -->
+        <Border CornerRadius="13" ClipToBounds="True">
+            <DockPanel>
+                <!-- Header: back to the list, contact, stop the assistant, close. -->
+                <Grid DockPanel.Dock="Top" ColumnDefinitions="Auto,Auto,*,Auto,Auto,Auto" ColumnSpacing="8" Margin="10,10,10,6">
+                    <Button x:Name="BackButton" Classes="ghost" Click="OnBack" Padding="6">
+                        <ui:Icon Kind="gauche" Size="16" />
+                    </Button>
+                    <Border Grid.Column="1" x:Name="PeerAvatar" Classes="avatar" Width="34" Height="34">
+                        <TextBlock x:Name="PeerInitials" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                    </Border>
+                    <StackPanel Grid.Column="2" VerticalAlignment="Center">
+                        <TextBlock x:Name="TitleText" FontWeight="Bold" FontSize="15" TextWrapping="Wrap" />
+                        <TextBlock x:Name="StatusText" Classes="muted" FontSize="11" />
+                    </StackPanel>
+                    <Button Grid.Column="3" x:Name="StopButton" Classes="action" Click="OnStop" />
+                    <Button Grid.Column="4" x:Name="NewTopicButton" Classes="action" Click="OnNewTopic" />
+                    <Button Grid.Column="5" x:Name="CloseButton" Classes="ghost" Click="OnClose" Padding="6">
+                        <ui:Icon Kind="fermer" Size="16" />
+                    </Button>
+                </Grid>
+
+                <!-- Input: attached products and files, product search, message. -->
+                <StackPanel x:Name="Compose" DockPanel.Dock="Bottom" Spacing="6" Margin="10,6,10,10">
+                    <WrapPanel x:Name="Attached" ItemSpacing="6" LineSpacing="6" />
+                    <StackPanel x:Name="ProductSearch" Spacing="4" IsVisible="False">
+                        <TextBox x:Name="ProductQuery" KeyDown="OnProductQueryKey" />
+                        <ListBox x:Name="ProductsFound" MaxHeight="180" SelectionChanged="OnProductFound">
+                            <ListBox.ItemTemplate>
+                                <DataTemplate x:DataType="chat:ProductRow">
+                                    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                                        <TextBlock Text="{Binding Name}" TextWrapping="Wrap" />
+                                        <TextBlock Grid.Column="1" Text="{Binding Price}" Classes="muted" />
+                                    </Grid>
+                                </DataTemplate>
+                            </ListBox.ItemTemplate>
+                        </ListBox>
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" Spacing="6">
+                        <Button x:Name="ProductButton" Classes="action" Click="OnProductButton" />
+                        <Button x:Name="FileButton" Classes="action" Click="OnFileButton" />
+                    </StackPanel>
+                    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="6">
+                        <TextBox x:Name="Input" AcceptsReturn="False" TextWrapping="Wrap" MaxHeight="120" KeyDown="OnInputKey" />
+                        <Button Grid.Column="1" x:Name="SendButton" Classes="primary" Click="OnSend" VerticalAlignment="Bottom" />
+                    </Grid>
+                </StackPanel>
+
+                <Panel>
+                    <!-- List: the assistant first, then the colleagues online. -->
+                    <ListBox x:Name="Contacts" SelectionChanged="OnContact" Margin="6,0">
+                        <ListBox.ItemTemplate>
+                            <DataTemplate x:DataType="chat:ContactRow">
+                                <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="10">
+                                    <Border Classes="avatar" Width="32" Height="32">
+                                        <TextBlock Text="{Binding Initials}" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="12" />
+                                    </Border>
+                                    <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                                        <TextBlock Text="{Binding Name}" FontWeight="SemiBold" TextWrapping="Wrap" />
+                                        <TextBlock Text="{Binding Status}" Classes="muted" FontSize="11" />
+                                    </StackPanel>
+                                    <Border Grid.Column="2" Classes="pill laiton" IsVisible="{Binding HasUnread}" VerticalAlignment="Center">
+                                        <TextBlock Text="{Binding Unread}" />
+                                    </Border>
+                                </Grid>
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+                    </ListBox>
+                    <TextBlock x:Name="NoContact" Classes="muted" TextWrapping="Wrap" Margin="14" IsVisible="False" />
+
+                    <!-- Conversation: bubbles on the right for the employee, on the left for the other; products cited below. -->
+                    <DockPanel x:Name="Conversation" IsVisible="False">
+                        <Border x:Name="AiStatus" DockPanel.Dock="Top" Classes="banner muted" Margin="10,0,10,6" IsVisible="False">
+                            <TextBlock x:Name="AiStatusText" TextWrapping="Wrap" />
+                        </Border>
+                        <ScrollViewer x:Name="Scroller" Padding="10,4">
+                            <StackPanel>
+                                <TextBlock x:Name="Hint" Classes="muted" TextWrapping="Wrap" Margin="0,4,0,8" />
+                                <ItemsControl x:Name="Messages">
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate x:DataType="chat:Bubble">
+                                            <Border Classes="bubble" Classes.mine="{Binding Mine}" Classes.failure="{Binding Failure}" Classes.pending="{Binding Pending}">
+                                                <StackPanel>
+                                                    <chat:ChatText Source="{Binding Text}" Rich="{Binding Rich}" IsVisible="{Binding HasText}" />
+                                                    <ItemsControl ItemsSource="{Binding Products}">
+                                                        <ItemsControl.ItemTemplate>
+                                                            <DataTemplate x:DataType="chat:ProductRow">
+                                                                <Border Classes="product">
+                                                                    <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="8">
+                                                                        <ui:MediaImage Url="{Binding ImageUrl}" Width="40" Height="40" Stretch="UniformToFill" />
+                                                                        <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                                                                            <TextBlock Text="{Binding Name}" FontWeight="SemiBold" TextWrapping="Wrap" />
+                                                                            <TextBlock Text="{Binding Price}" Classes="muted" FontSize="12" />
+                                                                        </StackPanel>
+                                                                        <Button Grid.Column="2" Classes="action" Content="{Binding AddLabel}" IsVisible="{Binding CanAdd}"
+                                                                                Click="OnAddProduct" VerticalAlignment="Center" />
+                                                                    </Grid>
+                                                                </Border>
+                                                            </DataTemplate>
+                                                        </ItemsControl.ItemTemplate>
+                                                    </ItemsControl>
+                                                    <TextBlock Text="{Binding Time}" FontSize="10" Opacity="0.7" HorizontalAlignment="Right" IsVisible="{Binding HasTime}" />
+                                                </StackPanel>
+                                            </Border>
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+                            </StackPanel>
+                        </ScrollViewer>
+                    </DockPanel>
+                </Panel>
+            </DockPanel>
+        </Border>
+    </Border>
+</shell:PosView>

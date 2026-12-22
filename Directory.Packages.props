@@ -1,0 +1,32 @@
+<Project>
+  <!--
+    StillDeep packages: the version committed in Core/ (nuget.config). STILLDEEP_PACKAGE_VERSION overrides it to try
+    another version (copy its .nupkg files into Core/ first).
+  -->
+  <PropertyGroup>
+    <StillDeepVersion Condition=" '$(STILLDEEP_PACKAGE_VERSION)' != '' ">$(STILLDEEP_PACKAGE_VERSION)</StillDeepVersion>
+    <StillDeepVersion Condition=" '$(StillDeepVersion)' == '' ">0.1.8</StillDeepVersion>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageVersion Include="StillDeep.Intelligence.Client" Version="$(StillDeepVersion)" />
+    <PackageVersion Include="StillDeep.Plugins.Pets" Version="$(StillDeepVersion)" />
+    <PackageVersion Include="StillDeep.Pos.Devices.Windows" Version="$(StillDeepVersion)" />
+    <PackageVersion Include="StillDeep.Pos.Lib" Version="$(StillDeepVersion)" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageVersion Include="Avalonia" Version="12.2.1" />
+    <PackageVersion Include="Avalonia.Desktop" Version="12.2.1" />
+    <PackageVersion Include="Avalonia.Themes.Fluent" Version="12.2.1" />
+    <PackageVersion Include="Avalonia.Headless" Version="12.2.1" />
+    <!--
+      Avalonia 12 pulls SkiaSharp 3 and its Linux native library; the StillDeep packages use SkiaSharp 4. Both native
+      packages write the same libSkiaSharp.so, so the Linux one is pinned to SkiaSharp's version or the post aborts at start.
+    -->
+    <PackageVersion Include="SkiaSharp" Version="4.159.0" />
+    <PackageVersion Include="SkiaSharp.NativeAssets.Linux" Version="4.159.0" />
+    <PackageVersion Include="Microsoft.CodeAnalysis.BannedApiAnalyzers" Version="5.6.0" />
+    <PackageVersion Include="Microsoft.NET.Test.Sdk" Version="18.13.0" />
+    <PackageVersion Include="xunit" Version="2.9.3" />
+    <PackageVersion Include="xunit.runner.visualstudio" Version="4.0.2" />
+  </ItemGroup>
+</Project>

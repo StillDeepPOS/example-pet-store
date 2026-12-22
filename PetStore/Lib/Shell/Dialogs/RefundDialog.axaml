@@ -1,0 +1,65 @@
+<dialogs:PosDialog xmlns="https://github.com/avaloniaui"
+                   xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                   xmlns:dialogs="using:StillDeep.Examples.PetStore.Shell.Dialogs"
+                   xmlns:ui="using:StillDeep.Examples.PetStore.Shell.Ui"
+                   x:Class="StillDeep.Examples.PetStore.Shell.Dialogs.RefundDialog"
+                   Width="720" MaxHeight="880">
+    <!--
+      Refund: quantities returned per line, payout (card credit, the sale's methods or another method), return to stock and
+      reason. The amount to give back and its share per method come from the post's preview, at every change.
+    -->
+    <DockPanel>
+        <ui:DialogFooter x:Name="Footer" DockPanel.Dock="Bottom" />
+        <ScrollViewer>
+            <StackPanel Classes="dialog-body">
+                <TextBlock x:Name="SaleAge" Classes="muted" TextWrapping="Wrap" />
+                <StackPanel Orientation="Horizontal" Spacing="8">
+                    <Button x:Name="AllButton" Classes="action" Click="OnAll" />
+                    <Button x:Name="NoneButton" Classes="action" Click="OnNone" />
+                </StackPanel>
+                <Grid x:Name="LinesGrid" ColumnDefinitions="*,90,100,90,110" ColumnSpacing="10" RowSpacing="6" Margin="0,6,0,0" />
+
+                <TextBlock x:Name="Note" Classes="muted" TextWrapping="Wrap" IsVisible="False" />
+
+                <TextBlock x:Name="TenderLabel" Classes="label" />
+                <!-- No preview has answered: nothing is shown as default, nothing goes. -->
+                <StackPanel x:Name="UnknownPanel" Spacing="6" IsVisible="False">
+                    <TextBlock x:Name="UnknownText" TextWrapping="Wrap" />
+                    <Button x:Name="RetryButton" Classes="action" Click="OnRetry" HorizontalAlignment="Left" />
+                </StackPanel>
+                <!-- The company credits a customer's stored-value card: the credit first. -->
+                <StackPanel x:Name="CreditPanel" Spacing="6" IsVisible="False">
+                    <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                        <ToggleButton x:Name="CreditChoice" HorizontalAlignment="Stretch" HorizontalContentAlignment="Left" Padding="12,8" Click="OnCredit">
+                            <StackPanel>
+                                <TextBlock x:Name="CreditTitle" FontWeight="Bold" TextWrapping="Wrap" />
+                                <TextBlock x:Name="CreditDetail" FontSize="12" TextWrapping="Wrap" />
+                            </StackPanel>
+                        </ToggleButton>
+                        <ToggleButton Grid.Column="1" x:Name="MoneyBackChoice" HorizontalAlignment="Stretch" HorizontalContentAlignment="Left" Padding="12,8" Click="OnMoneyBack">
+                            <StackPanel>
+                                <TextBlock x:Name="MoneyBackTitle" FontWeight="Bold" TextWrapping="Wrap" />
+                                <TextBlock x:Name="MoneyBackDetail" FontSize="12" TextWrapping="Wrap" />
+                            </StackPanel>
+                        </ToggleButton>
+                    </Grid>
+                    <TextBlock x:Name="CreditHint" Classes="muted" TextWrapping="Wrap" />
+                </StackPanel>
+                <!-- Otherwise: the sale's methods, or everything through one of the post's methods. -->
+                <StackPanel x:Name="MethodPanel" Spacing="6" IsVisible="False">
+                    <ComboBox x:Name="Method" HorizontalAlignment="Stretch" SelectionChanged="OnMethodChanged" />
+                    <TextBlock x:Name="MethodHint" Classes="muted" TextWrapping="Wrap" />
+                </StackPanel>
+
+                <CheckBox x:Name="ToStock" IsChecked="True" IsCheckedChanged="OnToStock" />
+
+                <TextBlock x:Name="ReasonLabel" Classes="label" />
+                <WrapPanel x:Name="Reasons" ItemSpacing="8" LineSpacing="8" />
+                <TextBox x:Name="OtherReason" IsVisible="False" />
+
+                <TextBlock x:Name="Total" Classes="strong" FontSize="18" Margin="0,8,0,0" />
+                <TextBlock x:Name="Tenders" TextWrapping="Wrap" />
+            </StackPanel>
+        </ScrollViewer>
+    </DockPanel>
+</dialogs:PosDialog>

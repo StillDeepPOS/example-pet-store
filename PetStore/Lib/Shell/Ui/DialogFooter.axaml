@@ -1,0 +1,12 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="StillDeep.Examples.PetStore.Shell.Ui.DialogFooter">
+    <!-- A dialog's footer: the error on the left (danger), then Cancel and the confirmation (Enter), stuck to the bottom. -->
+    <Border Classes="dialog-footer">
+        <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="8">
+            <TextBlock x:Name="ErrorText" Classes="danger" FontWeight="SemiBold" VerticalAlignment="Center" />
+            <Button x:Name="CancelButton" Grid.Column="1" IsCancel="True" Click="OnCancel" />
+            <Button x:Name="ConfirmButton" Grid.Column="2" Classes="primary" IsDefault="True" Click="OnConfirm" />
+        </Grid>
+    </Border>
+</UserControl>

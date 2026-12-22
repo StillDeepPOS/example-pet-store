@@ -1,0 +1,31 @@
+<shell:PosView xmlns="https://github.com/avaloniaui"
+               xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+               xmlns:shell="using:StillDeep.Examples.PetStore.Shell"
+               xmlns:ui="using:StillDeep.Examples.PetStore.Shell.Ui"
+               x:Class="StillDeep.Examples.PetStore.Shell.Views.ShiftOpenView">
+    <!-- Shift opening: the drawer's money; or the employee's shift left on another post, to resume or close. -->
+    <ui:GateCard x:Name="Card">
+        <StackPanel>
+            <Border x:Name="ElsewhereBanner" Classes="banner muted" IsVisible="False">
+                <StackPanel Spacing="12">
+                    <TextBlock x:Name="ElsewhereText" Foreground="{DynamicResource TextBrush}" />
+                    <WrapPanel ItemSpacing="8" LineSpacing="8">
+                        <Button x:Name="ResumeButton" Classes="primary" Click="OnResumeHere" />
+                        <Button x:Name="CloseElsewhereButton" Click="OnCloseElsewhere" />
+                    </WrapPanel>
+                </StackPanel>
+            </Border>
+            <Border x:Name="OfflineBanner" Classes="banner warn" IsVisible="False"><TextBlock x:Name="OfflineText" /></Border>
+
+            <StackPanel x:Name="FloatPanel">
+                <TextBlock x:Name="FloatLabel" Classes="label" />
+                <TextBox x:Name="Float" Classes="big" />
+                <TextBlock x:Name="FloatHint" Classes="muted" Margin="0,6,0,0" />
+            </StackPanel>
+            <Border x:Name="ErrorBanner" Classes="banner" IsVisible="False"><TextBlock x:Name="ErrorText" /></Border>
+            <Button x:Name="OpenButton" Classes="primary big block" Margin="0,18,0,0" IsDefault="True" Click="OnOpen" />
+            <Button x:Name="ShiftsButton" Classes="block" Margin="0,8,0,0" Click="OnShifts" />
+            <Button x:Name="SwitchButton" Classes="block" Margin="0,8,0,0" Click="OnSwitchEmployee" />
+        </StackPanel>
+    </ui:GateCard>
+</shell:PosView>

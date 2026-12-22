@@ -1,0 +1,603 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:ui="using:StillDeep.Examples.PetStore.Shell.Ui">
+    <!--
+      « Médaille » styles of the posts, the same classes as web/wwwroot/animalerie.css (ani-btn, ani-card, ani-banner...):
+      a screen sets a class (Classes="primary"), never a colour. Web density: 34 px controls with the mouse.
+    -->
+
+    <!-- Window and text: Manrope 14 px on the counter. -->
+    <Style Selector="Window">
+        <Setter Property="FontFamily" Value="{StaticResource BrandFont}" />
+        <Setter Property="FontSize" Value="14" />
+        <Setter Property="Background" Value="{DynamicResource PageBrush}" />
+        <Setter Property="Foreground" Value="{DynamicResource TextBrush}" />
+    </Style>
+
+    <Style Selector="TextBlock">
+        <Setter Property="TextWrapping" Value="Wrap" />
+    </Style>
+    <Style Selector="TextBlock.title">
+        <Setter Property="FontSize" Value="22" />
+        <Setter Property="FontWeight" Value="ExtraBold" />
+        <Setter Property="LetterSpacing" Value="-0.4" />
+    </Style>
+    <Style Selector="TextBlock.h1">
+        <Setter Property="FontSize" Value="34" />
+        <Setter Property="FontWeight" Value="ExtraBold" />
+        <Setter Property="LetterSpacing" Value="-1" />
+    </Style>
+    <Style Selector="TextBlock.muted">
+        <Setter Property="Foreground" Value="{DynamicResource MutedBrush}" />
+        <Setter Property="FontSize" Value="12" />
+    </Style>
+    <Style Selector="TextBlock.label">
+        <Setter Property="Foreground" Value="{DynamicResource MutedBrush}" />
+        <Setter Property="FontSize" Value="13" />
+        <Setter Property="FontWeight" Value="Bold" />
+        <Setter Property="Margin" Value="0,12,0,6" />
+    </Style>
+    <Style Selector="TextBlock.strong">
+        <Setter Property="FontWeight" Value="SemiBold" />
+    </Style>
+    <Style Selector="TextBlock.danger">
+        <Setter Property="Foreground" Value="{DynamicResource DangerBrush}" />
+    </Style>
+    <Style Selector="TextBlock.success">
+        <Setter Property="Foreground" Value="{DynamicResource SuccessBrush}" />
+    </Style>
+
+    <!--
+      Button theme (ani-btn), set by type: rounded pill, thin border, light shadow. A theme, not a global « Button » style,
+      for two reasons: Fluent's states (hover, press, checked) no longer paint a blue rectangle in the pill, and the controls'
+      inner buttons (calendar, scrolling) keep their own theme.
+      Hover, press and checked reuse the button's shape: only Border#Root changes colour.
+    -->
+    <Styles.Resources>
+        <ControlTheme x:Key="{x:Type Button}" TargetType="Button">
+            <Setter Property="MinHeight" Value="34" />
+            <Setter Property="MinWidth" Value="34" />
+            <Setter Property="Padding" Value="14,5" />
+            <Setter Property="HorizontalContentAlignment" Value="Center" />
+            <Setter Property="VerticalContentAlignment" Value="Center" />
+            <Setter Property="Background" Value="{DynamicResource SurfaceRaisedBrush}" />
+            <Setter Property="Foreground" Value="{DynamicResource TextBrush}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource LineBrush}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="CornerRadius" Value="999" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="Cursor" Value="Hand" />
+            <!--
+              A templated control clips its rendering to its rectangle by default (ClipToBounds true in Avalonia): the shadow of
+              Border#Root stayed visible only in the corners outside the pill, a square-cornered rectangle.
+            -->
+            <Setter Property="ClipToBounds" Value="False" />
+            <Setter Property="Template">
+                <ControlTemplate>
+                    <Border Name="Root"
+                            Background="{TemplateBinding Background}"
+                            BorderBrush="{TemplateBinding BorderBrush}"
+                            BorderThickness="{TemplateBinding BorderThickness}"
+                            CornerRadius="{TemplateBinding CornerRadius}"
+                            BoxShadow="{DynamicResource ShadowSm}">
+                        <ContentPresenter Name="PART_ContentPresenter"
+                                          Content="{TemplateBinding Content}"
+                                          ContentTemplate="{TemplateBinding ContentTemplate}"
+                                          Padding="{TemplateBinding Padding}"
+                                          Foreground="{TemplateBinding Foreground}"
+                                          HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                          VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}" />
+                    </Border>
+                </ControlTemplate>
+            </Setter>
+            <Setter Property="Transitions">
+                <Transitions>
+                    <TransformOperationsTransition Property="RenderTransform" Duration="0:0:0.16" />
+                    <BrushTransition Property="Background" Duration="0:0:0.12" />
+                </Transitions>
+            </Setter>
+            <Style Selector="^:pointerover">
+                <Setter Property="BorderBrush" Value="{DynamicResource LineStrongBrush}" />
+                <Setter Property="RenderTransform" Value="translateY(-1px)" />
+            </Style>
+            <Style Selector="^:pointerover /template/ Border#Root">
+                <Setter Property="BoxShadow" Value="{DynamicResource ShadowLift}" />
+            </Style>
+            <Style Selector="^:pressed">
+                <Setter Property="RenderTransform" Value="translateY(1px)" />
+            </Style>
+            <Style Selector="^:disabled">
+                <Setter Property="Opacity" Value="0.4" />
+                <Setter Property="RenderTransform" Value="none" />
+            </Style>
+            <Style Selector="^:disabled /template/ Border#Root">
+                <Setter Property="BoxShadow" Value="none" />
+            </Style>
+            <Style Selector="^:focus-visible /template/ Border#Root">
+                <Setter Property="BorderBrush" Value="{DynamicResource FocusBrush}" />
+                <Setter Property="BorderThickness" Value="2" />
+            </Style>
+        </ControlTheme>
+        <ControlTheme x:Key="{x:Type ToggleButton}" TargetType="ToggleButton" BasedOn="{StaticResource {x:Type Button}}">
+            <Style Selector="^:checked">
+                <Setter Property="Background" Value="{DynamicResource SelectedBrush}" />
+                <Setter Property="Foreground" Value="{DynamicResource OnSelectedBrush}" />
+                <Setter Property="BorderBrush" Value="Transparent" />
+            </Style>
+        </ControlTheme>
+    </Styles.Resources>
+
+    <!--
+      Button classes: primary: fir green; selected: pale fir; danger; action: soft square on alternate surface (Discount,
+      Note); nav: header tab; ghost: no background; big and block.
+    -->
+    <Style Selector="Button.primary, ToggleButton.primary">
+        <Setter Property="Background" Value="{DynamicResource PrimaryBrush}" />
+        <Setter Property="Foreground" Value="{DynamicResource OnPrimaryBrush}" />
+        <Setter Property="BorderBrush" Value="Transparent" />
+    </Style>
+    <Style Selector="Button.primary /template/ Border#Root">
+        <Setter Property="BoxShadow" Value="{DynamicResource ShadowPrimary}" />
+    </Style>
+    <Style Selector="Button.primary:pointerover">
+        <Setter Property="Background" Value="{DynamicResource PrimaryHoverBrush}" />
+        <Setter Property="BorderBrush" Value="Transparent" />
+    </Style>
+
+    <Style Selector="Button.selected">
+        <Setter Property="Background" Value="{DynamicResource SelectedBrush}" />
+        <Setter Property="Foreground" Value="{DynamicResource OnSelectedBrush}" />
+        <Setter Property="BorderBrush" Value="Transparent" />
+    </Style>
+
+    <Style Selector="Button.danger">
+        <Setter Property="BorderBrush" Value="{DynamicResource DangerBrush}" />
+        <Setter Property="Foreground" Value="{DynamicResource DangerBrush}" />
+    </Style>
+    <Style Selector="Button.danger:pointerover">
+        <Setter Property="Background" Value="{DynamicResource DangerSoftBrush}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource DangerBrush}" />
+    </Style>
+
+    <Style Selector="Button.action">
+        <Setter Property="CornerRadius" Value="12" />
+        <Setter Property="Padding" Value="10,6" />
+        <Setter Property="Background" Value="{DynamicResource SurfaceAltBrush}" />
+        <Setter Property="BorderBrush" Value="Transparent" />
+    </Style>
+    <Style Selector="Button.action /template/ Border#Root">
+        <Setter Property="BoxShadow" Value="none" />
+    </Style>
+    <Style Selector="Button.action:pointerover">
+        <Setter Property="Background" Value="{DynamicResource SelectedBrush}" />
+        <Setter Property="Foreground" Value="{DynamicResource OnSelectedBrush}" />
+        <Setter Property="BorderBrush" Value="Transparent" />
+        <Setter Property="RenderTransform" Value="none" />
+    </Style>
+    <Style Selector="Button.action:pointerover /template/ Border#Root">
+        <Setter Property="BoxShadow" Value="none" />
+    </Style>
+
+    <Style Selector="Button.ghost, ToggleButton.ghost, Button.nav">
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="BorderBrush" Value="Transparent" />
+    </Style>
+    <Style Selector="Button.ghost /template/ Border#Root, ToggleButton.ghost /template/ Border#Root, Button.nav /template/ Border#Root">
+        <Setter Property="BoxShadow" Value="none" />
+    </Style>
+    <Style Selector="Button.ghost:pointerover, Button.nav:pointerover">
+        <Setter Property="Background" Value="{DynamicResource VeilHoverBrush}" />
+        <Setter Property="BorderBrush" Value="Transparent" />
+        <Setter Property="RenderTransform" Value="none" />
+    </Style>
+    <Style Selector="Button.nav">
+        <Setter Property="Foreground" Value="{DynamicResource MutedBrush}" />
+        <Setter Property="Padding" Value="14,7" />
+    </Style>
+    <Style Selector="Button.nav:pointerover">
+        <Setter Property="Foreground" Value="{DynamicResource TextBrush}" />
+    </Style>
+    <Style Selector="Button.nav.current">
+        <Setter Property="Background" Value="{DynamicResource SurfaceRaisedBrush}" />
+        <Setter Property="Foreground" Value="{DynamicResource OnSelectedBrush}" />
+    </Style>
+    <Style Selector="Button.nav.current /template/ Border#Root">
+        <Setter Property="BoxShadow" Value="{DynamicResource ShadowSm}" />
+    </Style>
+
+    <Style Selector="Button.big">
+        <Setter Property="MinHeight" Value="44" />
+        <Setter Property="FontSize" Value="15" />
+    </Style>
+    <Style Selector="Button.block">
+        <Setter Property="HorizontalAlignment" Value="Stretch" />
+    </Style>
+
+    <!-- Button content: icon then label, on the same line. -->
+    <Style Selector="StackPanel.btn">
+        <Setter Property="Orientation" Value="Horizontal" />
+        <Setter Property="Spacing" Value="8" />
+    </Style>
+    <Style Selector="StackPanel.btn > TextBlock">
+        <Setter Property="VerticalAlignment" Value="Center" />
+        <Setter Property="TextWrapping" Value="NoWrap" />
+    </Style>
+    <Style Selector="StackPanel.btn > ui|Icon">
+        <Setter Property="VerticalAlignment" Value="Center" />
+    </Style>
+
+    <!-- Category or filter chip: checked, it turns fir green. -->
+    <Style Selector="ToggleButton.chip">
+        <Setter Property="Padding" Value="16,6" />
+        <Setter Property="Background" Value="{DynamicResource SurfaceBrush}" />
+    </Style>
+    <Style Selector="ToggleButton.chip:checked">
+        <Setter Property="Background" Value="{DynamicResource PrimaryBrush}" />
+        <Setter Property="Foreground" Value="{DynamicResource OnPrimaryBrush}" />
+        <Setter Property="BorderBrush" Value="Transparent" />
+    </Style>
+
+    <!-- A record's tabs (ani-tabs): segmented bar; the checked tab is raised. -->
+    <Style Selector="Border.segments">
+        <Setter Property="Background" Value="{DynamicResource SurfaceAltBrush}" />
+        <Setter Property="CornerRadius" Value="999" />
+        <Setter Property="Padding" Value="4" />
+        <Setter Property="HorizontalAlignment" Value="Left" />
+    </Style>
+    <Style Selector="ToggleButton.segment">
+        <Setter Property="MinHeight" Value="28" />
+        <Setter Property="Padding" Value="16,0" />
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="BorderBrush" Value="Transparent" />
+        <Setter Property="Foreground" Value="{DynamicResource MutedBrush}" />
+        <Setter Property="FontWeight" Value="Bold" />
+    </Style>
+    <Style Selector="ToggleButton.segment /template/ Border#Root">
+        <Setter Property="BoxShadow" Value="none" />
+    </Style>
+    <Style Selector="ToggleButton.segment:pointerover">
+        <Setter Property="Foreground" Value="{DynamicResource TextBrush}" />
+        <Setter Property="RenderTransform" Value="none" />
+        <Setter Property="BorderBrush" Value="Transparent" />
+    </Style>
+    <Style Selector="ToggleButton.segment:checked">
+        <Setter Property="Background" Value="{DynamicResource SurfaceRaisedBrush}" />
+        <Setter Property="Foreground" Value="{DynamicResource OnSelectedBrush}" />
+    </Style>
+    <Style Selector="ToggleButton.segment:checked /template/ Border#Root">
+        <Setter Property="BoxShadow" Value="{DynamicResource ShadowSm}" />
+    </Style>
+
+    <!-- A list's group title (Adoption, Matériel): small spaced capitals, in the cart as at checkout. -->
+    <Style Selector="TextBlock.group">
+        <Setter Property="FontSize" Value="11" />
+        <Setter Property="FontWeight" Value="ExtraBold" />
+        <Setter Property="LetterSpacing" Value="1" />
+        <Setter Property="Foreground" Value="{DynamicResource MutedBrush}" />
+        <Setter Property="Margin" Value="4,10,0,4" />
+    </Style>
+
+    <!--
+      Date picker: « 13 déc. 2026 » (never Canadian French ISO); its button keeps a calendar icon, since the button template
+      above replaces Fluent's.
+    -->
+    <Style Selector="CalendarDatePicker">
+        <Setter Property="SelectedDateFormat" Value="Custom" />
+        <Setter Property="CustomDateFormatString" Value="d MMM yyyy" />
+    </Style>
+    <Style Selector="CalendarDatePicker /template/ Button#PART_Button">
+        <Setter Property="MinWidth" Value="34" />
+        <Setter Property="MinHeight" Value="0" />
+        <Setter Property="Template">
+            <ControlTemplate>
+                <Border Background="Transparent" Padding="8,0">
+                    <ui:Icon Kind="agenda" Size="16" VerticalAlignment="Center" HorizontalAlignment="Center"
+                             TextElement.Foreground="{DynamicResource MutedBrush}" />
+                </Border>
+            </ControlTemplate>
+        </Setter>
+    </Style>
+
+    <!-- Fields (ani-input): 12 px corners, thin border, fir ring on focus. -->
+    <Style Selector="TextBox">
+        <Setter Property="MinHeight" Value="34" />
+        <Setter Property="Padding" Value="12,7" />
+        <Setter Property="CornerRadius" Value="12" />
+        <Setter Property="Background" Value="{DynamicResource SurfaceRaisedBrush}" />
+        <Setter Property="Foreground" Value="{DynamicResource TextBrush}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource LineStrongBrush}" />
+        <Setter Property="CaretBrush" Value="{DynamicResource TextBrush}" />
+        <Setter Property="SelectionBrush" Value="{DynamicResource SelectedHoverBrush}" />
+        <Setter Property="SelectionForegroundBrush" Value="{DynamicResource OnSelectedBrush}" />
+        <Setter Property="VerticalContentAlignment" Value="Center" />
+    </Style>
+    <Style Selector="TextBox:pointerover /template/ Border#PART_BorderElement">
+        <Setter Property="Background" Value="{DynamicResource SurfaceRaisedBrush}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource FocusBrush}" />
+    </Style>
+    <Style Selector="TextBox:focus /template/ Border#PART_BorderElement">
+        <Setter Property="Background" Value="{DynamicResource SurfaceRaisedBrush}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource PrimaryBrush}" />
+        <Setter Property="BorderThickness" Value="2" />
+    </Style>
+    <Style Selector="TextBox:pointerover, TextBox:focus">
+        <Setter Property="Foreground" Value="{DynamicResource TextBrush}" />
+    </Style>
+    <Style Selector="TextBox">
+        <Setter Property="PlaceholderForeground" Value="{DynamicResource MutedBrush}" />
+    </Style>
+    <Style Selector="TextBox.error /template/ Border#PART_BorderElement">
+        <Setter Property="BorderBrush" Value="{DynamicResource DangerBrush}" />
+    </Style>
+    <Style Selector="TextBox.big">
+        <Setter Property="FontSize" Value="22" />
+        <Setter Property="TextAlignment" Value="Right" />
+        <Setter Property="Padding" Value="12,10" />
+    </Style>
+
+    <Style Selector="ComboBox">
+        <Setter Property="MinHeight" Value="34" />
+        <Setter Property="CornerRadius" Value="12" />
+        <Setter Property="HorizontalAlignment" Value="Stretch" />
+        <Setter Property="Background" Value="{DynamicResource SurfaceRaisedBrush}" />
+        <Setter Property="Foreground" Value="{DynamicResource TextBrush}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource LineStrongBrush}" />
+    </Style>
+    <Style Selector="ComboBox:pointerover /template/ Border#Background">
+        <Setter Property="Background" Value="{DynamicResource SurfaceRaisedBrush}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource FocusBrush}" />
+    </Style>
+
+    <!-- Drop-down list items: hover and selection rounded like the field, in the palette's colours. -->
+    <Style Selector="ComboBoxItem">
+        <Setter Property="CornerRadius" Value="8" />
+        <Setter Property="Margin" Value="4,1" />
+        <Setter Property="Foreground" Value="{DynamicResource TextBrush}" />
+    </Style>
+    <Style Selector="ComboBoxItem:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+        <Setter Property="Background" Value="{DynamicResource SurfaceAltBrush}" />
+        <Setter Property="Foreground" Value="{DynamicResource TextBrush}" />
+    </Style>
+    <Style Selector="ComboBoxItem:selected /template/ ContentPresenter#PART_ContentPresenter">
+        <Setter Property="Background" Value="{DynamicResource SelectedBrush}" />
+        <Setter Property="Foreground" Value="{DynamicResource OnSelectedBrush}" />
+    </Style>
+
+    <!-- Drop-down calendar: rounded card; its colours come from the palette (CalendarView*). -->
+    <Style Selector="Calendar">
+        <Setter Property="CornerRadius" Value="12" />
+    </Style>
+    <Style Selector="CalendarDatePicker">
+        <Setter Property="CornerRadius" Value="12" />
+        <Setter Property="MinHeight" Value="34" />
+    </Style>
+
+    <Style Selector="CheckBox">
+        <Setter Property="Foreground" Value="{DynamicResource TextBrush}" />
+        <Setter Property="MinHeight" Value="34" />
+    </Style>
+
+    <!-- Cards (ani-card) and banners (ani-banner): error by default, ok, warn, muted. -->
+    <Style Selector="Border.card">
+        <Setter Property="Background" Value="{DynamicResource SurfaceBrush}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource LineBrush}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="CornerRadius" Value="14" />
+        <Setter Property="Padding" Value="12" />
+        <Setter Property="BoxShadow" Value="{DynamicResource ShadowMd}" />
+    </Style>
+    <Style Selector="Border.banner">
+        <Setter Property="Margin" Value="0,10,0,0" />
+        <Setter Property="Padding" Value="16,12" />
+        <Setter Property="CornerRadius" Value="12" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="BorderBrush" Value="Transparent" />
+        <Setter Property="Background" Value="{DynamicResource DangerSoftBrush}" />
+        <Setter Property="TextElement.Foreground" Value="{DynamicResource DangerBrush}" />
+        <Setter Property="TextElement.FontWeight" Value="SemiBold" />
+    </Style>
+    <Style Selector="Border.banner.ok">
+        <Setter Property="BorderBrush" Value="{DynamicResource SuccessBrush}" />
+        <Setter Property="Background" Value="{DynamicResource SuccessSoftBrush}" />
+        <Setter Property="TextElement.Foreground" Value="{DynamicResource SuccessBrush}" />
+    </Style>
+    <Style Selector="Border.banner.warn">
+        <Setter Property="BorderBrush" Value="{DynamicResource WarningBrush}" />
+        <Setter Property="Background" Value="{DynamicResource WarningSoftBrush}" />
+        <Setter Property="TextElement.Foreground" Value="{DynamicResource WarningBrush}" />
+    </Style>
+    <Style Selector="Border.banner.muted">
+        <Setter Property="BorderBrush" Value="{DynamicResource LineStrongBrush}" />
+        <Setter Property="Background" Value="{DynamicResource SuccessSoftBrush}" />
+        <Setter Property="TextElement.Foreground" Value="{DynamicResource MutedBrush}" />
+    </Style>
+
+    <!-- Brass price tag (the price of a tile, of an animal). -->
+    <Style Selector="Border.tag">
+        <Setter Property="Background" Value="{DynamicResource TagBrush}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource TagLineBrush}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="CornerRadius" Value="999" />
+        <Setter Property="Padding" Value="10,3" />
+        <Setter Property="TextElement.Foreground" Value="{DynamicResource OnTagBrush}" />
+        <Setter Property="TextElement.FontWeight" Value="ExtraBold" />
+    </Style>
+
+    <!-- Status chip (Disponible, 2 au panier): pale fir, fir text. -->
+    <Style Selector="Border.pill">
+        <Setter Property="Background" Value="{DynamicResource SelectedBrush}" />
+        <Setter Property="CornerRadius" Value="999" />
+        <Setter Property="Padding" Value="10,3" />
+        <Setter Property="TextElement.Foreground" Value="{DynamicResource OnSelectedBrush}" />
+        <Setter Property="TextElement.FontWeight" Value="Bold" />
+        <Setter Property="TextElement.FontSize" Value="12" />
+    </Style>
+    <Style Selector="Border.pill.laiton">
+        <Setter Property="Background" Value="{DynamicResource LaitonSoftBrush}" />
+        <Setter Property="TextElement.Foreground" Value="{DynamicResource LaitonInkBrush}" />
+    </Style>
+    <Style Selector="Border.pill.done">
+        <Setter Property="Background" Value="{DynamicResource DoneSoftBrush}" />
+        <Setter Property="TextElement.Foreground" Value="{DynamicResource DoneInkBrush}" />
+    </Style>
+    <Style Selector="Border.pill.danger">
+        <Setter Property="Background" Value="{DynamicResource DangerSoftBrush}" />
+        <Setter Property="TextElement.Foreground" Value="{DynamicResource DangerBrush}" />
+    </Style>
+
+    <!-- Initials avatar (employee, customer): pale brass, engraved initials. -->
+    <Style Selector="Border.avatar">
+        <Setter Property="Background" Value="{DynamicResource LaitonSoftBrush}" />
+        <Setter Property="CornerRadius" Value="999" />
+        <Setter Property="TextElement.Foreground" Value="{DynamicResource LaitonInkBrush}" />
+        <Setter Property="TextElement.FontWeight" Value="ExtraBold" />
+    </Style>
+
+    <!-- Choice lists (ani-list): 40 px rows, the selected row in pale fir. -->
+    <Style Selector="ListBox">
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="BorderThickness" Value="0" />
+    </Style>
+    <Style Selector="ListBoxItem">
+        <Setter Property="MinHeight" Value="40" />
+        <Setter Property="Padding" Value="12,6" />
+        <Setter Property="CornerRadius" Value="12" />
+        <Setter Property="Foreground" Value="{DynamicResource TextBrush}" />
+    </Style>
+    <Style Selector="ListBoxItem:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+        <Setter Property="Background" Value="{DynamicResource SurfaceAltBrush}" />
+        <Setter Property="Foreground" Value="{DynamicResource TextBrush}" />
+    </Style>
+    <Style Selector="ListBoxItem:selected /template/ ContentPresenter#PART_ContentPresenter">
+        <Setter Property="Background" Value="{DynamicResource SelectedBrush}" />
+        <Setter Property="Foreground" Value="{DynamicResource OnSelectedBrush}" />
+    </Style>
+
+    <!--
+      Table (ani-grid): a header row (Border.table-head) then a ListBox.table with the same columns. Tight rows to see many
+      lines; a cell's text wraps rather than being cut.
+    -->
+    <Style Selector="Border.table-head">
+        <Setter Property="Padding" Value="12,6" />
+        <Setter Property="Margin" Value="0,0,0,4" />
+        <Setter Property="BorderBrush" Value="{DynamicResource RuleBrush}" />
+        <Setter Property="BorderThickness" Value="0,0,0,1" />
+    </Style>
+    <Style Selector="Border.table-head TextBlock">
+        <Setter Property="Foreground" Value="{DynamicResource MutedBrush}" />
+        <Setter Property="FontSize" Value="12" />
+        <Setter Property="FontWeight" Value="Bold" />
+        <Setter Property="TextWrapping" Value="Wrap" />
+    </Style>
+    <Style Selector="ListBox.table ListBoxItem">
+        <Setter Property="MinHeight" Value="34" />
+        <Setter Property="Padding" Value="12,4" />
+        <Setter Property="CornerRadius" Value="8" />
+    </Style>
+    <Style Selector="ListBox.table ListBoxItem TextBlock">
+        <Setter Property="TextWrapping" Value="Wrap" />
+        <Setter Property="VerticalAlignment" Value="Center" />
+    </Style>
+    <Style Selector="Grid.row > TextBlock, Grid.row > StackPanel">
+        <Setter Property="Margin" Value="0,0,10,0" />
+        <Setter Property="VerticalAlignment" Value="Center" />
+    </Style>
+    <!-- Amounts and quantities: right-aligned, header included (TableHead.RightColumns). -->
+    <Style Selector="Grid.row > TextBlock.num">
+        <Setter Property="HorizontalAlignment" Value="Right" />
+        <Setter Property="TextAlignment" Value="Right" />
+        <Setter Property="Margin" Value="0,0,24,0" />
+    </Style>
+
+    <!--
+      Post dialog (ani-dialog): window sized to its content, stone page; the error in the footer, in danger, to the left of
+      Cancel and the confirmation.
+    -->
+    <Style Selector="Window.dialog">
+        <Setter Property="SizeToContent" Value="Height" />
+        <Setter Property="CanResize" Value="False" />
+        <Setter Property="ShowInTaskbar" Value="False" />
+        <Setter Property="WindowStartupLocation" Value="CenterOwner" />
+    </Style>
+    <Style Selector="StackPanel.dialog-body">
+        <Setter Property="Margin" Value="22,18,22,12" />
+        <Setter Property="Spacing" Value="6" />
+    </Style>
+    <Style Selector="Border.dialog-footer">
+        <Setter Property="Background" Value="{DynamicResource SurfaceBrush}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource LineBrush}" />
+        <Setter Property="BorderThickness" Value="0,1,0,0" />
+        <Setter Property="Padding" Value="22,12" />
+    </Style>
+
+    <!--
+      Entry card (sign-in, shift opening, pause): set in the centre, over the counter's corgi; the medal, the title and the
+      subtitle on top, then the form.
+    -->
+    <Style Selector="ui|GateCard">
+        <Setter Property="Template">
+            <ControlTemplate>
+                <Panel Background="{DynamicResource GateBrush}">
+                    <ScrollViewer>
+                        <Border Classes="card" Width="520" Margin="24" Padding="32,28" CornerRadius="22"
+                                HorizontalAlignment="{DynamicResource GateCardAlignment}" VerticalAlignment="Center">
+                            <StackPanel Spacing="8">
+                                <StackPanel Orientation="Horizontal" Spacing="16" Margin="0,0,0,8">
+                                    <ui:MedalMark Size="{DynamicResource GateLogoSize}" />
+                                    <StackPanel VerticalAlignment="Center" Spacing="2">
+                                        <TextBlock Text="{TemplateBinding Title}" FontSize="28" FontWeight="ExtraBold" LetterSpacing="-0.8" />
+                                        <TextBlock Text="{TemplateBinding Subtitle}" Foreground="{DynamicResource MutedBrush}" FontSize="15" FontWeight="SemiBold" />
+                                    </StackPanel>
+                                </StackPanel>
+                                <ContentPresenter Content="{TemplateBinding Content}" FontSize="15" />
+                            </StackPanel>
+                        </Border>
+                    </ScrollViewer>
+                </Panel>
+            </ControlTemplate>
+        </Setter>
+    </Style>
+
+    <!--
+      An animal's avatar: round by default (parent's Width/Height), its photo cropped in the centre over the initial. Class
+      square: card corners (photo of an adoption record).
+    -->
+    <Style Selector="ui|PetAvatar">
+        <Setter Property="CornerRadius" Value="999" />
+        <Setter Property="FontWeight" Value="ExtraBold" />
+        <Setter Property="FontSize" Value="16" />
+        <Setter Property="Background" Value="{DynamicResource Pastille1Brush}" />
+        <Setter Property="Foreground" Value="{DynamicResource Pastille1InkBrush}" />
+        <Setter Property="Template">
+            <ControlTemplate>
+                <Border Background="{TemplateBinding Background}" CornerRadius="{TemplateBinding CornerRadius}" ClipToBounds="True">
+                    <Panel>
+                        <TextBlock Text="{TemplateBinding Initial}" Foreground="{TemplateBinding Foreground}"
+                                   HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        <ui:MediaImage Url="{TemplateBinding PhotoUrl}" Stretch="UniformToFill" />
+                    </Panel>
+                </Border>
+            </ControlTemplate>
+        </Setter>
+    </Style>
+    <Style Selector="ui|PetAvatar.tone-2">
+        <Setter Property="Background" Value="{DynamicResource Pastille2Brush}" />
+        <Setter Property="Foreground" Value="{DynamicResource Pastille2InkBrush}" />
+    </Style>
+    <Style Selector="ui|PetAvatar.tone-3">
+        <Setter Property="Background" Value="{DynamicResource Pastille3Brush}" />
+        <Setter Property="Foreground" Value="{DynamicResource Pastille3InkBrush}" />
+    </Style>
+    <Style Selector="ui|PetAvatar.square">
+        <Setter Property="CornerRadius" Value="12" />
+        <Setter Property="FontSize" Value="44" />
+    </Style>
+
+    <!-- Tooltip: raised surface, theme text. -->
+    <Style Selector="ToolTip">
+        <Setter Property="Background" Value="{DynamicResource SurfaceRaisedBrush}" />
+        <Setter Property="Foreground" Value="{DynamicResource TextBrush}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource LineStrongBrush}" />
+        <Setter Property="CornerRadius" Value="10" />
+    </Style>
+</Styles>

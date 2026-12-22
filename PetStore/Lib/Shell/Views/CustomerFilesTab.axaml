@@ -1,0 +1,68 @@
+<shell:PosView xmlns="https://github.com/avaloniaui"
+               xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+               xmlns:shell="using:StillDeep.Examples.PetStore.Shell"
+               xmlns:views="using:StillDeep.Examples.PetStore.Shell.Views"
+               xmlns:ui="using:StillDeep.Examples.PetStore.Shell.Ui"
+               x:Class="StillDeep.Examples.PetStore.Shell.Views.CustomerFilesTab">
+    <!--
+      Files tab of the customer file: name, date and description, sorted by date (most recent first) or by name, the post's
+      search in every field. A file dropped on the zone or chosen is added right away; without a description, the server's AI
+      writes one (10 MB and less). No deletion at the post: only the Admin deletes.
+    -->
+    <shell:PosView.Styles>
+        <Style Selector="Border.drop">
+            <Setter Property="BorderBrush" Value="{DynamicResource LineStrongBrush}" />
+            <Setter Property="BorderThickness" Value="1.5" />
+            <Setter Property="CornerRadius" Value="14" />
+            <Setter Property="Padding" Value="14,10" />
+            <Setter Property="Background" Value="{DynamicResource SurfaceAltBrush}" />
+        </Style>
+        <Style Selector="Border.drop.over">
+            <Setter Property="BorderBrush" Value="{DynamicResource SelectedBrush}" />
+        </Style>
+    </shell:PosView.Styles>
+
+    <DockPanel>
+        <Grid DockPanel.Dock="Top" ColumnDefinitions="*,Auto" ColumnSpacing="8" Margin="0,0,0,8">
+            <TextBox x:Name="SearchBox" TextChanged="OnSearchChanged" />
+            <WrapPanel Grid.Column="1" ItemSpacing="8" LineSpacing="8" VerticalAlignment="Center">
+                <ComboBox x:Name="Sort" MinWidth="170" SelectionChanged="OnSortChanged" />
+                <Button x:Name="OpenButton" Click="OnOpen" />
+                <Button x:Name="EditButton" Click="OnEdit" />
+            </WrapPanel>
+        </Grid>
+
+        <!-- Drop zone: drag files, or touch to choose them. -->
+        <Border x:Name="Drop" DockPanel.Dock="Top" Classes="drop" Margin="0,0,0,8" DragDrop.AllowDrop="True">
+            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+                <StackPanel Spacing="2" VerticalAlignment="Center">
+                    <TextBlock x:Name="DropText" FontWeight="SemiBold" TextWrapping="Wrap" />
+                    <TextBlock x:Name="DropHint" Classes="muted" TextWrapping="Wrap" />
+                </StackPanel>
+                <Button Grid.Column="1" x:Name="AddButton" Classes="primary" Click="OnAdd" VerticalAlignment="Center">
+                    <StackPanel Classes="btn"><ui:Icon Kind="document" Size="16" /><TextBlock x:Name="AddText" /></StackPanel>
+                </Button>
+            </Grid>
+        </Border>
+
+        <Border Classes="card" Padding="6">
+            <DockPanel>
+                <ui:TableHead x:Name="FilesHead" DockPanel.Dock="Top" RightColumns="3" Columns="1.4*,120,2.5*,80,130" />
+                <TextBlock x:Name="EmptyText" DockPanel.Dock="Top" Classes="muted" Margin="12" IsVisible="False" />
+                <ListBox x:Name="Files" Classes="table" SelectionChanged="OnFileSelected" DoubleTapped="OnFileActivated">
+                    <ListBox.ItemTemplate>
+                        <DataTemplate x:DataType="views:FileRow">
+                            <Grid Classes="row" ColumnDefinitions="1.4*,120,2.5*,80,130">
+                                <TextBlock Text="{Binding Name}" FontWeight="SemiBold" />
+                                <TextBlock Grid.Column="1" Text="{Binding Day}" />
+                                <TextBlock Grid.Column="2" Text="{Binding Description}" />
+                                <TextBlock Grid.Column="3" Text="{Binding Size}" Classes="num" />
+                                <TextBlock Grid.Column="4" Text="{Binding AddedBy}" />
+                            </Grid>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+            </DockPanel>
+        </Border>
+    </DockPanel>
+</shell:PosView>

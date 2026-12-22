@@ -1,0 +1,48 @@
+<dialogs:PosDialog xmlns="https://github.com/avaloniaui"
+                   xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                   xmlns:dialogs="using:StillDeep.Examples.PetStore.Shell.Dialogs"
+                   xmlns:ui="using:StillDeep.Examples.PetStore.Shell.Ui"
+                   x:Class="StillDeep.Examples.PetStore.Shell.Dialogs.CustomerEditDialog"
+                   Width="620">
+    <!--
+      Creating and editing a customer file. Fields in reading order, row by row: the tab key follows (First name, Last name,
+      Phone, Email...). What the dialog does not show (birth date, newsletter, language) stays as is.
+    -->
+    <DockPanel>
+        <ui:DialogFooter x:Name="Footer" DockPanel.Dock="Bottom" />
+        <StackPanel Classes="dialog-body">
+            <Grid ColumnDefinitions="*,*" RowDefinitions="Auto,Auto,Auto,Auto" ColumnSpacing="14">
+                <StackPanel>
+                    <TextBlock x:Name="FirstLabel" Classes="label" />
+                    <TextBox x:Name="FirstName" />
+                </StackPanel>
+                <StackPanel Grid.Column="1">
+                    <TextBlock x:Name="LastLabel" Classes="label" />
+                    <TextBox x:Name="LastName" />
+                </StackPanel>
+                <StackPanel Grid.Row="1">
+                    <TextBlock x:Name="PhoneLabel" Classes="label" />
+                    <TextBox x:Name="Phone" />
+                </StackPanel>
+                <StackPanel Grid.Row="1" Grid.Column="1">
+                    <TextBlock x:Name="EmailLabel" Classes="label" />
+                    <TextBox x:Name="Email" />
+                </StackPanel>
+                <StackPanel Grid.Row="2" Grid.ColumnSpan="2">
+                    <TextBlock x:Name="AddressLabel" Classes="label" />
+                    <TextBox x:Name="Line1" />
+                </StackPanel>
+                <StackPanel Grid.Row="3">
+                    <TextBlock x:Name="CityLabel" Classes="label" />
+                    <TextBox x:Name="City" />
+                </StackPanel>
+                <StackPanel Grid.Row="3" Grid.Column="1">
+                    <TextBlock x:Name="PostalLabel" Classes="label" />
+                    <TextBox x:Name="PostalCode" />
+                </StackPanel>
+            </Grid>
+            <TextBlock x:Name="NotesLabel" Classes="label" />
+            <TextBox x:Name="Notes" AcceptsReturn="True" TextWrapping="Wrap" MinHeight="64" />
+        </StackPanel>
+    </DockPanel>
+</dialogs:PosDialog>

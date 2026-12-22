@@ -1,0 +1,28 @@
+<dialogs:PosDialog xmlns="https://github.com/avaloniaui"
+                   xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                   xmlns:dialogs="using:StillDeep.Examples.PetStore.Shell.Dialogs"
+                   xmlns:ui="using:StillDeep.Examples.PetStore.Shell.Ui"
+                   x:Class="StillDeep.Examples.PetStore.Shell.Dialogs.RentalReturnDialog"
+                   Width="460">
+    <!-- Rental return: condition on return, the engine's late fees (read-only), deposit returned and note. -->
+    <DockPanel>
+        <ui:DialogFooter x:Name="Footer" DockPanel.Dock="Bottom" />
+        <StackPanel Classes="dialog-body">
+            <TextBlock x:Name="ItemName" Classes="strong" FontSize="16" TextWrapping="Wrap" />
+            <TextBlock x:Name="DueText" TextWrapping="Wrap" />
+            <TextBlock x:Name="StateLabel" Classes="label" />
+            <StackPanel Orientation="Horizontal" Spacing="16">
+                <RadioButton x:Name="Good" GroupName="State" IsChecked="True" IsCheckedChanged="OnStateChanged" />
+                <RadioButton x:Name="Damaged" GroupName="State" IsCheckedChanged="OnStateChanged" />
+                <RadioButton x:Name="Lost" GroupName="State" IsCheckedChanged="OnStateChanged" />
+            </StackPanel>
+            <TextBlock x:Name="FeeLabel" Classes="label" />
+            <TextBlock x:Name="FeeText" TextWrapping="Wrap" />
+            <TextBlock x:Name="DepositLabel" Classes="label" />
+            <TextBox x:Name="Deposit" Width="180" HorizontalAlignment="Left" />
+            <TextBlock x:Name="DamagedHint" Classes="muted" TextWrapping="Wrap" IsVisible="False" />
+            <TextBlock x:Name="NotesLabel" Classes="label" />
+            <TextBox x:Name="Notes" />
+        </StackPanel>
+    </DockPanel>
+</dialogs:PosDialog>

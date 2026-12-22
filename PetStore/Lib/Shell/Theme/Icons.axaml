@@ -1,0 +1,43 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <!--
+      The posts' line icons (« Médaille » mock-up), the same as web/Components/Shell/Icon.razor: 24 x 24, 1.7 stroke, colour of
+      the neighbouring text (Ui/Icon). An icon never carries the meaning alone.
+    -->
+    <StreamGeometry x:Key="Icon.Vente">M 5 8 h 14 l -1 12 H 6 L 5 8 Z M 9 8 V 6 a 3 3 0 0 1 6 0 v 2</StreamGeometry>
+    <StreamGeometry x:Key="Icon.Clients">M5.8,8 A3.2,3.2 0 1 1 12.2,8 A3.2,3.2 0 1 1 5.8,8 Z M 3.5 19 a 5.5 5.5 0 0 1 11 0 M 15.5 5.2 a 3 3 0 0 1 0 5.6 M 17.5 13.6 A 5.5 5.5 0 0 1 20.5 19</StreamGeometry>
+    <StreamGeometry x:Key="Icon.Toilettage">M3.4,7 A2.6,2.6 0 1 1 8.6,7 A2.6,2.6 0 1 1 3.4,7 Z M3.4,17 A2.6,2.6 0 1 1 8.6,17 A2.6,2.6 0 1 1 3.4,17 Z M 8.2 8.4 L 20 18 M 8.2 15.6 L 20 6</StreamGeometry>
+    <StreamGeometry x:Key="Icon.Promenade">M4,18 A2,2 0 1 1 8,18 A2,2 0 1 1 4,18 Z M16,6 A2,2 0 1 1 20,6 A2,2 0 1 1 16,6 Z M 8 18 h 7.5 a 3.5 3.5 0 0 0 0 -7 h -7 a 3.5 3.5 0 0 1 0 -7 H 16</StreamGeometry>
+    <StreamGeometry x:Key="Icon.Location">M4,15 A4,4 0 1 1 12,15 A4,4 0 1 1 4,15 Z M 11 12 l 8 -8 M 16 7 l 2 2 M 14 9 l 2 2</StreamGeometry>
+    <StreamGeometry x:Key="Icon.Facture">M 6 3 h 12 v 18 l -3 -2 l -3 2 l -3 -2 l -3 2 V 3 Z M 9 8 h 6 M 9 12 h 6 M 9 16 h 3</StreamGeometry>
+    <StreamGeometry x:Key="Icon.Agenda">M6.5,5 H17.5 A3,3 0 0 1 20.5,8 V17 A3,3 0 0 1 17.5,20 H6.5 A3,3 0 0 1 3.5,17 V8 A3,3 0 0 1 6.5,5 Z M 3.5 10 h 17 M 8 3 v 4 M 16 3 v 4</StreamGeometry>
+    <StreamGeometry x:Key="Icon.Compter">M7.5,4.5 H16.5 A2.5,2.5 0 0 1 19,7 V18 A2.5,2.5 0 0 1 16.5,20.5 H7.5 A2.5,2.5 0 0 1 5,18 V7 A2.5,2.5 0 0 1 7.5,4.5 Z M 9 4.5 V 3 h 6 v 1.5 M 8.5 11 l 2 2 l 4 -4 M 8.5 16.5 h 7</StreamGeometry>
+    <StreamGeometry x:Key="Icon.Ecarts">M 4 19 h 16 M 7 16 V 9 M 12 16 V 5 M 17 16 v -4</StreamGeometry>
+    <StreamGeometry x:Key="Icon.Scan">M 3 8 V 5 h 3 M 21 8 V 5 h -3 M 3 16 v 3 h 3 M 21 16 v 3 h -3 M 7.5 8 v 8 M 10.5 8 v 8 M 13 8 v 8 M 16.5 8 v 8</StreamGeometry>
+    <StreamGeometry x:Key="Icon.ClientPlus">M6.5,8 A3.5,3.5 0 1 1 13.5,8 A3.5,3.5 0 1 1 6.5,8 Z M 3.5 20 a 6.5 6.5 0 0 1 13 0 M 19 8 v 6 M 16 11 h 6</StreamGeometry>
+    <StreamGeometry x:Key="Icon.Patte">M4.6,10.5 A1.9,1.9 0 1 1 8.4,10.5 A1.9,1.9 0 1 1 4.6,10.5 Z M8.1,6.5 A1.9,1.9 0 1 1 11.9,6.5 A1.9,1.9 0 1 1 8.1,6.5 Z M12.6,6.5 A1.9,1.9 0 1 1 16.4,6.5 A1.9,1.9 0 1 1 12.6,6.5 Z M16.1,10.5 A1.9,1.9 0 1 1 19.9,10.5 A1.9,1.9 0 1 1 16.1,10.5 Z M 12 12 c 2.6 0 5.3 4.2 4.4 6.4 c -.7 1.6 -2.8 1.1 -4.4 .6 c -1.6 .5 -3.7 1 -4.4 -.6 c -.9 -2.2 1.8 -6.4 4.4 -6.4 Z</StreamGeometry>
+    <StreamGeometry x:Key="Icon.Moins">M 6 12 h 12</StreamGeometry>
+    <StreamGeometry x:Key="Icon.Plus">M 12 6 v 12 M 6 12 h 12</StreamGeometry>
+    <StreamGeometry x:Key="Icon.Rabais">M 3.5 12.5 V 4.5 h 8 l 9 9 l -8 8 l -9 -9 Z M6.6,9 A1.4,1.4 0 1 1 9.4,9 A1.4,1.4 0 1 1 6.6,9 Z</StreamGeometry>
+    <StreamGeometry x:Key="Icon.Note">M 5 4 h 10 l 4 4 v 12 H 5 V 4 Z M 15 4 v 4 h 4 M 8.5 12 h 7 M 8.5 16 h 5</StreamGeometry>
+    <StreamGeometry x:Key="Icon.Cote">M 7 3.5 h 10 v 17 l -5 -3.5 l -5 3.5 v -17 Z</StreamGeometry>
+    <StreamGeometry x:Key="Icon.Adoption">M 4 11.5 L 12 4.5 l 8 7 M 6 10 v 9.5 h 12 V 10 M 12 17.2 s -3 -1.8 -3 -3.7 a 1.6 1.6 0 0 1 3 -.8 a 1.6 1.6 0 0 1 3 .8 c 0 1.9 -3 3.7 -3 3.7 Z</StreamGeometry>
+    <StreamGeometry x:Key="Icon.Fiche">M6,5 H18 A2.5,2.5 0 0 1 20.5,7.5 V16.5 A2.5,2.5 0 0 1 18,19 H6 A2.5,2.5 0 0 1 3.5,16.5 V7.5 A2.5,2.5 0 0 1 6,5 Z M7,11 A2,2 0 1 1 11,11 A2,2 0 1 1 7,11 Z M 6 16 a 3 3 0 0 1 6 0 M 14 10 h 4 M 14 13.5 h 4</StreamGeometry>
+    <StreamGeometry x:Key="Icon.Imprimante">M 7 9 V 4 h 10 v 5 M 7 17 H 5 a 1.5 1.5 0 0 1 -1.5 -1.5 V 10.5 A 1.5 1.5 0 0 1 5 9 h 14 a 1.5 1.5 0 0 1 1.5 1.5 v 5 A 1.5 1.5 0 0 1 19 17 h -2 M 7 14 h 10 v 6 H 7 Z</StreamGeometry>
+    <StreamGeometry x:Key="Icon.Chercher">M5,11 A6,6 0 1 1 17,11 A6,6 0 1 1 5,11 Z M 20 20 l -4.6 -4.6</StreamGeometry>
+    <StreamGeometry x:Key="Icon.Document">M 7 3.5 h 7 l 4 4 v 13 H 7 Z M 14 3.5 v 4 h 4 M 10 12 h 5 M 10 15.5 h 5</StreamGeometry>
+    <StreamGeometry x:Key="Icon.Sante">M 12 20 s -7 -4.3 -7 -9.5 A 4 4 0 0 1 12 8 a 4 4 0 0 1 7 2.5 c 0 5.2 -7 9.5 -7 9.5 Z M 12 11 v 4 M 10 13 h 4</StreamGeometry>
+    <StreamGeometry x:Key="Icon.Message">M 4.5 6.5 a 2 2 0 0 1 2 -2 h 11 a 2 2 0 0 1 2 2 v 8 a 2 2 0 0 1 -2 2 H 10 l -4.5 3.5 v -3.5 a 1 1 0 0 1 -1 -1 v -9 Z</StreamGeometry>
+    <StreamGeometry x:Key="Icon.Points">M4.3,12 A1.2,1.2 0 1 1 6.7,12 A1.2,1.2 0 1 1 4.3,12 Z M10.8,12 A1.2,1.2 0 1 1 13.2,12 A1.2,1.2 0 1 1 10.8,12 Z M17.3,12 A1.2,1.2 0 1 1 19.7,12 A1.2,1.2 0 1 1 17.3,12 Z</StreamGeometry>
+    <StreamGeometry x:Key="Icon.Check">M 5 12.5 l 4.5 4.5 L 19 7.5</StreamGeometry>
+    <StreamGeometry x:Key="Icon.Horloge">M3.5,12 A8.5,8.5 0 1 1 20.5,12 A8.5,8.5 0 1 1 3.5,12 Z M 12 7.5 V 12 l 3 2</StreamGeometry>
+    <StreamGeometry x:Key="Icon.Arrive">M 4 12 h 10 M 10 7.5 l 4.5 4.5 l -4.5 4.5 M 15 4 h 4 v 16 h -4</StreamGeometry>
+    <StreamGeometry x:Key="Icon.Gauche">M 14.5 6 l -6 6 l 6 6</StreamGeometry>
+    <StreamGeometry x:Key="Icon.Droite">M 9.5 6 l 6 6 l -6 6</StreamGeometry>
+    <StreamGeometry x:Key="Icon.Bas">M 6 9.5 l 6 6 l 6 -6</StreamGeometry>
+    <StreamGeometry x:Key="Icon.Carte">M5.5,6 H18.5 A2.5,2.5 0 0 1 21,8.5 V16.5 A2.5,2.5 0 0 1 18.5,19 H5.5 A2.5,2.5 0 0 1 3,16.5 V8.5 A2.5,2.5 0 0 1 5.5,6 Z M 3 10.5 h 18 M 7 15 h 3</StreamGeometry>
+    <StreamGeometry x:Key="Icon.Pause">M6.5,10.5 H17.5 A2.5,2.5 0 0 1 20,13 V18 A2.5,2.5 0 0 1 17.5,20.5 H6.5 A2.5,2.5 0 0 1 4,18 V13 A2.5,2.5 0 0 1 6.5,10.5 Z M 8 10.5 V 7.5 a 4 4 0 0 1 8 0 v 3</StreamGeometry>
+    <StreamGeometry x:Key="Icon.Fermer">M 6 6 l 12 12 M 18 6 L 6 18</StreamGeometry>
+    <StreamGeometry x:Key="Icon.Annule">M3.5,12 A8.5,8.5 0 1 1 20.5,12 A8.5,8.5 0 1 1 3.5,12 Z M 6 6 l 12 12</StreamGeometry>
+    <StreamGeometry x:Key="Icon.Retour">M 10 6 L 4 12 l 6 6 M 4 12 h 16</StreamGeometry>
+</ResourceDictionary>

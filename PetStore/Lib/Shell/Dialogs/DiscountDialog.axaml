@@ -1,0 +1,25 @@
+<dialogs:PosDialog xmlns="https://github.com/avaloniaui"
+                   xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                   xmlns:dialogs="using:StillDeep.Examples.PetStore.Shell.Dialogs"
+                   xmlns:ui="using:StillDeep.Examples.PetStore.Shell.Ui"
+                   x:Class="StillDeep.Examples.PetStore.Shell.Dialogs.DiscountDialog"
+                   Width="460">
+    <!--
+      Discount on the cart or a line: the reason first (it names the discount on the receipt), then a percentage in one touch,
+      or « 10 % » or « 5,00 » typed. What it takes off, the engine tells as you type.
+    -->
+    <DockPanel>
+        <ui:DialogFooter x:Name="Footer" DockPanel.Dock="Bottom" />
+        <StackPanel Classes="dialog-body">
+            <TextBlock x:Name="TargetText" Classes="strong" />
+            <TextBlock x:Name="ReasonLabel" Classes="label" />
+            <TextBox x:Name="Reason" TextChanged="OnReasonChanged" />
+            <TextBlock x:Name="ReasonHint" Classes="muted" Margin="0,4,0,0" />
+            <WrapPanel x:Name="Presets" ItemSpacing="8" LineSpacing="8" Margin="0,12,0,0" />
+            <TextBlock x:Name="EntryLabel" Classes="label" />
+            <TextBox x:Name="Entry" TextChanged="OnEntryChanged" />
+            <TextBlock x:Name="PreviewText" Classes="strong" Margin="0,8,0,0" IsVisible="False" />
+            <Button x:Name="RemoveButton" Classes="danger" Margin="0,12,0,0" IsVisible="False" Click="OnRemove" />
+        </StackPanel>
+    </DockPanel>
+</dialogs:PosDialog>

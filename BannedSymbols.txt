@@ -1,0 +1,6 @@
+T:System.Double; R14 StillDeep no-double: use System.Decimal for fractional values (financial precision). For amounts, MoneyCents (long, in cents). For percentages, basis points (long, 1/1,000,000 of the unit).
+T:System.Single; R14 StillDeep no-float: use System.Decimal for fractional values (financial precision).
+T:System.Half; R14 StillDeep no-float: System.Half is a 16-bit binary float (SQLite support added in EF Core 11). Use System.Decimal.
+T:System.Decimal32; R14 StillDeep no-float: IEEE 754 decimal floating point, not System.Decimal. Variable rounding and exponent, unfit for money. Use System.Decimal / MoneyCents.
+T:System.Decimal64; R14 StillDeep no-float: IEEE 754 decimal floating point, not System.Decimal. Variable rounding and exponent, unfit for money. Use System.Decimal / MoneyCents.
+T:System.Decimal128; R14 StillDeep no-float: IEEE 754 decimal floating point, not System.Decimal. Variable rounding and exponent, unfit for money. Use System.Decimal / MoneyCents.

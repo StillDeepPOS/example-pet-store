@@ -1,0 +1,12 @@
+#!/bin/sh
+# Every commit about to leave this machine (all of them, not only the net change) is checked.
+py=python3; command -v python3 >/dev/null 2>&1 || py=python
+case "$2" in *StillDeepPOS*) export STILLDEEP_PUBLIC_PUSH=1 ;; esac
+zero=0000000000000000000000000000000000000000
+while read -r local_ref local_sha remote_ref remote_sha; do
+  [ "$local_sha" = "$zero" ] && continue
+  "$py" "$(git rev-parse --show-toplevel)/scripts/check-push.py" commits "$local_sha" "$remote_sha" "$1" || exit 1
+  # Public push: also author and committer names, commit messages and the inside of packages (.nupkg, .zip).
+  if [ -n "$STILLDEEP_PUBLIC_PUSH" ]; then "$py" "$(git rev-parse --show-toplevel)/scripts/check-extra.py" "$local_sha" "$remote_sha" "$1" || exit 1; fi
+done
+exit 0

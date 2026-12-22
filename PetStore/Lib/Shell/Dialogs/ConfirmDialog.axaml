@@ -1,0 +1,14 @@
+<dialogs:PosDialog xmlns="https://github.com/avaloniaui"
+                   xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                   xmlns:dialogs="using:StillDeep.Examples.PetStore.Shell.Dialogs"
+                   x:Class="StillDeep.Examples.PetStore.Shell.Dialogs.ConfirmDialog"
+                   Width="460">
+    <!-- Confirmation of a gesture that cancels or destroys: the message, then the safe gesture on the left. -->
+    <StackPanel Margin="22,20" Spacing="18">
+        <TextBlock x:Name="Message" FontSize="15" />
+        <StackPanel Orientation="Horizontal" Spacing="8" HorizontalAlignment="Right">
+            <Button x:Name="CancelButton" IsCancel="True" Click="OnCancel" />
+            <Button x:Name="ConfirmButton" Classes="primary" IsDefault="True" Click="OnConfirm" />
+        </StackPanel>
+    </StackPanel>
+</dialogs:PosDialog>

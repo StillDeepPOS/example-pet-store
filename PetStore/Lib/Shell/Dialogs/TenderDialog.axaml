@@ -1,0 +1,18 @@
+<dialogs:PosDialog xmlns="https://github.com/avaloniaui"
+                   xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                   xmlns:dialogs="using:StillDeep.Examples.PetStore.Shell.Dialogs"
+                   xmlns:ui="using:StillDeep.Examples.PetStore.Shell.Ui"
+                   x:Class="StillDeep.Examples.PetStore.Shell.Dialogs.TenderDialog"
+                   Width="400">
+    <!-- Amount of a partial payment, or a bill the quick amounts do not offer. -->
+    <DockPanel>
+        <ui:DialogFooter x:Name="Footer" DockPanel.Dock="Bottom" />
+        <StackPanel Classes="dialog-body">
+            <TextBlock x:Name="Due" Classes="strong" />
+            <TextBlock x:Name="AmountLabel" Classes="label" />
+            <TextBox x:Name="Amount" Classes="big" />
+            <TextBlock x:Name="ReferenceLabel" Classes="label" />
+            <TextBox x:Name="Reference" />
+        </StackPanel>
+    </DockPanel>
+</dialogs:PosDialog>

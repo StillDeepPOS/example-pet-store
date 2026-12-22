@@ -1,0 +1,92 @@
+<shell:PosView xmlns="https://github.com/avaloniaui"
+               xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+               xmlns:shell="using:StillDeep.Examples.PetStore.Shell"
+               xmlns:views="using:StillDeep.Examples.PetStore.Shell.Views"
+               xmlns:ui="using:StillDeep.Examples.PetStore.Shell.Ui"
+               x:Class="StillDeep.Examples.PetStore.Shell.Views.HistoryView">
+    <!--
+      Invoices: search by invoice number or customer name over a period, then the selected invoice's detail (lines, totals)
+      and its gestures: refund, reprint, gift receipt, customer record.
+    -->
+    <DockPanel>
+        <Border DockPanel.Dock="Top" Classes="card" Margin="0,0,0,10">
+            <Grid ColumnDefinitions="*,Auto,Auto,Auto" ColumnSpacing="10">
+                <TextBox x:Name="SearchBox" KeyDown="OnSearchKey" />
+                <CalendarDatePicker Grid.Column="1" x:Name="From" Width="160" />
+                <CalendarDatePicker Grid.Column="2" x:Name="To" Width="160" />
+                <Button Grid.Column="3" x:Name="SearchButton" Classes="primary" Click="OnSearch" />
+            </Grid>
+        </Border>
+
+        <Border x:Name="Banner" DockPanel.Dock="Top" Classes="banner" Margin="0,0,0,8" IsVisible="False">
+            <TextBlock x:Name="BannerText" TextWrapping="Wrap" />
+        </Border>
+
+        <Grid ColumnDefinitions="1.1*,*" ColumnSpacing="12">
+            <!-- Invoices found, the most recent on top. -->
+            <Border Classes="card" Padding="6">
+                <DockPanel>
+                    <ui:TableHead x:Name="InvoicesHead" DockPanel.Dock="Top" RightColumns="3" Columns="110,150,1.3*,100,100,1*" />
+                    <TextBlock x:Name="NoResult" DockPanel.Dock="Top" Classes="muted" Margin="12" TextWrapping="Wrap" IsVisible="False" />
+                    <ListBox x:Name="Invoices" Classes="table" SelectionChanged="OnInvoiceSelected">
+                        <ListBox.ItemTemplate>
+                            <DataTemplate x:DataType="views:InvoiceRow">
+                                <Grid Classes="row" ColumnDefinitions="110,150,1.3*,100,100,1*">
+                                    <TextBlock Text="{Binding Invoice}" FontWeight="SemiBold" />
+                                    <TextBlock Grid.Column="1" Text="{Binding Date}" />
+                                    <TextBlock Grid.Column="2" Text="{Binding Customer}" />
+                                    <TextBlock Grid.Column="3" Text="{Binding Total}" FontWeight="SemiBold" Classes="num" />
+                                    <TextBlock Grid.Column="4" Text="{Binding Type}" />
+                                    <TextBlock Grid.Column="5" Text="{Binding Cashier}" />
+                                </Grid>
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+                    </ListBox>
+                </DockPanel>
+            </Border>
+
+            <!-- Invoice detail, as the post reads it again. -->
+            <Border Grid.Column="1" Classes="card" Padding="16,12">
+                <Panel>
+                    <StackPanel x:Name="NoDetail" Spacing="10" HorizontalAlignment="Center" VerticalAlignment="Center">
+                        <ui:Icon Kind="facture" Size="40" HorizontalAlignment="Center" Classes="muted" />
+                        <TextBlock x:Name="NoDetailText" Classes="muted" />
+                    </StackPanel>
+                    <DockPanel x:Name="Detail" IsVisible="False">
+                        <StackPanel DockPanel.Dock="Top" Margin="0,0,0,10">
+                            <TextBlock x:Name="DetailTitle" Classes="title" FontSize="20" />
+                            <TextBlock x:Name="DetailMeta" Classes="muted" TextWrapping="Wrap" />
+                        </StackPanel>
+                        <StackPanel DockPanel.Dock="Bottom" Spacing="10" Margin="0,10,0,0">
+                            <TextBlock x:Name="Totals" Classes="strong" TextWrapping="Wrap" />
+                            <WrapPanel ItemSpacing="8" LineSpacing="8">
+                                <Button x:Name="RefundButton" Classes="primary" Click="OnRefund" />
+                                <Button x:Name="ReprintButton" Click="OnReprint" />
+                                <Button x:Name="GiftButton" Click="OnGift" />
+                                <Button x:Name="CustomerButton" Click="OnCustomer">
+                                    <StackPanel Classes="btn"><ui:Icon Kind="fiche" Size="16" /><TextBlock x:Name="CustomerText" /></StackPanel>
+                                </Button>
+                            </WrapPanel>
+                        </StackPanel>
+                        <DockPanel>
+                            <ui:TableHead x:Name="LinesHead" DockPanel.Dock="Top" RightColumns="1,2,3,4" Columns="*,60,100,100,110" />
+                            <ListBox x:Name="Lines" Classes="table">
+                                <ListBox.ItemTemplate>
+                                    <DataTemplate x:DataType="views:InvoiceLine">
+                                        <Grid Classes="row" ColumnDefinitions="*,60,100,100,110">
+                                            <TextBlock Text="{Binding Name}" />
+                                            <TextBlock Grid.Column="1" Text="{Binding Quantity}" Classes="num" />
+                                            <TextBlock Grid.Column="2" Text="{Binding Price}" Classes="num" />
+                                            <TextBlock Grid.Column="3" Text="{Binding Total}" FontWeight="SemiBold" Classes="num" />
+                                            <TextBlock Grid.Column="4" Text="{Binding Refunded}" Classes="muted num" />
+                                        </Grid>
+                                    </DataTemplate>
+                                </ListBox.ItemTemplate>
+                            </ListBox>
+                        </DockPanel>
+                    </DockPanel>
+                </Panel>
+            </Border>
+        </Grid>
+    </DockPanel>
+</shell:PosView>
