@@ -1,0 +1,46 @@
+<Project>
+  <!--
+    Build conventions of this example, self-contained: a fresh clone builds with the .NET SDK of global.json alone.
+    StillDeep comes only through its packages (folder Core/, see nuget.config), never through its source code.
+  -->
+  <PropertyGroup>
+    <LangVersion>preview</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <TreatWarningsAsErrors>false</TreatWarningsAsErrors>
+    <EnforceCodeStyleInBuild>true</EnforceCodeStyleInBuild>
+    <AnalysisLevel>latest</AnalysisLevel>
+    <AnalysisMode>All</AnalysisMode>
+    <!-- XML docs are generated so IDE0005 (unused usings) runs at build. CS1591/CS1573: not every member is documented. -->
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <NoWarn>$(NoWarn);CS1591;CS1573</NoWarn>
+    <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
+    <CentralPackageTransitivePinningEnabled>true</CentralPackageTransitivePinningEnabled>
+    <PublishDocumentationFiles>false</PublishDocumentationFiles>
+    <DebugType>portable</DebugType>
+    <Deterministic>true</Deterministic>
+    <IsPackable>false</IsPackable>
+    <NuGetAuditMode>all</NuGetAuditMode>
+    <SuppressNETCoreSdkPreviewMessage>true</SuppressNETCoreSdkPreviewMessage>
+    <!--
+      Desktop posts for Windows (net11.0-windows, hardware through the Windows driver) or for Linux and macOS (net11.0,
+      printers through CUPS). By default, the system that builds; -p:DeskWindows=false publishes a Linux post from
+      Windows: dotnet publish PetStore/Store -r linux-x64 -p:DeskWindows=false.
+    -->
+    <DeskWindows Condition=" '$(DeskWindows)' == '' ">$([MSBuild]::IsOSPlatform('Windows'))</DeskWindows>
+  </PropertyGroup>
+
+  <!-- R14, no floating point: money is integer cents, rates integer millionths (BannedSymbols.txt). -->
+  <ItemGroup>
+    <PackageReference Include="Microsoft.CodeAnalysis.BannedApiAnalyzers">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+    <AdditionalFiles Include="$(MSBuildThisFileDirectory)BannedSymbols.txt" />
+  </ItemGroup>
+
+  <!-- GHSA-4f7c-pmjv-c25w (log4net XmlConfigurator): the config file is never supplied by a user at run time. -->
+  <ItemGroup>
+    <NuGetAuditSuppress Include="https://github.com/advisories/GHSA-4f7c-pmjv-c25w" />
+  </ItemGroup>
+</Project>

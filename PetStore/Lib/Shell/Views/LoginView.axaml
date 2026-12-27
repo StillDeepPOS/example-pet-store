@@ -1,0 +1,28 @@
+<shell:PosView xmlns="https://github.com/avaloniaui"
+               xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+               xmlns:shell="using:StillDeep.Examples.PetStore.Shell"
+               xmlns:ui="using:StillDeep.Examples.PetStore.Shell.Ui"
+               x:Class="StillDeep.Examples.PetStore.Shell.Views.LoginView">
+    <!-- Sign-in: your name in the list and your password, or your sealed badge (no password). -->
+    <ui:GateCard x:Name="Card">
+        <StackPanel>
+            <!-- Local database damaged and server unreachable: no offline sign-in, only retry. -->
+            <StackPanel x:Name="DamagedPanel" IsVisible="False">
+                <Border Classes="banner warn"><TextBlock x:Name="DamagedText" /></Border>
+                <Border x:Name="RetryBanner" Classes="banner muted" IsVisible="False"><TextBlock x:Name="RetryText" /></Border>
+                <Button x:Name="RetryButton" Classes="primary big block" Margin="0,18,0,0" Click="OnRetry" />
+            </StackPanel>
+
+            <StackPanel x:Name="FormPanel">
+                <TextBlock x:Name="UserLabel" Classes="label" />
+                <ComboBox x:Name="Users" SelectionChanged="OnUserChosen" />
+                <TextBlock x:Name="PasswordLabel" Classes="label" />
+                <TextBox x:Name="Password" PasswordChar="•" />
+                <Border x:Name="OfflineBanner" Classes="banner warn" IsVisible="False"><TextBlock x:Name="OfflineText" /></Border>
+                <Border x:Name="DemoBanner" Classes="banner ok" IsVisible="False"><TextBlock x:Name="DemoText" /></Border>
+                <Border x:Name="MessageBanner" Classes="banner" IsVisible="False"><TextBlock x:Name="MessageText" /></Border>
+                <Button x:Name="SignInButton" Classes="primary big block" Margin="0,18,0,0" IsDefault="True" Click="OnSignIn" />
+            </StackPanel>
+        </StackPanel>
+    </ui:GateCard>
+</shell:PosView>

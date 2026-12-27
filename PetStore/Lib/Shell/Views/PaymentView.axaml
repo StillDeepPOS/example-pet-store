@@ -1,0 +1,97 @@
+<shell:PosView xmlns="https://github.com/avaloniaui"
+               xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+               xmlns:shell="using:StillDeep.Examples.PetStore.Shell"
+               xmlns:ui="using:StillDeep.Examples.PetStore.Shell.Ui"
+               x:Class="StillDeep.Examples.PetStore.Shell.Views.PaymentView">
+    <!--
+      Checkout, in place of the sale while the cart takes its payments: the summary on the left, the balance due and the
+      methods on the right. Amounts, shares, bills and change come from the contract's cart.
+    -->
+    <shell:PosView.Styles>
+        <Style Selector="Border.panel">
+            <Setter Property="Background" Value="{DynamicResource SurfaceBrush}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource LineBrush}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="CornerRadius" Value="20" />
+            <Setter Property="Padding" Value="22,20" />
+            <Setter Property="BoxShadow" Value="{DynamicResource ShadowRaised}" />
+        </Style>
+        <!-- A payment method: the balance button, then its bills, Other amount and Tip. -->
+        <Style Selector="Border.tender">
+            <Setter Property="Background" Value="{DynamicResource SurfaceAltBrush}" />
+            <Setter Property="CornerRadius" Value="14" />
+            <Setter Property="Padding" Value="10" />
+        </Style>
+        <!-- On the method's own background, a button of the same colour would read as a label. -->
+        <Style Selector="Border.tender Button.action">
+            <Setter Property="Background" Value="{DynamicResource SurfaceBrush}" />
+        </Style>
+        <Style Selector="Border.tender Button.main">
+            <Setter Property="MinHeight" Value="48" />
+            <Setter Property="FontSize" Value="16" />
+            <Setter Property="FontWeight" Value="ExtraBold" />
+            <Setter Property="HorizontalAlignment" Value="Stretch" />
+        </Style>
+        <Style Selector="TextBlock#DueAmount">
+            <Setter Property="FontSize" Value="48" />
+            <Setter Property="FontWeight" Value="ExtraBold" />
+            <Setter Property="LetterSpacing" Value="-1.5" />
+        </Style>
+        <Style Selector="TextBlock#DueAmount.done">
+            <Setter Property="Foreground" Value="{DynamicResource SuccessBrush}" />
+        </Style>
+    </shell:PosView.Styles>
+
+    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="20">
+        <!-- Summary: back to the sale, the engine's lines and totals. -->
+        <Border Classes="panel">
+            <DockPanel>
+                <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Spacing="14" Margin="0,0,0,12">
+                    <Button x:Name="BackButton" Click="OnBack">
+                        <StackPanel Classes="btn"><ui:Icon Kind="retour" Size="16" /><TextBlock x:Name="BackText" /></StackPanel>
+                    </Button>
+                    <StackPanel VerticalAlignment="Center">
+                        <TextBlock x:Name="Heading" Classes="title" FontSize="26" />
+                        <TextBlock x:Name="CustomerText" Classes="muted" TextWrapping="Wrap" />
+                    </StackPanel>
+                </StackPanel>
+                <Grid x:Name="Totals" DockPanel.Dock="Bottom" ColumnDefinitions="*,Auto" RowSpacing="4" Margin="0,12,0,0" />
+                <ScrollViewer>
+                    <StackPanel x:Name="Lines" />
+                </ScrollViewer>
+            </DockPanel>
+        </Border>
+
+        <!-- Take payment: balance due, split, payments taken, methods, then finalize or reserve. -->
+        <Border Grid.Column="1" Classes="panel" Width="460">
+            <DockPanel>
+                <StackPanel DockPanel.Dock="Top" Spacing="4">
+                    <TextBlock x:Name="DueCaption" Classes="muted" FontWeight="SemiBold" />
+                    <TextBlock x:Name="DueAmount" />
+                    <TextBlock x:Name="HowText" Classes="muted" TextWrapping="Wrap" />
+                    <TextBlock x:Name="LeftText" Classes="muted" />
+                    <!-- Up here, not at the bottom: a second click on the cart's Pay must land on nothing. -->
+                    <WrapPanel ItemSpacing="8" LineSpacing="8" Margin="0,6,0,0">
+                        <Button x:Name="SplitButton" Click="OnSplit" />
+                        <Button x:Name="CancelSplitButton" Click="OnCancelSplit" />
+                        <Button x:Name="ReserveButton" Click="OnReserve" />
+                        <Button x:Name="LocationButton" Click="OnLocation" />
+                    </WrapPanel>
+                    <StackPanel x:Name="Payments" Spacing="4" Margin="0,10,0,0" />
+                    <Button x:Name="ClearButton" Click="OnClearPayments" HorizontalAlignment="Left" />
+                </StackPanel>
+
+                <StackPanel DockPanel.Dock="Bottom" Spacing="8" Margin="0,12,0,0">
+                    <Border x:Name="MessageBanner" Classes="banner" Margin="0" IsVisible="False">
+                        <TextBlock x:Name="MessageText" />
+                    </Border>
+                    <Button x:Name="FinalizeButton" Classes="primary block big" Click="OnFinalize" />
+                </StackPanel>
+
+                <ScrollViewer Margin="0,12,0,0">
+                    <StackPanel x:Name="Methods" Spacing="10" />
+                </ScrollViewer>
+            </DockPanel>
+        </Border>
+    </Grid>
+</shell:PosView>

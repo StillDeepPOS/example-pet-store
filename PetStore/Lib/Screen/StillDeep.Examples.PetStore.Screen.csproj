@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!--
+    Entry point of the pet store screens to the engine, shared by the desktop posts and the web back office: the public
+    contract (StillDeep.Intelligence.Client) on the post's direct link. No reference to StillDeep.Pos.Lib: starting the
+    post stays with the host (PetStoreApp, PostPool), which hands the open link over here.
+  -->
+  <PropertyGroup>
+    <TargetFramework>net11.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>StillDeep.Examples.PetStore.Screen</RootNamespace>
+    <TreatWarningsAsErrors>false</TreatWarningsAsErrors>
+  </PropertyGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="StillDeep.Examples.PetStore.Tests" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="StillDeep.Intelligence.Client" />
+  </ItemGroup>
+</Project>

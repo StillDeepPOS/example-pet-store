@@ -1,0 +1,77 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:ui="using:StillDeep.Examples.PetStore.Shell.Ui"
+             x:Class="StillDeep.Examples.PetStore.Shell.Views.CartLineRow">
+    <!--
+      A cart line: thumbnail (item photo or animal avatar), the engine's name and amount, details and quantity stepper, then
+      customer, note and an extension's question. The sale fills it (SaleView.Cart.cs).
+    -->
+    <UserControl.Styles>
+        <Style Selector="Border#Row">
+            <Setter Property="CornerRadius" Value="12" />
+            <Setter Property="Padding" Value="8" />
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="BorderBrush" Value="Transparent" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="Transitions">
+                <Transitions>
+                    <BrushTransition Property="Background" Duration="0:0:0.6" />
+                </Transitions>
+            </Setter>
+        </Style>
+        <Style Selector="Border#Row:pointerover">
+            <Setter Property="Background" Value="{DynamicResource SurfaceAltBrush}" />
+        </Style>
+        <Style Selector="Border#Row.selected">
+            <Setter Property="Background" Value="{DynamicResource SelectedBrush}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource LineStrongBrush}" />
+        </Style>
+        <Style Selector="Border#Row.flash">
+            <Setter Property="Background" Value="{DynamicResource SelectedHoverBrush}" />
+        </Style>
+        <Style Selector="Border.stepper">
+            <Setter Property="Background" Value="{DynamicResource SurfaceRaisedBrush}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource LineBrush}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="CornerRadius" Value="999" />
+        </Style>
+        <Style Selector="Border.stepper Button">
+            <Setter Property="MinHeight" Value="26" />
+            <Setter Property="MinWidth" Value="26" />
+            <Setter Property="Padding" Value="6,0" />
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="BorderBrush" Value="Transparent" />
+        </Style>
+        <Style Selector="Border.stepper Button /template/ Border#Root">
+            <Setter Property="BoxShadow" Value="none" />
+        </Style>
+    </UserControl.Styles>
+
+    <Border x:Name="Row" Cursor="Hand">
+        <Grid ColumnDefinitions="Auto,*,Auto" RowDefinitions="Auto,Auto,Auto" ColumnSpacing="10">
+            <Border Grid.RowSpan="2" Width="44" Height="44" CornerRadius="10" ClipToBounds="True" Background="{DynamicResource PhotoBrush}" VerticalAlignment="Top">
+                <Panel>
+                    <ui:MediaImage x:Name="Thumb" Stretch="UniformToFill" />
+                    <ui:PetAvatar x:Name="Pet" CornerRadius="10" IsVisible="False" />
+                </Panel>
+            </Border>
+            <TextBlock x:Name="Label" Grid.Column="1" FontWeight="Bold" FontSize="13" />
+            <TextBlock x:Name="Amount" Grid.Column="2" FontWeight="ExtraBold" FontSize="14" />
+            <Grid Grid.Row="1" Grid.Column="1" Grid.ColumnSpan="2" ColumnDefinitions="*,Auto" Margin="0,4,0,0">
+                <TextBlock x:Name="Details" Classes="muted" VerticalAlignment="Center" />
+                <Border x:Name="Stepper" Grid.Column="1" Classes="stepper" Margin="8,0,0,0">
+                    <StackPanel Orientation="Horizontal">
+                        <Button x:Name="LessButton"><ui:Icon Kind="moins" Size="14" /></Button>
+                        <Button x:Name="QuantityButton" FontWeight="Bold" FontSize="13" />
+                        <Button x:Name="MoreButton"><ui:Icon Kind="plus" Size="14" /></Button>
+                    </StackPanel>
+                </Border>
+            </Grid>
+            <StackPanel Grid.Row="2" Grid.Column="1" Grid.ColumnSpan="2" Spacing="4">
+                <TextBlock x:Name="Customer" Classes="muted" IsVisible="False" Margin="0,4,0,0" />
+                <TextBlock x:Name="Note" FontStyle="Italic" FontSize="12" IsVisible="False" Margin="0,4,0,0" />
+                <Button x:Name="AskButton" Classes="selected" IsVisible="False" Margin="0,4,0,0" HorizontalAlignment="Left" />
+            </StackPanel>
+        </Grid>
+    </Border>
+</UserControl>

@@ -1,0 +1,15 @@
+<dialogs:PosDialog xmlns="https://github.com/avaloniaui"
+                   xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                   xmlns:dialogs="using:StillDeep.Examples.PetStore.Shell.Dialogs"
+                   xmlns:ui="using:StillDeep.Examples.PetStore.Shell.Ui"
+                   x:Class="StillDeep.Examples.PetStore.Shell.Dialogs.HeldCartsDialog"
+                   Width="560">
+    <!-- Parked carts: the most recent is selected; Resume or a double-click resumes it. -->
+    <DockPanel>
+        <ui:DialogFooter x:Name="Footer" DockPanel.Dock="Bottom" />
+        <StackPanel Classes="dialog-body">
+            <TextBlock x:Name="EmptyText" IsVisible="False" />
+            <ListBox x:Name="Carts" MaxHeight="420" DoubleTapped="OnDoubleTapped" />
+        </StackPanel>
+    </DockPanel>
+</dialogs:PosDialog>

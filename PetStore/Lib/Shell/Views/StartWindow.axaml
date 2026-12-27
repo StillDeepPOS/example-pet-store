@@ -1,0 +1,27 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:ui="using:StillDeep.Examples.PetStore.Shell.Ui"
+        xmlns:views="using:StillDeep.Examples.PetStore.Shell.Views"
+        x:Class="StillDeep.Examples.PetStore.Shell.Views.StartWindow"
+        Width="560" SizeToContent="Height" CanResize="False"
+        WindowStartupLocation="CenterScreen"
+        Icon="avares://StillDeep.Examples.PetStore.Shell/Assets/stilldeep.ico">
+    <!-- Post startup: the medal, the wait and its step, then the refusal to read (missing extension, post that does not start). -->
+    <Border Classes="card" Margin="24" Padding="32,28">
+        <StackPanel Spacing="14">
+            <!-- Grid and not a horizontal StackPanel: the * column bounds the width, a long refusal title wraps. -->
+            <Grid ColumnDefinitions="Auto,*" ColumnSpacing="16">
+                <ui:MedalMark Size="{DynamicResource GateLogoSize}" VerticalAlignment="Top" />
+                <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                    <TextBlock x:Name="Heading" Classes="title" TextWrapping="Wrap" />
+                    <TextBlock x:Name="Station" Classes="muted" FontSize="15" FontWeight="SemiBold" TextWrapping="Wrap" />
+                </StackPanel>
+            </Grid>
+            <TextBlock x:Name="Message" Classes="muted" FontSize="15" TextWrapping="Wrap" />
+            <!-- What the post is doing (connection, extension download, sales sent), and how far when it can be counted. -->
+            <ProgressBar x:Name="Progress" IsIndeterminate="True" Minimum="0" Maximum="100" Height="6" />
+            <TextBlock x:Name="Step" Classes="muted" FontSize="13" TextWrapping="Wrap" />
+            <Button x:Name="CloseButton" Classes="primary big" HorizontalAlignment="Right" IsVisible="False" Click="OnClose" />
+        </StackPanel>
+    </Border>
+</Window>

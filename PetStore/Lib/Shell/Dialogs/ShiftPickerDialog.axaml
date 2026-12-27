@@ -1,0 +1,12 @@
+<dialogs:PosDialog xmlns="https://github.com/avaloniaui"
+                   xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                   xmlns:dialogs="using:StillDeep.Examples.PetStore.Shell.Dialogs"
+                   x:Class="StillDeep.Examples.PetStore.Shell.Dialogs.ShiftPickerDialog"
+                   Width="560">
+    <!-- Open or paused shifts the employee can close here: one button per shift. -->
+    <StackPanel Margin="22,18" Spacing="8">
+        <TextBlock x:Name="MessageText" IsVisible="False" />
+        <StackPanel x:Name="Shifts" Spacing="8" />
+        <Button x:Name="CloseButton" HorizontalAlignment="Right" Margin="0,8,0,0" IsCancel="True" Click="OnClose" />
+    </StackPanel>
+</dialogs:PosDialog>

@@ -1,0 +1,19 @@
+<dialogs:PosDialog xmlns="https://github.com/avaloniaui"
+                   xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                   xmlns:dialogs="using:StillDeep.Examples.PetStore.Shell.Dialogs"
+                   xmlns:ui="using:StillDeep.Examples.PetStore.Shell.Ui"
+                   x:Class="StillDeep.Examples.PetStore.Shell.Dialogs.FileEditDialog"
+                   Width="480">
+    <!-- Name, date and description of a customer-file document; its content does not change. -->
+    <DockPanel>
+        <ui:DialogFooter x:Name="Footer" DockPanel.Dock="Bottom" />
+        <StackPanel Classes="dialog-body">
+            <TextBlock x:Name="NameLabel" Classes="label" />
+            <TextBox x:Name="FileName" />
+            <TextBlock x:Name="DateLabel" Classes="label" />
+            <CalendarDatePicker x:Name="Day" HorizontalAlignment="Left" Width="220" />
+            <TextBlock x:Name="DescriptionLabel" Classes="label" />
+            <TextBox x:Name="Description" AcceptsReturn="True" TextWrapping="Wrap" MinHeight="96" />
+        </StackPanel>
+    </DockPanel>
+</dialogs:PosDialog>

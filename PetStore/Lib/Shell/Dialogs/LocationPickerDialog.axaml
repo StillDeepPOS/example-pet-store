@@ -1,0 +1,20 @@
+<dialogs:PosDialog xmlns="https://github.com/avaloniaui"
+                   xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                   xmlns:dialogs="using:StillDeep.Examples.PetStore.Shell.Dialogs"
+                   x:Class="StillDeep.Examples.PetStore.Shell.Dialogs.LocationPickerDialog"
+                   Width="560">
+    <!--
+      Rented location that carries a reservation: the locations occupied right now, each with its occupant, who becomes the
+      reservation's customer. A touch chooses; « Aucun emplacement » removes the one already chosen.
+    -->
+    <StackPanel Classes="dialog-body">
+        <TextBlock x:Name="Help" TextWrapping="Wrap" />
+        <ScrollViewer MaxHeight="420">
+            <StackPanel x:Name="Locations" Spacing="6" />
+        </ScrollViewer>
+        <StackPanel Orientation="Horizontal" Spacing="8" HorizontalAlignment="Right" Margin="0,8,0,0">
+            <Button x:Name="NoneButton" />
+            <Button x:Name="CancelButton" IsCancel="True" />
+        </StackPanel>
+    </StackPanel>
+</dialogs:PosDialog>

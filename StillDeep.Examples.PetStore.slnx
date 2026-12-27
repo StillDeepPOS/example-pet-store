@@ -1,0 +1,22 @@
+<Solution>
+  <Configurations>
+    <Platform Name="x64" />
+  </Configurations>
+  <Folder Name="/PetStore/">
+    <Project Path="PetStore/Store/StillDeep.Examples.PetStore.Store.csproj" />
+  </Folder>
+  <Folder Name="/PetStore/Lib/">
+    <Project Path="PetStore/Lib/Screen/StillDeep.Examples.PetStore.Screen.csproj" />
+    <Project Path="PetStore/Lib/Shell/StillDeep.Examples.PetStore.Shell.csproj" />
+  </Folder>
+  <Folder Name="/Example/">
+    <Project Path="Example/Store/SimplePetStore.Store.csproj" />
+  </Folder>
+  <Folder Name="/Example/Lib/">
+    <Project Path="Example/Lib/Forms/SimplePetStore.Forms.csproj" />
+    <Project Path="Example/Lib/Core/SimplePetStore.Core.csproj" />
+  </Folder>
+  <Folder Name="/Tests/">
+    <Project Path="Tests/StillDeep.Examples.PetStore.Tests/StillDeep.Examples.PetStore.Tests.csproj" />
+  </Folder>
+</Solution>

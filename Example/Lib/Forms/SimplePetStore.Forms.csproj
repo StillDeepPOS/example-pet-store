@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!--
+    The windows shared by the register's tabs: standard WinForms controls only, no styling, no external
+    component. Display only: every question to StillDeep goes through SimplePetStore.Core (StillDeepPost and its topics).
+  -->
+  <PropertyGroup>
+    <TargetFramework>net11.0-windows</TargetFramework>
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+    <UseWindowsForms>true</UseWindowsForms>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>SimplePetStore.Forms</RootNamespace>
+    <TreatWarningsAsErrors>false</TreatWarningsAsErrors>
+    <!--
+      CA2000, CA2213: a control added to a parent's Controls is disposed with its parent (WinForms ownership).
+      CA1849: ShowDialog is how WinForms shows a modal box; it runs a message loop, it does not block the screen.
+    -->
+    <NoWarn>$(NoWarn);CA2000;CA2213;CA1849</NoWarn>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Core\SimplePetStore.Core.csproj" />
+  </ItemGroup>
+</Project>

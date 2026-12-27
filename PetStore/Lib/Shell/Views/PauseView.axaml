@@ -1,0 +1,18 @@
+<shell:PosView xmlns="https://github.com/avaloniaui"
+               xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+               xmlns:shell="using:StillDeep.Examples.PetStore.Shell"
+               xmlns:ui="using:StillDeep.Examples.PetStore.Shell.Ui"
+               x:Class="StillDeep.Examples.PetStore.Shell.Views.PauseView">
+    <!-- Register locked during the pause: badge or password of the shift's employee to resume. -->
+    <ui:GateCard x:Name="Card">
+        <StackPanel>
+            <TextBlock x:Name="Who" FontSize="17" FontWeight="Bold" />
+            <TextBlock x:Name="Hint" Classes="muted" FontSize="14" Margin="0,4,0,0" />
+            <TextBlock x:Name="PasswordLabel" Classes="label" />
+            <TextBox x:Name="Password" PasswordChar="•" />
+            <Border x:Name="ErrorBanner" Classes="banner" IsVisible="False"><TextBlock x:Name="ErrorText" /></Border>
+            <Button x:Name="ResumeButton" Classes="primary big block" Margin="0,18,0,0" IsDefault="True" Click="OnResume" />
+            <Button x:Name="SwitchButton" Classes="block" Margin="0,8,0,0" Click="OnSwitchEmployee" />
+        </StackPanel>
+    </ui:GateCard>
+</shell:PosView>

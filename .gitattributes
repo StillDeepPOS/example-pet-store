@@ -1,0 +1,9 @@
+# cmd launchers in CRLF: cmd.exe misreads labels (goto) in an LF file.
+*.cmd text eol=crlf
+
+# Sealed demo identity: exact bytes, never a line-ending conversion on clone.
+demo-identity.enc binary
+# Shell launchers in LF.
+*.sh text eol=lf
+# Hooks run under sh: LF on every checkout, autocrlf or not.
+.githooks/* text eol=lf

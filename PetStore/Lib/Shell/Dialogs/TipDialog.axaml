@@ -1,0 +1,16 @@
+<dialogs:PosDialog xmlns="https://github.com/avaloniaui"
+                   xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                   xmlns:dialogs="using:StillDeep.Examples.PetStore.Shell.Dialogs"
+                   xmlns:ui="using:StillDeep.Examples.PetStore.Shell.Ui"
+                   x:Class="StillDeep.Examples.PetStore.Shell.Dialogs.TipDialog"
+                   Width="400">
+    <!-- Tip given by card: added on the employee's tip item, then the card takes the whole amount. -->
+    <DockPanel>
+        <ui:DialogFooter x:Name="Footer" DockPanel.Dock="Bottom" />
+        <StackPanel Classes="dialog-body">
+            <TextBlock x:Name="Due" Classes="strong" />
+            <TextBlock x:Name="TipLabel" Classes="label" />
+            <TextBox x:Name="Tip" Classes="big" />
+        </StackPanel>
+    </DockPanel>
+</dialogs:PosDialog>

@@ -1,0 +1,16 @@
+<dialogs:PosDialog xmlns="https://github.com/avaloniaui"
+                   xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                   xmlns:dialogs="using:StillDeep.Examples.PetStore.Shell.Dialogs"
+                   xmlns:ui="using:StillDeep.Examples.PetStore.Shell.Ui"
+                   x:Class="StillDeep.Examples.PetStore.Shell.Dialogs.QuantityDialog"
+                   Width="380">
+    <!-- A line's quantity typed in one go: whole for units, decimal for bulk. -->
+    <DockPanel>
+        <ui:DialogFooter x:Name="Footer" DockPanel.Dock="Bottom" />
+        <StackPanel Classes="dialog-body">
+            <TextBlock x:Name="ItemName" Classes="strong" />
+            <TextBlock x:Name="QuantityLabel" Classes="label" />
+            <TextBox x:Name="Quantity" Classes="big" />
+        </StackPanel>
+    </DockPanel>
+</dialogs:PosDialog>

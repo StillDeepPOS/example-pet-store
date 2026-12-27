@@ -1,0 +1,10 @@
+{
+  "post_label": "Caisse boutique",
+  "currency_code": "CAD",
+  "receipt_printer": "",
+  "print_receipts": true,
+  "auto_finalize": true,
+  "merge_repeated_items": true,
+  "misc_item_sku": "DIVERS",
+  "demo_mode": true
+}

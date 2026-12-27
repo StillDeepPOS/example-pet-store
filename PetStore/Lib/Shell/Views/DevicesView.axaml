@@ -1,0 +1,97 @@
+<shell:PosView xmlns="https://github.com/avaloniaui"
+               xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+               xmlns:shell="using:StillDeep.Examples.PetStore.Shell"
+               xmlns:views="using:StillDeep.Examples.PetStore.Shell.Views"
+               xmlns:ui="using:StillDeep.Examples.PetStore.Shell.Ui"
+               x:Class="StillDeep.Examples.PetStore.Shell.Views.DevicesView">
+    <!--
+      This post's hardware: printers (PrintingService), readers (ScanService), offline code keys and theme. Printers and ports
+      exist only on the machine where the post runs: they are chosen here, not in the Admin.
+    -->
+    <ScrollViewer>
+        <StackPanel Spacing="12" MaxWidth="1200" HorizontalAlignment="Stretch">
+            <Border x:Name="Banner" Classes="banner" IsVisible="False" Margin="0">
+                <TextBlock x:Name="BannerText" TextWrapping="Wrap" />
+            </Border>
+
+            <!-- Printers: one row per print destination (receipt, contract, labels...). -->
+            <Border Classes="card" Padding="16">
+                <StackPanel Spacing="8">
+                    <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="8">
+                        <TextBlock x:Name="PrintersTitle" FontSize="18" FontWeight="Bold" VerticalAlignment="Center" />
+                        <Button Grid.Column="1" x:Name="ReloadButton" Classes="action" Click="OnReload" />
+                        <Button Grid.Column="2" x:Name="SavePrintersButton" Classes="primary" Click="OnSavePrinters" />
+                    </Grid>
+                    <ui:TableHead x:Name="PrintersHead" Columns="1.2*,1.6*,*,*,1.2*,Auto" />
+                    <ItemsControl x:Name="Printers">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate x:DataType="views:PrinterRow">
+                                <Grid ColumnDefinitions="1.2*,1.6*,*,*,1.2*,Auto" ColumnSpacing="8" Margin="12,4">
+                                    <TextBlock Text="{Binding Label}" FontWeight="SemiBold" TextWrapping="Wrap" VerticalAlignment="Center" />
+                                    <ComboBox Grid.Column="1" ItemsSource="{Binding Printers}" SelectedItem="{Binding Printer}" HorizontalAlignment="Stretch" />
+                                    <ComboBox Grid.Column="2" ItemsSource="{Binding Papers}" SelectedItem="{Binding Paper}" HorizontalAlignment="Stretch" />
+                                    <ComboBox Grid.Column="3" ItemsSource="{Binding Modes}" SelectedItem="{Binding Mode}" HorizontalAlignment="Stretch" />
+                                    <TextBox Grid.Column="4" Text="{Binding Endpoint}" PlaceholderText="IP:9100, COM3" />
+                                    <Button Grid.Column="5" Classes="action" Content="{Binding TestLabel}" Click="OnTestPrinter" />
+                                </Grid>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                    <TextBlock x:Name="NoPrinter" Classes="muted" IsVisible="False" />
+                </StackPanel>
+            </Border>
+
+            <!-- Readers: keyboard scanner (HID) or serial reader, on this machine's ports. -->
+            <Border Classes="card" Padding="16">
+                <StackPanel Spacing="8">
+                    <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="8">
+                        <TextBlock x:Name="ReadersTitle" FontSize="18" FontWeight="Bold" VerticalAlignment="Center" />
+                        <Button Grid.Column="1" x:Name="AddReaderButton" Classes="action" Click="OnAddReader" />
+                        <Button Grid.Column="2" x:Name="SaveReadersButton" Classes="primary" Click="OnSaveReaders" />
+                    </Grid>
+                    <ui:TableHead x:Name="ReadersHead" Columns="*,*,0.8*,*,1.2*,0.8*,Auto" />
+                    <ItemsControl x:Name="Readers">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate x:DataType="views:ReaderRow">
+                                <Grid ColumnDefinitions="*,*,0.8*,*,1.2*,0.8*,Auto" ColumnSpacing="8" Margin="12,4">
+                                    <ComboBox ItemsSource="{Binding Kinds}" SelectedItem="{Binding Kind}" HorizontalAlignment="Stretch" />
+                                    <ComboBox Grid.Column="1" ItemsSource="{Binding Ports}" SelectedItem="{Binding PortName}" IsEnabled="{Binding IsSerial}" HorizontalAlignment="Stretch" />
+                                    <ComboBox Grid.Column="2" ItemsSource="{Binding BaudRates}" SelectedItem="{Binding BaudRate}" IsEnabled="{Binding IsSerial}" HorizontalAlignment="Stretch" />
+                                    <ComboBox Grid.Column="3" ItemsSource="{Binding Sources}" SelectedItem="{Binding Source}" HorizontalAlignment="Stretch" />
+                                    <TextBox Grid.Column="4" Text="{Binding Label}" />
+                                    <TextBlock Grid.Column="5" Text="{Binding State}" Classes="muted" TextWrapping="Wrap" VerticalAlignment="Center" />
+                                    <Button Grid.Column="6" Classes="ghost" Click="OnRemoveReader" Padding="6">
+                                        <ui:Icon Kind="fermer" Size="16" />
+                                    </Button>
+                                </Grid>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                    <TextBlock x:Name="NoReader" Classes="muted" TextWrapping="Wrap" IsVisible="False" />
+                </StackPanel>
+            </Border>
+
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+                <!-- Offline code keys: read again with the post's link. -->
+                <Border Classes="card" Padding="16">
+                    <StackPanel Spacing="6">
+                        <TextBlock x:Name="KeysTitle" FontSize="18" FontWeight="Bold" />
+                        <TextBlock x:Name="KeysText" TextWrapping="Wrap" />
+                    </StackPanel>
+                </Border>
+                <!-- This post's theme: applied right away, kept on the machine. -->
+                <Border Grid.Column="1" Classes="card" Padding="16">
+                    <StackPanel Spacing="8">
+                        <TextBlock x:Name="ThemeTitle" FontSize="18" FontWeight="Bold" />
+                        <StackPanel Orientation="Horizontal" Spacing="8">
+                            <ToggleButton x:Name="ThemeSystem" Classes="segment" Click="OnTheme" />
+                            <ToggleButton x:Name="ThemeLight" Classes="segment" Click="OnTheme" />
+                            <ToggleButton x:Name="ThemeDark" Classes="segment" Click="OnTheme" />
+                        </StackPanel>
+                        <TextBlock x:Name="ThemeNote" Classes="muted" TextWrapping="Wrap" />
+                    </StackPanel>
+                </Border>
+            </Grid>
+        </StackPanel>
+    </ScrollViewer>
+</shell:PosView>
