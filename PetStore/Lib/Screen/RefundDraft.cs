@@ -119,6 +119,13 @@ public sealed class RefundDraft
         // Credit on the customer's stored-value card: nothing to give back at the counter, the card and the amount are enough.
         if (RefundCreditOffer.CreditDone(number, refund, format) is { } credited) return credited;
         bool english = format.Culture.TwoLetterISOLanguageName == "en";
+        // A line given away: nothing goes back, and no method is named.
+        if (refund.Tenders.Count == 0 && refund.Total is not { Cents: > 0 })
+        {
+            return english
+                ? $"{(number.Length == 0 ? "Refund" : number)}: nothing to give back."
+                : $"{(number.Length == 0 ? "Remboursement" : number)} : rien à rendre.";
+        }
         IEnumerable<string> parts = refund.Tenders.Count == 1
             ? [Part(format.Money(refund.Total), refund.Tenders[0].DisplayName, english)]
             : refund.Tenders.Select(tender => Part(format.Money(tender.Amount), tender.DisplayName, english));

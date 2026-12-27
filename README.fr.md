@@ -38,6 +38,20 @@ Les écrans ne calculent jamais un prix, une taxe ni un total : ils le demandent
 
 ## Compiler et lancer
 
+### À partir d'un Ubuntu 26.04 neuf
+
+```bash
+sudo apt install -y git
+sudo add-apt-repository -y ppa:dotnet/backports
+sudo apt update && sudo apt install -y dotnet-sdk-11.0
+git clone https://github.com/StillDeepPOS/example-pet-store.git
+cd example-pet-store
+./run.sh
+```
+
+Rien d'autre : OpenSSL 3.5 et les bibliothèques des écrans viennent avec Ubuntu 26.04. Un Ubuntu plus ancien a un OpenSSL
+trop vieux. Sans imprimante, la vente est enregistrée et rien ne s'imprime.
+
 ### En un clic
 
 - **Windows :** double-cliquer sur `run.cmd`. Il compile, puis lance la caisse. La première compilation télécharge

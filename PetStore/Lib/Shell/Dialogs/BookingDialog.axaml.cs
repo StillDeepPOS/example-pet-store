@@ -35,7 +35,9 @@ public partial class BookingDialog : PosDialog
     private List<PetChoice> _pets = [];
     private List<CustomerChoice> _matches = [];
     private AvailableSlot? _slot;
-    private Guid? _memberId;
+
+    /// <summary>The customer file chosen; typing another name forgets it.</summary>
+    private CustomerChoice? _customer;
 
     /// <summary>Time and employee of the cell touched in the Day view: the first slot that fits is offered.</summary>
     private DateTime? _wantedAt;
@@ -45,8 +47,8 @@ public partial class BookingDialog : PosDialog
     private int _slotsRequest;
     private int _customerRequest;
 
-    /// <summary>The customer is put into the fields by code: the typing does not start a search.</summary>
-    private bool _settingCustomer;
+    /// <summary>The day whose slots are read or shown: the calendar tells of a day written by the dialog too.</summary>
+    private DateTime? _slotsDay;
 
     /// <summary>Every call this dialog makes to the POS core (BookingDialog.Core.cs).</summary>
     private readonly BookingCore _core;
@@ -111,7 +113,10 @@ public partial class BookingDialog : PosDialog
 
     private async void OnServiceChanged(object? sender, SelectionChangedEventArgs e) => await LoadSlotsAsync();
 
-    private async void OnDayChanged(object? sender, SelectionChangedEventArgs e) => await LoadSlotsAsync();
+    private async void OnDayChanged(object? sender, SelectionChangedEventArgs e)
+    {
+        if (Day.SelectedDate?.Date != _slotsDay) await LoadSlotsAsync();
+    }
 
     /// <summary>
     /// Free slots of the service that day. Day full or over: the next free day of the week is offered, without searching
@@ -123,8 +128,11 @@ public partial class BookingDialog : PosDialog
         _slot = null;
         Slots.Children.Clear();
         Hint(null);
+        // Nothing shown yet: the same day picked again after the calendar was cleared reads its slots.
+        _slotsDay = null;
         if (ChosenService is not { } service || Day.SelectedDate is not { } picked) return;
         DateTime date = picked.Date;
+        _slotsDay = date;
         try
         {
             (Timestamp from, Timestamp to) = await AgendaDays.WindowAsync(Screen, date, date.AddDays(1));
@@ -132,9 +140,13 @@ public partial class BookingDialog : PosDialog
             if (request != _slotsRequest) return;
             if (availability.Slots.Count == 0)
             {
-                if (await NextFreeDayAsync(service, date) is { } next && request == _slotsRequest)
+                IReadOnlyList<AvailableSlot> later = await NextFreeDayAsync(service, date);
+                if (later.Count > 0 && request == _slotsRequest)
                 {
+                    DateTime next = AgendaDays.Local(Screen, later[0].StartsAt).Date;
+                    _slotsDay = next;
                     Day.SelectedDate = next;
+                    ShowSlots(later);
                     Hint(L($"Plus de créneau le {Screen.Format.DateLabel(date)} : voici le prochain jour libre.",
                         $"No time left on {Screen.Format.DateLabel(date)}: here is the next free day."));
                     return;
@@ -156,11 +168,12 @@ public partial class BookingDialog : PosDialog
 
     private string NoSlot => L("Aucun créneau libre : vérifiez l'horaire des employés qualifiés.", "No free time slot: check the schedule of the qualified employees.");
 
-    private async Task<DateTime?> NextFreeDayAsync(Product service, DateTime after)
+    /// <summary>The slots of the first day of the following week that has some; empty when the week is full.</summary>
+    private async Task<IReadOnlyList<AvailableSlot>> NextFreeDayAsync(Product service, DateTime after)
     {
         (Timestamp from, Timestamp to) = await AgendaDays.WindowAsync(Screen, after.AddDays(1), after.AddDays(8));
         GetAvailabilityResponse week = await _core.AvailabilityAsync(service.ProductId, from, to);
-        return week.Slots.Count == 0 ? null : week.Slots.Min(s => AgendaDays.Local(Screen, s.StartsAt)).Date;
+        return week.Slots.GroupBy(s => AgendaDays.Local(Screen, s.StartsAt).Date).MinBy(day => day.Key)?.ToList() ?? [];
     }
 
     /// <summary>One button per slot (time and employee); the cell touched in the Day view already picks the first that fits.</summary>
@@ -215,11 +228,12 @@ public partial class BookingDialog : PosDialog
     /// <summary>Typing searches the customer files (name, phone...) once the cashier pauses briefly; it forgets the chosen file.</summary>
     private async void OnCustomerTyped(object? sender, TextChangedEventArgs e)
     {
-        if (_settingCustomer) return;
+        // The notice of a change arrives after the change: a name written by the choice of a file is known by its text.
+        if (_customer is { } chosen && CustomerName.Text == chosen.DisplayName) return;
         int request = ++_customerRequest;
-        if (_memberId is not null)
+        if (_customer is not null)
         {
-            _memberId = null;
+            _customer = null;
             ShowPets([], null);
         }
         string text = (CustomerName.Text ?? string.Empty).Trim();
@@ -251,7 +265,7 @@ public partial class BookingDialog : PosDialog
     /// <summary>Enter in the Customer field: the first file found, without sending the booking.</summary>
     private async void OnCustomerKey(object? sender, KeyEventArgs e)
     {
-        if (e.Key != Key.Enter || _memberId is not null) return;
+        if (e.Key != Key.Enter || _customer is not null) return;
         e.Handled = true;
         string text = (CustomerName.Text ?? string.Empty).Trim();
         if (text.Length < 2) return;
@@ -272,11 +286,9 @@ public partial class BookingDialog : PosDialog
     private async Task SetCustomerAsync(CustomerChoice customer, Guid? pet)
     {
         _customerRequest++;
-        _settingCustomer = true;
+        _customer = customer;
         CustomerName.Text = customer.DisplayName;
         CustomerPhone.Text = customer.Phone ?? string.Empty;
-        _settingCustomer = false;
-        _memberId = customer.Id;
         Matches.IsVisible = false;
         await LoadPetsAsync(pet);
         Pet.Focus();
@@ -287,7 +299,7 @@ public partial class BookingDialog : PosDialog
     /// <summary>The customer's active animals; the one asked for, or the only one, is already chosen.</summary>
     private async Task LoadPetsAsync(Guid? select)
     {
-        if (_memberId is not { } member)
+        if (_customer?.Id is not { } member)
         {
             ShowPets([], null);
             return;
@@ -326,14 +338,14 @@ public partial class BookingDialog : PosDialog
 
     private async void OnNewPet(object? sender, RoutedEventArgs e)
     {
-        if (_memberId is null)
+        if (_customer is not { } owner)
         {
             Fail(L("Choisissez d'abord le dossier client.", "Choose the customer file first."));
             return;
         }
         try
         {
-            if (await PetEditDialog.ShowAsync(Context, new PetView(), _memberId) is { } created)
+            if (await PetEditDialog.ShowAsync(Context, new PetView(), owner.Id) is { } created)
             {
                 await LoadPetsAsync(ContractIds.TryGuid(created.DocumentId, out Guid id) ? id : null);
             }
@@ -361,7 +373,7 @@ public partial class BookingDialog : PosDialog
         }
         try
         {
-            BookingForm form = new(_memberId, CustomerName.Text ?? string.Empty, CustomerPhone.Text ?? string.Empty, Notes.Text ?? string.Empty,
+            BookingForm form = new(_customer?.Id, CustomerName.Text ?? string.Empty, CustomerPhone.Text ?? string.Empty, Notes.Text ?? string.Empty,
                 (Pet.SelectedItem as PetChoice)?.Id);
             AppointmentResponse booked = await _core.BookAsync(service.ProductId, slot, form);
             Close(booked.Appointment?.StartsAt is { } startsAt ? AgendaDays.Local(Screen, startsAt).Date : _day);

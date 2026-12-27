@@ -36,6 +36,20 @@ The screens never compute a price, a tax or a total: they ask the engine and sho
 
 ## Build and run
 
+### From a fresh Ubuntu 26.04
+
+```bash
+sudo apt install -y git
+sudo add-apt-repository -y ppa:dotnet/backports
+sudo apt update && sudo apt install -y dotnet-sdk-11.0
+git clone https://github.com/StillDeepPOS/example-pet-store.git
+cd example-pet-store
+./run.sh
+```
+
+Nothing else: OpenSSL 3.5 and the libraries of the screens come with Ubuntu 26.04. An older Ubuntu has an OpenSSL that is
+too old. Without a printer, a sale is recorded and nothing prints.
+
 ### One click
 
 - **Windows:** double-click `run.cmd`. It builds, then starts the register. The first build downloads its packages and takes a few
