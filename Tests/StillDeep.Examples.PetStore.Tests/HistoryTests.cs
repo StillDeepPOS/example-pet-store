@@ -297,6 +297,17 @@ public sealed class HistoryTests
         Assert.Equal("Ce quart est fermé.", refused.Explain(failure));
     }
 
+    [Fact]
+    public async Task A_refund_of_nothing_names_no_methodAsync()
+    {
+        await using PostScreen french = await OpenAsync(PostScreenTests.Post());
+        await using PostScreen english = await OpenAsync(PostScreenTests.Post(), English);
+        TransactionResponse free = new() { Transaction = new Transaction { ReceiptNumber = "RF5000013" }, Refund = new HistoryRefundBreakdown() };
+
+        Assert.Equal("RF5000013 : rien à rendre.", RefundDraft.DoneNotice(free, french.Format));
+        Assert.Equal("RF5000013: nothing to give back.", RefundDraft.DoneNotice(free, english.Format));
+    }
+
     /// <summary>The money to give back, as the register announced it: the total for a single method, method by method otherwise, in the screen's language.</summary>
     [Fact]
     public async Task The_money_to_give_back_is_told_like_the_registerAsync()

@@ -4,7 +4,7 @@
                    xmlns:ui="using:StillDeep.Examples.PetStore.Shell.Ui"
                    x:Class="StillDeep.Examples.PetStore.Shell.Dialogs.QuantityDialog"
                    Width="380">
-    <!-- A line's quantity typed in one go: whole for units, decimal for bulk. -->
+    <!-- A line's quantity typed in one go; the engine refuses a decimal for an item sold by the unit. -->
     <DockPanel>
         <ui:DialogFooter x:Name="Footer" DockPanel.Dock="Bottom" />
         <StackPanel Classes="dialog-body">

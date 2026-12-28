@@ -5,7 +5,7 @@
   -->
   <PropertyGroup>
     <StillDeepVersion Condition=" '$(STILLDEEP_PACKAGE_VERSION)' != '' ">$(STILLDEEP_PACKAGE_VERSION)</StillDeepVersion>
-    <StillDeepVersion Condition=" '$(StillDeepVersion)' == '' ">0.1.13</StillDeepVersion>
+    <StillDeepVersion Condition=" '$(StillDeepVersion)' == '' ">0.1.15</StillDeepVersion>
   </PropertyGroup>
   <ItemGroup>
     <PackageVersion Include="StillDeep.Intelligence.Client" Version="$(StillDeepVersion)" />

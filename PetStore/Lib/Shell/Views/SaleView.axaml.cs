@@ -76,6 +76,9 @@ public partial class SaleView : PosView
     /// <summary>Items found by a validated search (Enter): shown in place of another tab's shop window.</summary>
     private bool _matchesShown;
 
+    /// <summary>The scan field's text already answered; a change back to it, such as the screen emptying the field, filters nothing.</summary>
+    private string _filterText = string.Empty;
+
     /// <summary>The read that precedes or follows the notice was looking for an item, online, without finding anything.</summary>
     private bool _unknownProduct;
 
@@ -633,8 +636,7 @@ public partial class SaleView : PosView
         // Tile touched in a shop window filtered by the input: the field empties and the shop window comes back whole.
         if (ScanBox.Text is { Length: > 0 } || _matchesShown)
         {
-            _filterTimer.Stop();
-            ScanBox.Text = string.Empty;
+            ClearScanBox();
             _matchesShown = false;
             ShowCatalogOrShowcase();
             await LoadProductsAsync();
@@ -711,8 +713,7 @@ public partial class SaleView : PosView
         // A search of the typing already sent is stale from now on.
         _searches.Invalidate();
         string before = SaleShowcase.Fingerprint(Current);
-        ScanBox.Text = string.Empty;
-        _filterTimer.Stop();
+        ClearScanBox();
         HideNotice();
         try
         {
@@ -736,9 +737,20 @@ public partial class SaleView : PosView
     /// </summary>
     private void OnScanChanged(object? sender, TextChangedEventArgs e)
     {
+        string text = ScanBox.Text ?? string.Empty;
+        if (text == _filterText) return;
+        _filterText = text;
         _matchesShown = false;
         _filterTimer.Stop();
         _filterTimer.Start();
+    }
+
+    /// <summary>Empties the field without filtering: the notice of the change arrives after this code has run.</summary>
+    private void ClearScanBox()
+    {
+        _filterTimer.Stop();
+        _filterText = string.Empty;
+        ScanBox.Text = string.Empty;
     }
 
     private async Task FilterAsync()
