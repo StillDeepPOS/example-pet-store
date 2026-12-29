@@ -39,7 +39,7 @@ The screens never compute a price, a tax or a total: they ask the engine and sho
 ### From a fresh Ubuntu 26.04
 
 ```bash
-sudo apt install -y git
+sudo apt update && sudo apt install -y git
 sudo add-apt-repository -y ppa:dotnet/backports
 sudo apt update && sudo apt install -y dotnet-sdk-11.0
 git clone https://github.com/StillDeepPOS/example-pet-store.git
